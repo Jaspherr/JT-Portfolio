@@ -3,19 +3,90 @@ import {
   useEffect,
   useRef,
   useState,
+  type FocusEvent,
   type PointerEvent,
+  type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router";
 
 import VideoReel from "@/components/sections/VideoReel";
+import Image from "@/components/ui/Image";
 import { experience } from "@/data/experience";
 import { skills } from "@/data/skills";
 
+// Certificates previewed beside the cursor in "Along the way". Both share one
+// floating preview and one set of hover handlers.
+const CERTIFICATES = {
+  bsdp: {
+    src: "/certificate/BSDP.png",
+    name: "Best System Development Project",
+  },
+  moud: {
+    src: "/certificate/MOUD.png",
+    name: "Most Outstanding UI/UX Designer",
+  },
+} as const;
+
+type CertificateKey = keyof typeof CERTIFICATES;
+
+const CERTIFICATE_LINK = "about-certificate-trigger";
+
+const isCertificateLink = (target: EventTarget) =>
+  target instanceof Element && target.classList.contains(CERTIFICATE_LINK);
+
+type CertificateLinkProps = {
+  certificate: CertificateKey;
+  children: ReactNode;
+  onEnter: (key: CertificateKey, event: PointerEvent<HTMLAnchorElement>) => void;
+  onMove: (key: CertificateKey, event: PointerEvent<HTMLAnchorElement>) => void;
+  onLeave: () => void;
+  onDismiss: () => void;
+  onKeyboardFocus: (key: CertificateKey, event: FocusEvent<HTMLAnchorElement>) => void;
+  onBlur: () => void;
+};
+
+/* One certificate in the sentence. Every certificate uses this, so they all
+   share the same preview behaviour; About owns the state and handlers. */
+function CertificateLink({
+  certificate,
+  children,
+  onEnter,
+  onMove,
+  onLeave,
+  onDismiss,
+  onKeyboardFocus,
+  onBlur,
+}: CertificateLinkProps) {
+  return (
+    <a
+      href={CERTIFICATES[certificate].src}
+      className={CERTIFICATE_LINK}
+      target="_blank"
+      rel="noopener noreferrer"
+      onPointerEnter={(event) => onEnter(certificate, event)}
+      onPointerMove={(event) => onMove(certificate, event)}
+      onPointerLeave={onLeave}
+      onPointerCancel={onDismiss}
+      onPointerDown={onDismiss}
+      onClick={onDismiss}
+      onDragStart={(event) => event.preventDefault()}
+      onFocus={(event) => onKeyboardFocus(certificate, event)}
+      onBlur={onBlur}
+      aria-label={`View certificate for ${CERTIFICATES[certificate].name}`}
+    >
+      {children}
+    </a>
+  );
+}
+
 export default function About() {
   const certificateRef = useRef<HTMLSpanElement>(null);
-  const certificateLinkRef = useRef<HTMLAnchorElement>(null);
   const [certificateVisible, setCertificateVisible] = useState(false);
+  // Which certificate the preview shows. Kept while the preview fades out,
+  // so the image never swaps mid-fade.
+  const [activeCertificate, setActiveCertificate] =
+    useState<CertificateKey>("moud");
   const previewSuppressedRef = useRef(false);
   const lastPointerRef = useRef<{ x: number; y: number } | null>(null);
   const dismissedAtRef = useRef<{ x: number; y: number } | null>(null);
@@ -29,7 +100,7 @@ export default function About() {
   useEffect(() => {
     const onWindowReturn = () => {
       setCertificateVisible(false);
-      if (!certificateLinkRef.current?.matches(":hover")) {
+      if (!document.querySelector(`.${CERTIFICATE_LINK}:hover`)) {
         previewSuppressedRef.current = false;
       }
     };
@@ -44,8 +115,8 @@ export default function About() {
     };
 
     const onWindowPointerMove = (event: globalThis.PointerEvent) => {
-      if (!previewSuppressedRef.current || !certificateLinkRef.current) return;
-      if (!event.composedPath().includes(certificateLinkRef.current)) {
+      if (!previewSuppressedRef.current) return;
+      if (!event.composedPath().some(isCertificateLink)) {
         previewSuppressedRef.current = false;
         dismissedAtRef.current = null;
       }
@@ -98,7 +169,10 @@ export default function About() {
     preview.dataset.placement = top < clientY ? "top" : "bottom";
   };
 
-  const moveCertificate = (event: PointerEvent<HTMLAnchorElement>) => {
+  const moveCertificate = (
+    key: CertificateKey,
+    event: PointerEvent<HTMLAnchorElement>,
+  ) => {
     if (
       event.pointerType === "touch" ||
       previewSuppressedRef.current ||
@@ -107,11 +181,15 @@ export default function About() {
       return;
 
     lastPointerRef.current = { x: event.clientX, y: event.clientY };
+    setActiveCertificate(key);
     positionCertificate(event.clientX, event.clientY);
     setCertificateVisible(true);
   };
 
-  const enterCertificate = (event: PointerEvent<HTMLAnchorElement>) => {
+  const enterCertificate = (
+    key: CertificateKey,
+    event: PointerEvent<HTMLAnchorElement>,
+  ) => {
     if (event.pointerType === "touch" || !document.hasFocus()) return;
 
     if (previewSuppressedRef.current) {
@@ -125,7 +203,42 @@ export default function About() {
 
     previewSuppressedRef.current = false;
     dismissedAtRef.current = null;
-    moveCertificate(event);
+    moveCertificate(key, event);
+  };
+
+  const leaveCertificate = () => {
+    setCertificateVisible(false);
+    lastPointerRef.current = null;
+    previewSuppressedRef.current = false;
+    dismissedAtRef.current = null;
+  };
+
+  const focusCertificate = (
+    key: CertificateKey,
+    event: FocusEvent<HTMLAnchorElement>,
+  ) => {
+    if (
+      previewSuppressedRef.current ||
+      !document.hasFocus() ||
+      !event.currentTarget.matches(":focus-visible")
+    )
+      return;
+
+    const rect = event.currentTarget.getBoundingClientRect();
+    setActiveCertificate(key);
+    positionCertificate(rect.right, rect.top);
+    setCertificateVisible(true);
+  };
+
+  const hideCertificate = () => setCertificateVisible(false);
+
+  const certificateHandlers = {
+    onEnter: enterCertificate,
+    onMove: moveCertificate,
+    onLeave: leaveCertificate,
+    onDismiss: dismissCertificate,
+    onKeyboardFocus: focusCertificate,
+    onBlur: hideCertificate,
   };
 
   return (
@@ -170,43 +283,13 @@ export default function About() {
 
             <p className="about-moment">
               <Link to="/projects/sakay">Sakay</Link>, our capstone, received{" "}
-              <em>Best System Development</em>, and my UI/UX work on it was
-              recognised as{" "}
-              <a
-                href="/certificate/cor.jpg"
-                className="about-certificate-trigger"
-                ref={certificateLinkRef}
-                target="_blank"
-                rel="noopener noreferrer"
-                onPointerEnter={enterCertificate}
-                onPointerMove={moveCertificate}
-                onPointerLeave={() => {
-                  setCertificateVisible(false);
-                  lastPointerRef.current = null;
-                  previewSuppressedRef.current = false;
-                  dismissedAtRef.current = null;
-                }}
-                onPointerCancel={dismissCertificate}
-                onPointerDown={dismissCertificate}
-                onClick={dismissCertificate}
-                onDragStart={(event) => event.preventDefault()}
-                onFocus={(event) => {
-                  if (
-                    previewSuppressedRef.current ||
-                    !document.hasFocus() ||
-                    !event.currentTarget.matches(":focus-visible")
-                  )
-                    return;
-
-                  const rect = event.currentTarget.getBoundingClientRect();
-                  positionCertificate(rect.right, rect.top);
-                  setCertificateVisible(true);
-                }}
-                onBlur={() => setCertificateVisible(false)}
-                aria-label="View certificate for Most Outstanding UI/UX Designer"
-              >
+              <CertificateLink certificate="bsdp" {...certificateHandlers}>
+                <em>Best System Dev. Project</em>
+              </CertificateLink>
+              , and my UI/UX work on it was recognised as{" "}
+              <CertificateLink certificate="moud" {...certificateHandlers}>
                 <em>Most Outstanding UI/UX Designer.</em>
-              </a>
+              </CertificateLink>
             </p>
           </section>
         </div>
@@ -258,20 +341,31 @@ export default function About() {
             className={`about-certificate-preview${certificateVisible ? " is-visible" : ""}`}
             aria-hidden="true"
           >
-            <img
-              src="/certificate/cor.jpg"
-              alt=""
-              loading="eager"
-              decoding="async"
-              onLoad={() => {
-                if (lastPointerRef.current && certificateVisible) {
-                  positionCertificate(
-                    lastPointerRef.current.x,
-                    lastPointerRef.current.y,
-                  );
-                }
-              }}
-            />
+            {/* Both images stay loaded, so moving from one certificate to the
+                other swaps the preview instantly. */}
+            {(Object.keys(CERTIFICATES) as CertificateKey[]).map((key) => (
+              <Image
+                key={key}
+                src={CERTIFICATES[key].src}
+                alt=""
+                width={326}
+                height={245}
+                loading="eager"
+                hidden={key !== activeCertificate}
+                onLoad={() => {
+                  if (
+                    key === activeCertificate &&
+                    lastPointerRef.current &&
+                    certificateVisible
+                  ) {
+                    positionCertificate(
+                      lastPointerRef.current.x,
+                      lastPointerRef.current.y,
+                    );
+                  }
+                }}
+              />
+            ))}
           </span>,
           document.body,
         )}
