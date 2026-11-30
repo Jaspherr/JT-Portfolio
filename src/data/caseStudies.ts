@@ -13,7 +13,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     team: "5 interns · 1 QA & Mentor",
     audience: "Risk-analysis users and administrators",
     stack: "ReactJS · FastAPI · Python · OpenAI · PostgreSQL",
-    githubUrl: "https://github.com/marcelee0713/boomintern2025",
+    repoNote: "Private company repository",
     heroImage: "/projects/Clarify/DashboardV2.png",
     heroImageType: "web",
     tags: ["Figma", "UI/UX", "Admin Platform"],

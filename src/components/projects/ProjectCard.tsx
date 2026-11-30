@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Lock } from "lucide-react";
 import { useMemo } from "react";
 import { Link } from "react-router";
 
@@ -18,6 +18,7 @@ export default function ProjectCard({
   title,
   type,
   githubUrl,
+  repoNote,
   images,
   description,
   role,
@@ -365,6 +366,13 @@ export default function ProjectCard({
                     aria-hidden="true"
                   />
                 </a>
+              )}
+
+              {!githubUrl && repoNote && (
+                <p className="project-repo-note">
+                  <Lock aria-hidden="true" />
+                  <span className="project-action-label">{repoNote}</span>
+                </p>
               )}
             </div>
           </div>

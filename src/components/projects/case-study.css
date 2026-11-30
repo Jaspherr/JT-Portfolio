@@ -343,6 +343,26 @@
     transform .35s var(--ease);
 }
 
+/* A plain note in place of the repository button, when the code is private.
+   No outline, so it never reads as something to click. */
+.case-note {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font: 600 13px/1 var(--font-display);
+  letter-spacing: .02em;
+  color: var(--muted);
+}
+
+.case-note svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  color: var(--brown);
+}
+
 .case-action-content {
   display: inline-flex;
   align-items: center;

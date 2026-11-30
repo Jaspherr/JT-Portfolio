@@ -13,6 +13,8 @@ export type Project = {
   title: string;
   type: string;
   githubUrl?: string;
+  // Shown instead of a repository link when the code can't be shared.
+  repoNote?: string;
   images: ProjectImage[];
   description: string;
   role: string;

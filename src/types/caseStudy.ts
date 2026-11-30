@@ -22,6 +22,8 @@ export type CaseStudy = {
   stack: string;
 
   githubUrl?: string;
+  // Shown instead of a repository link when the code can't be shared.
+  repoNote?: string;
 
   heroImage: string;
   heroImageType?: "web" | "mobile";
