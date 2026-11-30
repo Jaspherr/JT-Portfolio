@@ -15,26 +15,16 @@ export type SceneSpec = {
   tracks: Tracks;
   prepare?: (root: HTMLElement) => void;
   cues?: Cue[];
-  // Seconds the act's result stays on screen before the next act begins.
-  // Set it for results worth reading; otherwise a short breath is used.
   hold?: number;
 };
 
-// Plays the intro once, then keeps asking for the next act. Acts are built
-// from the scene's current state, so the canvas never resets.
 export type Director = {
   intro: SceneSpec;
   next: (root: HTMLElement) => SceneSpec;
 };
 
-// The breath between acts, in seconds, counted from the moment an act stops
-// changing. Short enough that the work reads as continuous; the rotation
-// keeps the rhythm from feeling metronomic.
 const BREATHS = [0.4, 0.7, 0.3, 0.9, 0.5];
 
-// When an act stops changing: the last keyframe that changes a value, or its
-// last cue. Durations and holding keyframes can run past that, and waiting
-// them out would only add idle time.
 function settledAt(act: SceneSpec) {
   let end = 0;
 
@@ -45,7 +35,6 @@ function settledAt(act: SceneSpec) {
       const props = Object.entries(key).filter(
         ([prop]) => prop !== "at" && prop !== "ease",
       );
-      // A track's first keyframe is eased into from the current style.
       const changes = props.some(([prop, value]) =>
         prop in held ? held[prop] !== value : key.at > 0,
       );
@@ -156,7 +145,6 @@ export function add(tracks: Tracks, selector: string, keys: SceneKey[]) {
   tracks[selector] = [...(tracks[selector] ?? []), ...keys];
 }
 
-// Runs two acts side by side, the second starting `offset` seconds later.
 export function together(a: SceneSpec, b: SceneSpec, offset = 0): SceneSpec {
   const tracks: Tracks = { ...a.tracks };
 
@@ -179,8 +167,6 @@ export function together(a: SceneSpec, b: SceneSpec, offset = 0): SceneSpec {
   };
 }
 
-// Remembers where each collaborator's cursor was last seen, so it reappears
-// there and glides to its next task instead of jumping.
 export function createCrew(start: Record<string, [x: number, y: number]>) {
   const crew = new Map(
     Object.entries(start).map(([id, [x, y]]) => [id, { x, y }]),
@@ -224,8 +210,6 @@ function compile(keys: SceneKey[], duration: number) {
 
       return { offset: Math.min(at / duration, 1), easing: ease ?? EASE, ...props };
     });
-
-  // Hold every property at its last value instead of easing back.
   frames.push({ offset: 1, ...held });
 
   return { frames, props: Object.keys(held).map(kebab) };
@@ -240,7 +224,6 @@ export function createPlayer(root: HTMLElement, director: Director) {
 
   const all = () => [...effects, ...timers];
 
-  // Bake the act's end state into inline styles, then release the animations.
   const settle = () => {
     for (const animation of effects) {
       try {
@@ -282,7 +265,6 @@ export function createPlayer(root: HTMLElement, director: Director) {
       timers.push(cue);
     }
 
-    // The next act starts once this one has settled and had its moment.
     const hold = act.hold ?? BREATHS[acts % BREATHS.length];
     const clock = root.animate(null, { duration: (settledAt(act) + hold) * 1000 });
 

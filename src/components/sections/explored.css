@@ -51,8 +51,6 @@
   color: var(--muted);
 }
 
-/* Editorial rows: a large preview and a narrow column of copy, swapping
-   sides from one project to the next. */
 .explored-list {
   display: grid;
   row-gap: clamp(76px, 8.5vw, 132px);
@@ -75,8 +73,6 @@
   order: 2;
 }
 
-/* The preview: one tinted panel in the project's colour, with the real
-   screenshot set into it and bleeding off the right edge. */
 .explored-media {
   position: relative;
   isolation: isolate;
@@ -113,8 +109,6 @@
   transition: transform .8s var(--ease);
 }
 
-/* Blueprint: the screenshot's main blocks as drafting lines. It sits under
-   the screenshot, so it only shows while the preview is being drafted. */
 .explored-blueprint {
   z-index: 0;
   pointer-events: none;
@@ -150,8 +144,6 @@
   min-width: 0;
 }
 
-/* The number is outlined, like a mark on a drawing, and fills with the
-   project's colour on hover. */
 .explored-index {
   margin-bottom: clamp(14px, 1.6vw, 22px);
   font: 700 clamp(54px, 5.6vw, 92px)/.86 var(--font-display);
@@ -216,8 +208,6 @@
   opacity: .52;
 }
 
-/* The one call to action. Its ::after stretches over the whole project, so
-   the preview opens the demo too. */
 .explored-link {
   display: inline-flex;
   align-items: center;
@@ -290,9 +280,6 @@
               0 0 0 1px rgba(255, 255, 255, .06);
 }
 
-/* Blueprint to ink. Uses the frame move from draft.css: the spec marks show
-   the measured size, the blueprint is ruled in, then the screenshot inks over
-   it from the left. Runs once, when the preview first comes into view. */
 @media (prefers-reduced-motion: no-preference) {
   .motion-draft .explored-media[data-draft="frame"]:not([data-drafted]) > .explored-blueprint {
     clip-path: none;

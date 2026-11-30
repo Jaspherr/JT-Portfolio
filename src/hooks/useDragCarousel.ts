@@ -2,11 +2,6 @@ import { useEffect, useRef, useState, type PointerEvent } from "react";
 
 const DRAG_THRESHOLD = 55;
 
-/* Index state plus pointer dragging for a carousel frame. While dragging,
-   the distance is written to `--drag-x` on the frame (and on any element
-   inside it matching `slideSelector`) once per animation frame, so React
-   only re-renders when a drag starts, ends or changes the slide. Dragging
-   past either end is damped. */
 export function useDragCarousel(count: number, slideSelector?: string) {
   const [active, setActive] = useState(0);
   const [isDragging, setIsDragging] = useState(false);

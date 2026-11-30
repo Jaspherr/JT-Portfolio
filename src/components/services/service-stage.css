@@ -1,7 +1,3 @@
-/* Each scene is drawn on a fixed 320 × 200 canvas that ServiceStage fits to
-   the stage. The rules below describe the finished state; scenes animate
-   towards it. */
-
 .sv-stage {
   --sv-surface: #fff;
   --sv-bar: #dcdbe3;
@@ -106,8 +102,6 @@
     color: var(--brown);
   }
 }
-
-/* Shared construction pieces */
 
 .sv-cur {
   --c: var(--ink);

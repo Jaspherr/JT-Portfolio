@@ -1,9 +1,5 @@
 import type { ExploredProject } from "@/types";
 
-/* Blueprint marks trace each screenshot's main blocks, in percent of the
-   preview (16:10). They are measured from the images in public/explored, so
-   retake them if a preview changes. */
-
 export const exploredProjects: ExploredProject[] = [
   {
     name: "Abong",

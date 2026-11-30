@@ -194,7 +194,6 @@
   font-size: 10px;
 }
 
-/* The row number already leads each service. */
 .service-watermark {
   display: none;
 }
@@ -213,8 +212,6 @@
       0 5px 16px rgba(42, 31, 24, .025);
   }
 
-  /* Rotate only: a turning circle keeps its footprint, whereas scaling
-     pushed the flush-right icons past the section's clipped edge. */
   .service-card:hover .service-icon {
     transform: rotate(-7deg);
     background: var(--brown);
@@ -241,7 +238,6 @@
   }
 }
 
-/* Below this the stage needs the full width to stay legible. */
 @media (max-width: 960px) {
   .services-heading {
     grid-template-columns: 1fr;
@@ -350,33 +346,23 @@
   }
 }
 
-/* Desktop: rows alternate — copy left for 01 and 03, right for 02 and 04 —
-   so the four sketches read as a sequence. Rows stay on the page's 1320px
-   grid, so every stage shares its edges with the section heading, its
-   divider and the rest of the page, with the same outer gutters. */
 @media (min-width: 961px) {
   .services {
     --svc-copy: clamp(240px, 20vw, 300px);
     --svc-gap: clamp(32px, 3.4vw, 56px);
-    /* Row padding: half the gap between two capabilities. */
     --svc-pad: clamp(18px, 2.6vh, 32px);
   }
 
   .service-grid {
-    /* Lets a stage size itself from the row's width. */
     container-type: inline-size;
   }
 
-  /* Rows hug their stage; the stage itself is capped at a screen's height
-     below the 78px navigation. */
   .service-card {
     grid-template-rows: auto auto;
     align-content: center;
     padding-block: var(--svc-pad);
   }
 
-  /* The stage fills its column and takes the drawing's 320 × 200 proportion,
-     capped by the screen height; ServiceStage fits the scene inside it. */
   .service-card > .sv-stage {
     aspect-ratio: auto;
     height: min(

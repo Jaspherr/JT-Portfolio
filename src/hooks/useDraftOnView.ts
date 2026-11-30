@@ -2,20 +2,9 @@ import { useLayoutEffect } from "react";
 
 import { prefersReducedMotion } from "@/lib/motion";
 
-/* One observer for every entrance on the page.
-
-   Elements marked `data-draft` get `data-drafted` the first time they come
-   into view; src/styles/draft.css turns that into the site's "drawn, then
-   built" moves (set, frame, ink).
-
-   The hidden "before" states only apply once `motion-draft` is on <html>,
-   which happens here — so prerendered pages without JavaScript, and visitors
-   who prefer reduced motion, always see the finished page. */
-
 const SELECTOR = "[data-draft]";
 
 function finish(element: HTMLElement) {
-  // Frames report their real size in the spec label while drafting.
   if (element.dataset.draft === "frame") {
     const label = element.querySelector(".draft-spec b");
     const { width, height } = element.getBoundingClientRect();
@@ -47,8 +36,6 @@ export function useDraftOnView() {
           observer.unobserve(entry.target);
         }
       },
-      // Start a little before the element is fully in, so the move is under
-      // way as it arrives rather than after.
       { rootMargin: "0px 0px -8% 0px" },
     );
 

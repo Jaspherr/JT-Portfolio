@@ -25,7 +25,6 @@ const LAYER = { opacity: 0, transform: "translateX(-4px)" };
 
 const intro: SceneSpec = {
   duration: 7.7,
-  // The finished hero is the first result; let it be seen.
   hold: 0.9,
   tracks: {
     ".sv-d-panel": [
@@ -39,7 +38,6 @@ const intro: SceneSpec = {
       { at: 7.3, transform: "none" },
     ],
 
-    // Layout draws the artboard.
     ".sv-cur-layout": cursor([
       [0.3, -6, 40],
       [0.7, 14, 12],
@@ -62,7 +60,6 @@ const intro: SceneSpec = {
     ".sv-d-name": flash(1.7, 6.1),
     ".sv-d-r1": reveal(1.7, 0.3, LAYER),
 
-    // Type sets the heading, then the supporting copy.
     ".sv-cur-type": cursor([
       [1.9, 330, 30],
       [2.5, 30, 76],
@@ -106,8 +103,6 @@ const intro: SceneSpec = {
       { at: 5.39, transform: "translateX(0px) scaleX(1)" },
     ],
     ".sv-d-r5": reveal(4.2, 0.3, LAYER),
-
-    // UI places the media block.
     ".sv-cur-ui": cursor([
       [2.0, 330, 120],
       [2.5, 190, 38],
@@ -133,8 +128,6 @@ const intro: SceneSpec = {
     ],
     ".sv-d-img > i, .sv-d-img > span": reveal(5.6),
     ".sv-d-r3": reveal(3.35, 0.3, LAYER),
-
-    // The button lands off-grid, then snaps to the guide.
     ".sv-d-o3": drawBox(3.0, 0.5, 3.8),
     ".sv-d-btn": [
       ...reveal(3.5, 0.3),
@@ -146,8 +139,6 @@ const intro: SceneSpec = {
     ],
     ".sv-d-bl-0": reveal(3.8, 0.3),
     ".sv-d-r4": reveal(3.55, 0.3, LAYER),
-
-    // Align drags a guide out of the ruler and tidies the spacing.
     ".sv-cur-align": cursor([
       [4.3, -10, 130],
       [4.7, 6, 94],
@@ -174,14 +165,9 @@ const intro: SceneSpec = {
   },
 };
 
-/* After the hero is built, the team keeps working on it: restyling,
-   retyping, swapping media, duplicating, tidying spacing and trying the
-   other layout. Every act starts from the design as it currently is. */
-
 const TEXT_X = 28;
 const BUTTON_Y = 114;
 const HEADING_Y = 64;
-// The media block's canvas top and height, and its selection box.
 const IMAGE_Y = 38;
 const IMAGE_H = 120;
 const IMAGE_BOX = { y: IMAGE_Y - 1.5, h: IMAGE_H + 3 };
@@ -235,7 +221,6 @@ function select(at: number, until: number, box: Box): SceneKey[] {
   ];
 }
 
-// Cross-fades stacked style layers; layer 0 is the element's own fill.
 function restyle(prefix: string, from: number, to: number, at: number, labels = false) {
   const tracks: SceneSpec["tracks"] = {};
   const settled = at + 0.35;
@@ -336,7 +321,6 @@ function direct(): Director {
     const shift = textX();
     const x = TEXT_X + shift;
 
-    // Measure both versions once, so the caret lands on the last letter.
     const from = element.offsetWidth;
     element.textContent = after;
     const to = element.offsetWidth;
@@ -609,8 +593,6 @@ function direct(): Director {
     const buttonBox = rect([x - 1.5, y - 1.5, 63, 21]);
     const row = (index: number) => `translateY(${index * 10}px)`;
 
-    // While zoomed out, the layers panel sits at negative workspace
-    // coordinates (canvas y = 20 + 0.8 × workspace y).
     return {
       duration: 5.4,
       tracks: {

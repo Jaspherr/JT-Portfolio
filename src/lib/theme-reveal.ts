@@ -3,8 +3,6 @@ import { flushSync } from "react-dom";
 import { prefersReducedMotion } from "@/lib/motion";
 import { getTheme, setTheme, type Theme } from "@/lib/theme";
 
-// Keeps the circle past the corners where a phone's browser bars overlap the
-// page while the reveal runs.
 const OVERSCAN = 64;
 
 let circle: CSSStyleSheet | null = null;
@@ -12,10 +10,6 @@ let latest = 0;
 let pending: Theme | null = null;
 let running: ViewTransition | null = null;
 
-/* The incoming page is live, so colour transitions would still be fading
-   inside the circle. Those the switch starts are cancelled, rather than
-   turned off in CSS, which would restyle the whole page twice more. A parent's
-   cancelled colour can start a child's, hence the few passes. */
 function swapTheme(theme: Theme) {
   const before = new Set(document.getAnimations());
 
@@ -32,8 +26,6 @@ function swapTheme(theme: Theme) {
   }
 }
 
-/* Hands the circle to theme-toggle.css. Its variables are set on the reveal's
-   own layer: on <html> they would be inherited, restyling every element. */
 function setCircle(x: number, y: number, radius: number) {
   if (!circle) {
     circle = new CSSStyleSheet();
@@ -45,8 +37,6 @@ function setCircle(x: number, y: number, radius: number) {
   );
 }
 
-/* Browsers send every click to <html> while a view transition runs. Finish the
-   reveal and hand the click to the control under the pointer. */
 function passClickThrough(event: MouseEvent) {
   if (event.target !== document.documentElement) return;
 
@@ -57,11 +47,7 @@ function passClickThrough(event: MouseEvent) {
     ?.click();
 }
 
-/* Switches theme, revealing the new one in a circle that grows from `origin`
-   (animated in theme-toggle.css). Without view transitions, or when reduced
-   motion is preferred, the theme simply switches. */
 export function toggleTheme(origin: Element) {
-  // A swap still waiting for its frame counts, so quick clicks alternate.
   const next: Theme = (pending ?? getTheme()) === "dark" ? "light" : "dark";
   const id = ++latest;
   const root = document.documentElement;
@@ -99,7 +85,6 @@ export function toggleTheme(origin: Element) {
 
   running = transition;
 
-  // Skipped by a newer click, a resize or a hidden tab; the theme still changes.
   transition.ready.catch(() => {});
 
   void transition.finished.finally(() => {

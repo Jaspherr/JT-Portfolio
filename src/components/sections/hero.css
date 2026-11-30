@@ -7,10 +7,6 @@
   padding-block: clamp(24px, 4vh, 48px);
 }
 
-/* The name. It fills the measure from the left; on short screens its size
-   is capped by the height so the whole block stays on one screen. The top
-   padding is the room "I'M" sits in. */
-
 .hero-name {
   position: relative;
   container-type: inline-size;
@@ -22,14 +18,12 @@
 }
 
 .hero h1 {
-  /* Loupe position/size and scroll drain, written by useHeroBlueprint. */
   --lx: 0px;
   --ly: 0px;
   --lr: 0px;
   --lo: 0;
   --drain: 0;
   --bp-stop: 99999px;
-  /* Guides, measured from the font; these defaults are Anton's own. */
   --bp-cap: -9px;
   --bp-base: .79em;
   --bp-bleed: clamp(20px, 3.2vw, 52px);
@@ -37,7 +31,6 @@
   --bp-line: color-mix(in srgb, var(--brown) 42%, transparent);
   position: relative;
   z-index: 2;
-  /* Keeps the letters' negative margins from collapsing through. */
   display: flow-root;
   margin: 0;
   font-family: "Anton", Impact, "Arial Narrow", sans-serif;
@@ -53,15 +46,9 @@
   z-index: 1;
   display: flex;
   align-items: baseline;
-  /* A mask also trims anything outside the box, and Anton's capitals rise
-     past the tight line box; this padding (cancelled by the margin) keeps
-     the whole glyph inside it. */
   margin-block: -.12em;
   padding-block: .12em;
   clip-path: inset(-20% calc(var(--drain) * 100%) -20% -20%);
-  /* The loupe's hole has a hard edge: its one anti-aliased pixel sits right
-     under the 1px .hero-lens ring. A percentage fade would scale with the
-     type and smear the ink into a grey band inside the ring. */
   -webkit-mask-image: radial-gradient(circle max(var(--lr), .5px) at var(--lx) calc(var(--ly) + .12em), transparent calc(var(--lr) - 1px), #000 var(--lr));
   mask-image: radial-gradient(circle max(var(--lr), .5px) at var(--lx) calc(var(--ly) + .12em), transparent calc(var(--lr) - 1px), #000 var(--lr));
 }
@@ -78,9 +65,6 @@
   color: var(--brown-name);
 }
 
-/* Blueprint: the same letters, outlined, on cap-height and baseline guides
-   with each letter's measured width. It bleeds past the letters so the
-   guides run on, and is only visible inside the loupe and the drained part. */
 .hero-blueprint {
   position: absolute;
   z-index: 2;
@@ -103,10 +87,6 @@
   transform-origin: left;
 }
 
-/* Both rules frame the letters: the baseline's 1px line hangs just below
-   the baseline and the cap line rests just above the cap height, so each
-   meets the outline's outer edge. Starting the cap line at the cap height
-   drew it a pixel inside the letters' tops at some screen scalings. */
 .hero-bp-cap {
   top: calc(var(--bp-bleed-y) + var(--bp-cap) - 1px);
 }
@@ -115,8 +95,6 @@
   top: calc(var(--bp-bleed-y) + var(--bp-base));
 }
 
-/* Guide notes: cap height at the right end above its line, baseline at the
-   left end below its line, so neither meets the tagline or the link. */
 .hero-bp-guide em {
   position: absolute;
   bottom: 5px;
@@ -164,8 +142,6 @@
 .hero-bp-letter::before {
   content: "";
   position: absolute;
-  /* Runs up past the cap line, but stops just under the baseline so it
-     never crosses the tagline. */
   top: calc(-1 * var(--bp-bleed-y));
   bottom: -14px;
   left: 0;
@@ -176,7 +152,6 @@
   content: attr(data-w);
   position: absolute;
   left: 50%;
-  /* px, not em: an em here would resolve at the label's own 10px size. */
   top: calc(var(--bp-cap) - 30px);
   font: 500 10px/1 var(--font-number);
   letter-spacing: .06em;
@@ -235,7 +210,6 @@
 
 .hero-intro-row {
   display: grid;
-  /* Reserve readable space for the introduction, even with a long tagline. */
   grid-template-columns: minmax(0, 1fr) minmax(340px, 38%);
   align-items: start;
   gap: clamp(28px, 3.5vw, 60px);
@@ -270,7 +244,6 @@
   color: var(--muted);
 }
 
-/* The lead sentence reads on one line here, keeping the row compact. */
 .hero-lede strong {
   display: block;
   margin-bottom: 8px;
@@ -476,15 +449,12 @@
     clip-path: inset(-12% 100% -12% -12%);
   }
 
-  /* Hidden only until the draft starts; afterwards the loupe and the scroll
-     drain decide what of the drawing shows. */
   .hero-intro:not(.hero-ready) .hero-blueprint {
     opacity: 0;
   }
 
-  /* While drafting, the whole drawing is shown, not just the loupe. */
   .hero-intro.hero-ready .hero-blueprint {
-    animation: hero-draft 2.3s linear; /* no fill: hands back to the masks */
+    animation: hero-draft 2.3s linear;
   }
 
   .hero-intro.hero-ready .hero-bp-cap {
@@ -536,8 +506,6 @@
   }
 }
 
-/* Short desktop screens (e.g. 1366 × 768): a touch tighter under the name. */
-
 @media (min-width: 801px) and (max-height: 820px) {
   .hero-name {
     padding-top: 36px;
@@ -552,7 +520,6 @@
   }
 }
 
-/* Medium desktops: stack tagline and introduction before either is squeezed. */
 @media (min-width: 801px) and (max-width: 1150px) {
   .hero-intro-row {
     grid-template-columns: minmax(0, 1fr);
@@ -566,12 +533,7 @@
   }
 }
 
-/* Phones and small tablets: everything stacks under the name in reading
-   order, and the height follows the content. */
-
 @media (max-width: 800px) {
-  /* Height follows the content. The bottom padding is small because the
-     Work section that follows brings its own top spacing. */
   .hero {
     height: auto;
     min-height: 0;
@@ -584,9 +546,7 @@
   }
 
   .hero h1 {
-    /* No sideways bleed on a phone: the guides' notes stay on screen. */
     --bp-bleed: 0px;
-    /* A touch more conservative than desktop so the R never meets the edge. */
     font-size: calc(100cqi / 3.29);
   }
 
@@ -594,8 +554,6 @@
     -webkit-text-stroke-width: 1px;
   }
 
-  /* A clear gap above the J's cap, rather than resting on it (px: an em
-     here would resolve at the label's own small size). */
   .hero-im {
     bottom: calc(100% + 12px);
     font-size: clamp(20px, 5vw, 28px);
@@ -611,8 +569,6 @@
     margin-top: clamp(10px, 3vw, 18px);
   }
 
-  /* Full width, no divider: the desktop hairline separates two columns,
-     and there is only one here. */
   .hero-lede {
     justify-self: stretch;
     max-width: none;
@@ -656,7 +612,6 @@
   }
 }
 
-/* Only wider tablets have room for the two 270px action blocks and gap. */
 @media (min-width: 720px) and (max-width: 800px) {
   .hero-actions {
     flex-direction: row;
@@ -706,8 +661,6 @@
   }
 }
 
-/* The drawing is fully shown (no loupe mask) for the whole draft, then
-   fades; afterwards the loupe and drain masks take over again. */
 @keyframes hero-draft {
   0% {
     opacity: 0;
@@ -729,7 +682,6 @@
   }
 }
 
-/* Generous outsets so the width labels above each letter aren't trimmed. */
 @keyframes hero-letter-draw {
   from {
     clip-path: inset(100% -40% -40% -40%);

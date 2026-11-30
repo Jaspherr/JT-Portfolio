@@ -1,6 +1,4 @@
-/* 03 — AI-assisted exploration
-   The concept tiles are miniatures of the prototype (86 × 71 against
-   208 × 172), so a chosen tile can grow straight into it. */
+/* 03 — AI-assisted exploration */
 
 .sv-a-prompt {
   top: 30px;
@@ -36,8 +34,6 @@
   height: 14px;
 }
 
-/* Circle and arrow are one drawing, so display scaling can never round
-   them apart. The arrow sits a touch below centre to look centred. */
 .sv-a-prompt > b > svg {
   inset: 0;
   width: 100%;

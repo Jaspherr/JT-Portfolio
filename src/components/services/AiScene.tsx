@@ -19,15 +19,9 @@ const BRIEF = "Clean dashboard, responsive nav, actionable analytics";
 const CONCEPTS = ["a", "b", "c"] as const;
 const OVERVIEW_BARS = [14, 22, 18, 30, 26, 36, 24, 32, 40];
 const INSIGHT_BARS = [22, 30, 26, 40, 34, 56, 44];
-// Bars are drawn at twice these heights in the full-size charts.
 const BAR_SCALE = 2;
 const CHART_H = 96;
-// Where review notes are pinned: under the middle summary card, flush with its
-// right edge. The note's pointed corner sits on this point.
 const NOTE_AT: [number, number] = [190, 69];
-
-// The chosen concept sits where the prototype will grow from: the tiles'
-// row is 73px below the prototype's top, and a tile is .4135 of its size.
 const TILE_DY = 73;
 const FROM_CONCEPT = `translate(61px, ${TILE_DY}px) scale(.4135)`;
 const TO_PROTOTYPE = `translate(-61px, -${TILE_DY}px) scale(2.4186)`;
@@ -41,7 +35,6 @@ const TREND = OVERVIEW_BARS.map(
 
 const intro: SceneSpec = (() => {
   const tracks: SceneSpec["tracks"] = {
-    // The brief is written and sent by a person.
     ".sv-a-prompt": [
       { at: 0, opacity: 1 },
       { at: 4.55, opacity: 1 },
@@ -72,7 +65,6 @@ const intro: SceneSpec = (() => {
       [8.3, 200, 214],
     ]),
 
-    // Three concepts are explored in parallel.
     ".sv-a-lines": flash(2.05, 4.5),
     ".sv-a-lines path": [
       { at: 0, strokeDashoffset: 1 },
@@ -87,7 +79,6 @@ const intro: SceneSpec = (() => {
       { at: 4.9, opacity: 0 },
     ],
 
-    // One direction is chosen and grows into the prototype.
     ".sv-a-t-b": [
       { at: 2.5, opacity: 0 },
       { at: 2.7, opacity: 1 },
@@ -107,8 +98,6 @@ const intro: SceneSpec = (() => {
     ".sv-a-trail": reveal(5.5, 0.4, { opacity: 0, transform: "translateX(8px)" }),
     ".sv-a-m1": reveal(5.6),
     ".sv-a-m2": reveal(5.85),
-
-    // A review note tightens the spacing.
     ".sv-a-pin": flash(5.95, 6.8, 0.2),
     ".sv-a-body": [
       { at: 0, transform: "translateY(7px)" },
@@ -182,11 +171,6 @@ const intro: SceneSpec = (() => {
     cues: [[7.35, (root) => showTab(root, "insights")]],
   };
 })();
-
-/* After the first prototype, the lab keeps iterating on it. Each round the
-   current design becomes the baseline, a person writes a follow-up brief,
-   two alternatives are explored next to it, one is chosen and the
-   prototype updates. Between rounds the prototype is tested. */
 
 type Topic = "chart" | "kpi";
 
@@ -272,7 +256,6 @@ function text(root: HTMLElement, selector: string, value: string) {
   root.querySelector(selector)!.textContent = value;
 }
 
-// An agent drops in above its tile and sketches down through it.
 function agentPath(start: number, left: number, times: number[]) {
   const stops: [number, number][] = [
     [43, 63],
@@ -382,7 +365,6 @@ function direct(): Director {
     const sent = typed + 0.25;
     const pick = sent + 2.3;
     const tracks: SceneSpec["tracks"] = {
-      // The current prototype folds back into the baseline concept.
       ".sv-a-proto": [
         { at: 0, opacity: 1, transform: SETTLED, ease: GLIDE },
         { at: 0.6, opacity: 1 },
@@ -398,7 +380,6 @@ function direct(): Director {
         { at: 0.85, opacity: 1 },
       ],
 
-      // A follow-up brief is written and sent.
       ".sv-a-prompt": [
         ...fade(0.5, 0, 1, 0.3),
         ...fade(pick + 0.2, 1, 0, 0.3),
@@ -427,15 +408,13 @@ function direct(): Director {
         ...flash(pick - 0.05, pick + 0.6, 0.15),
       ],
 
-      // The rest fade while the choice grows into the prototype.
       [`.sv-a-t-${picked}`]: [
         { at: pick + 0.5, transform: "none", ease: GLIDE },
         { at: pick + 0.7, opacity: 1 },
         { at: pick + 1.1, opacity: 0 },
         { at: pick + 1.3, transform: grownInto(x) },
       ],
-      // The version trail and counters share the tiles' row, so they step
-      // aside while concepts are explored and return with the update.
+
       ".sv-a-trail, .sv-a-meta": [
         ...fade(0.1, 1, 0, 0.35),
         ...fade(pick + 1.2, 0, 1, 0.35),
@@ -447,7 +426,6 @@ function direct(): Director {
 
     tracks[".sv-a-t-b"].push(...fade(pick + 0.5, 1, 0, 0.35));
 
-    // Two alternatives are generated next to the baseline.
     [spare, picked].forEach((letter, order) => {
       const left = TILE_X[letter];
       const start = sent + 0.4 + order * 0.15;
@@ -477,7 +455,6 @@ function direct(): Director {
 
     return {
       duration: pick + 3,
-      // The updated prototype and its counters are the result of the round.
       hold: 1,
       tracks,
       prepare: (root) => {
@@ -542,7 +519,6 @@ function direct(): Director {
       ".sv-a-accept": [{ at: 0, opacity: 0.35, transform: "scale(1)" }],
     };
 
-    // The agent types each added line; the context around it is already there.
     let at = sent + 0.6;
 
     task.lines.forEach((line, index) => {
@@ -580,7 +556,6 @@ function direct(): Director {
     tracks[".sv-a-trail, .sv-a-meta"].push(...fade(back + 0.7, 0, 1, 0.35));
     tracks[".sv-a-m3 b"] = bump(back + 1.1);
 
-    // The feature lands in the prototype once the diff is accepted.
     tracks[`.sv-a-feat-${key}`] = added
       ? [
           { at: 0, opacity: 1, transform: "scale(1)" },
@@ -749,8 +724,6 @@ export default function AiScene({ title }: { title: string }) {
             Insights
           </button>
           <span className="sv-a-ind" />
-          {/* Drawn as SVG so the labels sit on an exact baseline; at this
-              size HTML text centres on rounded font metrics and drifts. */}
           <span className="sv-a-feats">
             <svg
               className="sv-a-feat sv-a-feat-export"

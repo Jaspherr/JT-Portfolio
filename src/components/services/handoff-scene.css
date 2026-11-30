@@ -180,7 +180,6 @@
   height: 190px;
 }
 
-/* Starts just below the fold of the live page; a release scrolls to it. */
 .sv-f {
   top: 146px;
   left: 10px;
@@ -305,7 +304,6 @@
   background: var(--brown);
 }
 
-/* Centred on the media block beside it. */
 .sv-m-hero {
   inset: 41px auto auto 10px;
   width: 90px;
@@ -480,8 +478,6 @@
 .sv-h-td-2 { background: var(--sv-c2); }
 .sv-h-td-3 { background: var(--ink); }
 
-/* Labels, dots and connecting lines, centred under the scene; each line
-   sits 10px clear of the labels either side. */
 .sv-h-steps {
   top: 176px;
   left: 42px;
