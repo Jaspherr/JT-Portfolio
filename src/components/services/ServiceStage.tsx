@@ -10,9 +10,6 @@ import {
 import { prefersReducedMotion } from "@/lib/motion";
 import { createPlayer, type Director } from "@/lib/scene";
 
-// Every scene is drawn on this canvas. It is fitted to the stage by whichever
-// side constrains it and centred, so a stage capped by the screen height
-// shows the whole drawing.
 const DESIGN_WIDTH = 320;
 const DESIGN_HEIGHT = 200;
 
@@ -80,8 +77,6 @@ export default function ServiceStage({
     let inView = false;
     let timer = 0;
 
-    // Runs only while the stage is on screen, the tab is visible and the
-    // visitor has not paused it.
     const sync = () => {
       const live =
         started &&
@@ -106,7 +101,6 @@ export default function ServiceStage({
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        // Only animate while most of the stage can actually be seen.
         inView = entry.intersectionRatio >= 0.35;
 
         if (!started && entry.intersectionRatio >= 0.5) {

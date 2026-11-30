@@ -10,7 +10,6 @@ const KIND_LABEL = {
   demo: "Interactive demo · fictional data",
 } as const;
 
-// One drafting mark; a zero width or height makes it a single rule.
 function markStyle([x, y, width, height]: BlueprintMark, index: number) {
   return {
     "--x": `${x}%`,
@@ -61,8 +60,6 @@ export default function ExploredProjects() {
               aria-labelledby={`${id}-title`}
               style={{ "--tone": project.tone } as CSSProperties}
             >
-              {/* Drafted first: the layout's main blocks are ruled in, then
-                  the real screenshot inks over them from the left. */}
               <div className="explored-media" data-draft="frame">
                 <span className="draft-spec" aria-hidden="true">
                   <i />
@@ -113,9 +110,6 @@ export default function ExploredProjects() {
                     <li key={tool}>{tool}</li>
                   ))}
                 </ul>
-
-                {/* The link stretches over the whole project, so the preview
-                    opens the demo too without a second tab stop. */}
                 <a
                   href={project.url}
                   className="explored-link"

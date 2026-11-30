@@ -28,9 +28,6 @@ type File = {
   lines: Token[][];
 };
 
-/* The session moves through real files. Each one changes something the
-   preview can show: the component, its styles, a refactor, the props it is
-   given, and the test that guards it. */
 const FILES: File[] = [
   {
     name: "Card.tsx",
@@ -134,7 +131,6 @@ function chip(at: number, x: number, y: number): SceneKey[] {
   ];
 }
 
-// Types a file line by line with a caret; returns when each line ends.
 function typeFile(tracks: SceneSpec["tracks"], file: number, start: number) {
   const ends: number[] = [];
   let time = start;
@@ -200,7 +196,6 @@ function buildIntro(): SceneSpec {
     ],
     ".sv-c-st2": reveal(compiled + 0.2, 0.2),
 
-    // The preview takes over once the component compiles.
     ".sv-c-editor": [
       { at: 0, opacity: 1 },
       { at: compiled + 0.4, opacity: 1 },
@@ -212,7 +207,6 @@ function buildIntro(): SceneSpec {
       { at: compiled + 1.3, transform: "none" },
     ],
 
-    // A visitor saves the card: the state in the code is live.
     ".sv-cur-visitor": cursor([
       [compiled + 1.2, 330, 170],
       [click - 0.1, ...SAVE],
@@ -263,7 +257,6 @@ function direct(): Director {
     state.step += 1;
     state.file = file;
 
-    // Focus the editor and open the next file.
     add(tracks, ".sv-c-view", [
       { at: 0, transform: "none", ease: GLIDE },
       { at: 0.7, transform: PREVIEW },
@@ -285,7 +278,6 @@ function direct(): Director {
     let status = "✓ compiled";
     let demo = false;
 
-    // Save: the preview grows back and hot-reloads the change.
     add(tracks, ".sv-c-st1", fade(compiled, 1, 0, 0.2));
     add(tracks, ".sv-c-st2", fade(compiled + 0.2, 0, 1, 0.2));
     add(tracks, ".sv-c-editor", [
@@ -371,7 +363,6 @@ function direct(): Director {
 
     let duration = shown + 1.4;
 
-    // A visitor tries the card, proving the change still works.
     if (demo) {
       const click = shown + 0.9;
 
@@ -387,7 +378,6 @@ function direct(): Director {
 
     return {
       duration,
-      // A visible change in the preview reads best with a beat to land.
       hold: demo ? 0.5 : 0.9,
       tracks,
       cues,

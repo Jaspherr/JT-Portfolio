@@ -29,11 +29,6 @@ const CERTIFICATES = {
 
 type CertificateKey = keyof typeof CERTIFICATES;
 
-/* False while prerendering and during hydration, true straight after. The
-   certificate preview is a portal into document.body, which doesn't exist on
-   the server; rendering it in the first client pass made the hydrated tree
-   differ from the prerendered HTML (React error #418) and React threw the
-   whole page away and re-rendered it. */
 const subscribeToNothing = () => () => {};
 
 function useHydrated() {
@@ -60,8 +55,6 @@ type CertificateLinkProps = {
   onBlur: () => void;
 };
 
-/* One certificate in the sentence. Every certificate uses this, so they all
-   share the same preview behaviour; About owns the state and handlers. */
 function CertificateLink({
   certificate,
   children,
@@ -356,8 +349,6 @@ export default function About() {
             className={`about-certificate-preview${certificateVisible ? " is-visible" : ""}`}
             aria-hidden="true"
           >
-            {/* Both images stay loaded, so moving from one certificate to the
-                other swaps the preview instantly. */}
             {(Object.keys(CERTIFICATES) as CertificateKey[]).map((key) => (
               <Image
                 key={key}

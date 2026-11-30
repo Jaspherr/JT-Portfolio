@@ -1,6 +1,5 @@
 /* 01 — Design canvas */
 
-/* Runs past the canvas so it fills the whole stage around the fitted scene. */
 .sv-d-grid {
   inset: -120px -400px;
   background-image: radial-gradient(circle, var(--sv-bar) .6px, transparent .8px);

@@ -1,8 +1,5 @@
 .contact {
   position: relative;
-  /* With the footer wordmark below it, this fills the last screen exactly,
-     so scrolled to the end the contact content sits centred above the
-     half-cut letters instead of a screen's height away from them. */
   min-height: calc(100svh - var(--wordmark-visible));
   display: flex;
   align-items: center;
@@ -369,10 +366,6 @@
   border-radius: 2px;
 }
 
-/* Small laptops and landscape tablets: the page column is capped at 900px,
-   so beside the "Or find me elsewhere" label the three link cards left only
-   ~72px for each name and broke "LinkedIn" and "Résumé" mid-word. Putting
-   the label above the cards gives each name ~160px. */
 @media (min-width: 801px) and (max-width: 1100px) {
   .contact-bottom {
     grid-template-columns: 1fr;
@@ -388,10 +381,6 @@
   }
 }
 
-/* The closing screen only fills the viewport on landscape screens. On a
-   portrait tablet the screen is far taller than the content, so centring
-   it left large empty bands above and below; it keeps its section padding
-   instead, as on phones. */
 @media (min-width: 801px) and (orientation: portrait) {
   .contact {
     min-height: auto;

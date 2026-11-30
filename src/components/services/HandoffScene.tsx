@@ -13,8 +13,6 @@ import {
   type SceneSpec,
 } from "@/lib/scene";
 
-// The build happens in a small window on the right before it is delivered,
-// centred on the package's line of travel (canvas y 77).
 const WORKBENCH = "translate(130px, 22px) scale(.6)";
 const UNBUILT = "grayscale(1) opacity(.55)";
 const BUILT = "grayscale(0) opacity(1)";
@@ -25,7 +23,6 @@ const PIECES: [selector: string, x: number, y: number][] = [
   [".sv-m-img", -50, 5],
   [".sv-m-cards", 0, -30],
 ];
-// From the drop point to the nav button, the hero button and the media.
 const TOKENS: [x: number, y: number][] = [
   [47, -23],
   [-44, 17],
@@ -41,7 +38,6 @@ function token(at: number, x: number, y: number): SceneKey[] {
   ];
 }
 
-// Package, transfer and unpack, shared by the first delivery and every one after.
 function handoff(at: number): SceneSpec["tracks"] {
   const t = (time: number) => at + time;
 
@@ -129,8 +125,6 @@ function handoff(at: number): SceneSpec["tracks"] {
 const intro: SceneSpec = (() => {
   const tracks: SceneSpec["tracks"] = {
     ...handoff(0),
-
-    // The finished design is selected and grouped.
     ".sv-h-artname": [
       { at: 0, opacity: 1 },
       { at: 1.4, opacity: 1 },
@@ -146,8 +140,6 @@ const intro: SceneSpec = (() => {
       [2.3, 170, 214],
     ]),
     ".sv-h-sel": drawBox(0.6, 0.7, 1.5),
-
-    // Its contents are assembled into components, then styled by the tokens.
     ".sv-h-site": [
       { at: 0, opacity: 0, transform: WORKBENCH },
       { at: 2.8, opacity: 0 },
@@ -182,7 +174,6 @@ const intro: SceneSpec = (() => {
 
   return {
     duration: 8.9,
-    // Delivered: the live site holds for a moment before the next run.
     hold: 1.3,
     tracks,
     prepare: (root) => {
@@ -197,10 +188,6 @@ const intro: SceneSpec = (() => {
   };
 })();
 
-/* After the first launch the pipeline keeps running: each new feature is
-   designed, packaged, handed to development, assembled into the live page,
-   validated and shipped as the next version. */
-
 type Feature = {
   kind: string;
   name: string;
@@ -213,7 +200,6 @@ const FEATURES: Feature[] = [
   { kind: "signup", name: "Sign-up form", token: "--accent: #4D2D1A;" },
 ];
 
-// Where the design tokens land on the new section while it is on the workbench.
 const SECTION_TOKENS: [x: number, y: number][] = [
   [-30, 38],
   [0, 48],
@@ -248,7 +234,6 @@ function direct(): Director {
     const version = `v1.${state.version}`;
 
     Object.assign(tracks, {
-      // The live site steps back to the workbench and a new run begins.
       ".sv-h-site": [
         { at: 0, transform: "none", ease: GLIDE },
         { at: 0.9, transform: WORKBENCH },
@@ -273,8 +258,6 @@ function direct(): Director {
         ...tracks[".sv-h-s3 > em"].slice(1),
       ],
       ".sv-h-live": [{ at: 0, opacity: 1 }, { at: t(8.1), opacity: 1 }],
-
-      // The next feature is prepared on the design side.
       ".sv-h-art": [
         { at: 0, opacity: 0, transform: "translate(0px, 0px) scale(.92)" },
         { at: 0.5, opacity: 0, transform: "translate(0px, 0px) scale(.92)" },
@@ -297,8 +280,6 @@ function direct(): Director {
         [t(1.9), 146, 123],
       ]),
       ".sv-h-sel": drawBox(t(0.6), 0.7, t(1.5)),
-
-      // Development assembles it into the page, then the tokens style it.
       ".sv-h-page": [{ at: 0, filter: BUILT }],
       ".sv-h-page .sv-f": [
         { at: t(4.9), filter: BUILT },
@@ -323,7 +304,6 @@ function direct(): Director {
         { at: 0.75 + piece * 0.12, opacity: 0, transform: "scale(.7)" },
         { at: 1.05 + piece * 0.12, opacity: 1, transform: "none" },
       ];
-      // The live release stays up until the new section replaces it.
       tracks[`.sv-h-page .sv-f > i:nth-child(${piece})`] = [
         { at: t(4.9), opacity: state.scrolled ? 1 : 0, transform: "none" },
         { at: t(5.1), opacity: 0 },
@@ -335,8 +315,6 @@ function direct(): Director {
     SECTION_TOKENS.forEach(([x, y], index) => {
       tracks[`.sv-h-td-${index + 1}`] = token(t(6) + index * 0.1, x, y);
     });
-
-    // The first new section scrolls the page down to where it lands.
     if (!state.scrolled) {
       tracks[".sv-h-scroll"] = [
         { at: t(5), transform: "translateY(0px)", ease: GLIDE },

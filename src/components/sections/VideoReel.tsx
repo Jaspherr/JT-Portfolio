@@ -57,8 +57,6 @@ export default function VideoReel({ label, videos }: VideoReelProps) {
     if (!current || !dialog || dialog.open) return;
 
     dialog.showModal();
-    // The dialog would otherwise focus the player, and key presses inside a
-    // YouTube frame never reach the page, so Escape could not close it.
     dialog.querySelector<HTMLButtonElement>(".video-dialog-close")?.focus();
   }, [current]);
 
@@ -142,7 +140,6 @@ export default function VideoReel({ label, videos }: VideoReelProps) {
         data-lenis-prevent
         onClose={() => setCurrent(null)}
         onClick={(event) => {
-          // A click on the dialog itself, not its content, is on the backdrop.
           if (event.target === event.currentTarget) close();
         }}
       >

@@ -1,21 +1,3 @@
-/* The site's motion language — "drawn, then built".
-
-   The hero drafts the name and inks it; every other section speaks the same
-   vocabulary, picking the move that suits what it shows:
-
-     set    type rises out of its baseline (section headings)
-     frame  a frame is spec'd with its real size, then its content is
-            inked in from the left (project previews, Making stages)
-     ink    an outline is drawn, then filled from the left (the closing
-            "say hello.", echoing the hero)
-
-   useDraftOnView adds `data-drafted` when an element comes into view. The
-   hidden "before" states only exist under `.motion-draft` (set by that
-   hook) and when motion is allowed, so the finished page is always the
-   static fallback. Tokens live in tokens.css. */
-
-/* Frame spec overlay: corner crop marks and the measured size. It is a
-   construction aid — it shows while the frame is drafted, then fades. */
 .draft-spec {
   position: absolute;
   z-index: 6;
@@ -48,8 +30,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* set — headings rise out of their baseline, the way the hero's letters
-     are drawn up. */
   .motion-draft [data-draft="set"]:not([data-drafted]) {
     clip-path: inset(100% -6% -20% -6%);
   }
@@ -58,7 +38,6 @@
     animation: draft-set var(--t-set) var(--ease-set) .15s both;
   }
 
-  /* frame — spec'd, then inked from the left. */
   .motion-draft [data-draft="frame"]:not([data-drafted]) > :not(.draft-spec) {
     clip-path: inset(0 100% 0 0);
   }
@@ -71,8 +50,6 @@
     animation: draft-spec 2s linear both;
   }
 
-  /* ink — outline first, then filled from the left. Italic glyphs lean past
-     their box, so a little padding keeps the last letter whole. */
   .motion-draft [data-draft="ink"] {
     margin-right: -.12em;
     padding-right: .12em;

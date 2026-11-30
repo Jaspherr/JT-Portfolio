@@ -2,21 +2,10 @@ import { useEffect, type RefObject } from "react";
 
 import { prefersReducedMotion } from "@/lib/motion";
 
-// Loupe radius as a share of the name's font size, and how quickly the loupe
-// catches up with the pointer (per frame).
 const LENS_SIZE = 0.38;
 const FOLLOW = 0.2;
-// The ink has fully drained back into the drawing after this share of a
-// screen of scrolling.
 const DRAIN_DISTANCE = 0.6;
 
-/* Drives the hero's "drawn, then built" wordmark:
-   - measures the real cap height, baseline and letter widths so the
-     blueprint's guides and labels are true to the type;
-   - eases a loupe after the pointer that peels the ink back to the drawing;
-   - drains the ink back into the drawing as the hero scrolls away.
-   Everything is written to CSS variables on the heading; React never
-   re-renders. */
 export function useHeroBlueprint(nameRef: RefObject<HTMLElement | null>) {
   useEffect(() => {
     const name = nameRef.current;
@@ -38,9 +27,6 @@ export function useHeroBlueprint(nameRef: RefObject<HTMLElement | null>) {
       context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
 
       const metrics = context.measureText("H");
-      // Ask the layout where the baseline really is: a zero-size inline block
-      // sits on it. Working it out from the font's ascent and descent lands a
-      // few pixels low, which lifts the letters off both guides.
       const probe = document.createElement("span");
       probe.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
       first.append(probe);
@@ -98,7 +84,6 @@ export function useHeroBlueprint(nameRef: RefObject<HTMLElement | null>) {
       lens.ty = event.clientY - box.top;
       lens.tr = parseFloat(getComputedStyle(name).fontSize) * LENS_SIZE;
 
-      // Open from where the pointer came in, not from the last spot.
       if (lens.r < 1) {
         lens.x = lens.tx;
         lens.y = lens.ty;
@@ -116,15 +101,11 @@ export function useHeroBlueprint(nameRef: RefObject<HTMLElement | null>) {
 
     const drain = () => {
       const progress = Math.min(window.scrollY / (window.innerHeight * DRAIN_DISTANCE), 1);
-      // Ease in, so the first few pixels of scroll barely touch the ink.
       const amount = progress * progress;
       const width = built.getBoundingClientRect().width;
       const bleed = (blueprint.getBoundingClientRect().width - width) / 2;
 
       set("--drain", amount.toFixed(4));
-      // Where the drawing takes over from the ink, in the blueprint's own
-      // coordinates; pushed far right when nothing has drained so the
-      // guides' right-hand bleed stays hidden.
       set("--bp-stop", amount > 0 ? `${(bleed + width * (1 - amount)).toFixed(1)}px` : "99999px");
     };
 

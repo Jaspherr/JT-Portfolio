@@ -6,7 +6,6 @@
   --subtle: #76756e;
   --line: #e6e4dd;
   --paper: #fdfdfb;
-  /* Page backdrop: lavender wash and a hairline grid. */
   --backdrop: #f5f4fb;
   --backdrop-grid: rgb(96 92 170 / .055);
   --backdrop-cell: 76px;
@@ -14,7 +13,6 @@
   --soft: #f5f4ef;
   --green: #e5f4e6;
   --brown: #4D2D1A;
-  /* The same brown at heading and hero-name size, where dark mode can go deeper. */
   --brown-heading: var(--brown);
   --brown-name: var(--brown);
   --font-plus-jakarta: "Plus Jakarta Sans", "Plus Jakarta Sans Fallback";
@@ -25,32 +23,20 @@
   --font-number: var(--font-space-grotesk), sans-serif;
 
   --ease: cubic-bezier(.16, 1, .3, 1);
-  /* Interface chrome (navigation, theme toggle, case-study page) entering. */
   --ease-ui: cubic-bezier(.22, 1, .36, 1);
 
-  /* Motion language — "drawn, then built" (see src/styles/draft.css).
-     Ink is drawn with an even, deliberate stroke; type settles
-     with a long, soft landing. Every entrance uses one of these. */
   --ease-draw: cubic-bezier(.65, 0, .35, 1);
   --ease-set: cubic-bezier(.19, 1, .22, 1);
   --t-set: 1s;
   --t-ink: .9s;
-  /* Theme reveal: gentle at its fastest. Across a whole screen, a steeper curve
-     moves the edge so far per frame that it looks like dropped frames. */
   --ease-reveal: cubic-bezier(.37, 0, .63, 1);
   --t-reveal: .75s;
 
-  /* Chapter headings share one scale per breakpoint. On desktop it matches
-     "Selected things", which its narrow column caps at about 52px. */
   --section-title: clamp(38px, 3.6vw, 52px);
   --section-title-tablet: clamp(42px, 8vw, 58px);
   --section-title-mobile: clamp(38px, 11vw, 50px);
   --section-title-tracking: -.06em;
 
-  /* Closing footer wordmark (footer.css). Its visible height is shared so
-     the Contact section and the wordmark fill the last screen together:
-     the top margin plus the upper half (0.39em) of letters sized to the
-     width between the gutters (100vw over the word's 4.17em). */
   --wordmark-gutter: clamp(14px, 2.4vw, 44px);
   --wordmark-gap: clamp(4px, 1vw, 16px);
   --wordmark-visible: calc(var(--wordmark-gap) + (100vw - 2 * var(--wordmark-gutter)) / 4.17 * .39);
@@ -74,7 +60,6 @@
   --brown-name: #6f4326;
 }
 
-/* Dense screens can draw a true half-pixel hairline. */
 @media (min-resolution: 2dppx) {
   :root {
     --backdrop-line: .5px;
