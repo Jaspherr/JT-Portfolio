@@ -697,6 +697,24 @@
   transition: transform .4s var(--ease);
 }
 
+/* A plain note in place of the repository link, when the code is private. */
+.project-repo-note {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--muted);
+}
+
+.project-repo-note svg {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+  stroke-width: 1.8;
+  color: var(--brown);
+}
+
 .project-github-link {
   gap: 20px;
   color: var(--muted);

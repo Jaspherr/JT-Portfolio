@@ -5,7 +5,7 @@ export const projects: Project[] = [
     slug: "clarify-risksense",
     title: "Clarify",
     type: "Admin Platform · UI/UX",
-    githubUrl: "https://github.com/marcelee0713/boomintern2025",
+    repoNote: "Private company repository",
     images: [
       {
         src: "/projects/Clarify/DashboardV2.png",

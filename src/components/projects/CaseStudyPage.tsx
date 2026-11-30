@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowUpRight, Github } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Github, Lock } from "lucide-react";
 import { Link } from "react-router";
 
 import CaseStudyNavigation from "@/components/projects/CaseStudyNavigation";
@@ -158,6 +158,14 @@ export default function CaseStudyPage({ project }: Props) {
               </span>
               <ArrowUpRight className="case-action-arrow" aria-hidden="true" />
             </a>
+          </div>
+        )}
+        {!project.githubUrl && project.repoNote && (
+          <div className="case-actions">
+            <p className="case-note">
+              <Lock aria-hidden="true" />
+              <span>{project.repoNote}</span>
+            </p>
           </div>
         )}
       </section>
