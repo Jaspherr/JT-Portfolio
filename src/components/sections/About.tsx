@@ -3,6 +3,7 @@ import {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type FocusEvent,
   type PointerEvent,
   type ReactNode,
@@ -15,8 +16,6 @@ import Image from "@/components/ui/Image";
 import { experience } from "@/data/experience";
 import { skills } from "@/data/skills";
 
-// Certificates previewed beside the cursor in "Along the way". Both share one
-// floating preview and one set of hover handlers.
 const CERTIFICATES = {
   bsdp: {
     src: "/certificate/BSDP.png",
@@ -29,6 +28,21 @@ const CERTIFICATES = {
 } as const;
 
 type CertificateKey = keyof typeof CERTIFICATES;
+
+/* False while prerendering and during hydration, true straight after. The
+   certificate preview is a portal into document.body, which doesn't exist on
+   the server; rendering it in the first client pass made the hydrated tree
+   differ from the prerendered HTML (React error #418) and React threw the
+   whole page away and re-rendered it. */
+const subscribeToNothing = () => () => {};
+
+function useHydrated() {
+  return useSyncExternalStore(
+    subscribeToNothing,
+    () => true,
+    () => false,
+  );
+}
 
 const CERTIFICATE_LINK = "about-certificate-trigger";
 
@@ -81,6 +95,7 @@ function CertificateLink({
 }
 
 export default function About() {
+  const hydrated = useHydrated();
   const certificateRef = useRef<HTMLSpanElement>(null);
   const [certificateVisible, setCertificateVisible] = useState(false);
   // Which certificate the preview shows. Kept while the preview fades out,
@@ -334,7 +349,7 @@ export default function About() {
           </section>
         </div>
       </section>
-      {typeof document !== "undefined" &&
+      {hydrated &&
         createPortal(
           <span
             ref={certificateRef}

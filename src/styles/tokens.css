@@ -46,6 +46,14 @@
   --section-title-tablet: clamp(42px, 8vw, 58px);
   --section-title-mobile: clamp(38px, 11vw, 50px);
   --section-title-tracking: -.06em;
+
+  /* Closing footer wordmark (footer.css). Its visible height is shared so
+     the Contact section and the wordmark fill the last screen together:
+     the top margin plus the upper half (0.39em) of letters sized to the
+     width between the gutters (100vw over the word's 4.17em). */
+  --wordmark-gutter: clamp(14px, 2.4vw, 44px);
+  --wordmark-gap: clamp(4px, 1vw, 16px);
+  --wordmark-visible: calc(var(--wordmark-gap) + (100vw - 2 * var(--wordmark-gutter)) / 4.17 * .39);
 }
 
 :root[data-theme="dark"] {
