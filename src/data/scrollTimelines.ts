@@ -88,6 +88,16 @@ const contactElsewhere: TimelineSpec = {
   ],
 };
 
+// The closing wordmark rises out of its baseline, like the section headings'
+// "set" move. Triggered by its position, so it plays at the end of the page.
+const footerWordmark: TimelineSpec = {
+  scope: ".footer-wordmark",
+  start: 0.96,
+  tweens: [
+    { targets: ".footer-wordmark-text", from: { clipInset: [100, 0], y: 28 }, duration: 1, ease: "power4.out", flat: true, clearTransform: true },
+  ],
+};
+
 export const homeTimelines: TimelineSpec[] = [
   headingRise,
   services,
@@ -98,6 +108,7 @@ export const homeTimelines: TimelineSpec[] = [
   about,
   contact,
   contactElsewhere,
+  footerWordmark,
 ];
 
 export const caseStudyTimelines: TimelineSpec[] = [
