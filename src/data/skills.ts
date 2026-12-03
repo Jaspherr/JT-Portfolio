@@ -3,15 +3,15 @@ import type { Skill } from "@/types";
 export const skills: Skill[] = [
   {
     n: "01",
-    title: "Code",
-    desc: "What I build with.",
-    chips: ["React", "TypeScript", "JavaScript", "HTML & CSS", "Dart", "Python", "Java", "Git"],
-  },
-  {
-    n: "02",
     title: "Design",
     desc: "Where things get figured out.",
     chips: ["Figma", "Wireframing", "Prototyping", "Research", "Design systems"],
+  },
+  {
+    n: "02",
+    title: "Code",
+    desc: "What I build with.",
+    chips: ["React", "TypeScript", "JavaScript", "HTML & CSS", "Dart", "Python", "Java", "Git"],
   },
   {
     n: "03",
