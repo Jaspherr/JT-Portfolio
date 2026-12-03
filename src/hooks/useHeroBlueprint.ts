@@ -37,6 +37,17 @@ export function useHeroBlueprint(nameRef: RefObject<HTMLElement | null>) {
       set("--bp-base", `${baseline.toFixed(1)}px`);
       set("--bp-cap", `${(baseline - capHeight).toFixed(1)}px`);
 
+      // Where "I'M" draws its baseline inside its own box, so CSS can stand it
+      // on the cap-height guide whatever the serif's metrics.
+      const im = name.querySelector<HTMLElement>(".hero-im");
+      if (im) {
+        const imProbe = probe.cloneNode() as HTMLElement;
+        im.append(imProbe);
+        const imBaseline = imProbe.getBoundingClientRect().top - im.getBoundingClientRect().top;
+        imProbe.remove();
+        set("--im-baseline", `${imBaseline.toFixed(1)}px`);
+      }
+
       const capLabel = blueprint.querySelector(".hero-bp-cap em");
       const baseLabel = blueprint.querySelector(".hero-bp-base em");
       if (capLabel) capLabel.textContent = `Cap height · ${Math.round(capHeight)} px`;
