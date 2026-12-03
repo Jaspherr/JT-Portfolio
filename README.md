@@ -4,11 +4,11 @@ A personal space for design, front-end work and the experiments in between.
 
 **Live site:** [jtfolio.vercel.app](https://jtfolio.vercel.app)
 
-![The portfolio's hero: the name "JASPHER" set large across the screen, with "an AI Design Engineer who enjoys figuring things out" beneath it and a short introduction on the right.](.github/assets/portfolio-preview.webp)
+![The portfolio's hero: the name "JASPHER" set large across the screen, with "a Design Engineer who enjoys figuring things out" beneath it and a short introduction on the right.](.github/assets/portfolio-preview.webp)
 
 ## About
 
-I'm an AI Design Engineer: I design interfaces and build them with the help of
+I'm a Design Engineer: I design interfaces and build them with the help of
 AI. This site is where I share the projects I've worked on, how I approach
 design and code, and a few things I tried along the way.
 

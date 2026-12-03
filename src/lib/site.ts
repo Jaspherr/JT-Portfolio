@@ -16,10 +16,10 @@ export const SITE_URL = normalizeSiteUrl(
 
 export const SITE_NAME = "Jaspher Tania Portfolio";
 
-export const SITE_TITLE = "Jaspher Tania | AI Design Engineer";
+export const SITE_TITLE = "Jaspher Tania | Design Engineer";
 
 export const SITE_DESCRIPTION =
-  "Jaspher Tania is an AI Design Engineer who designs interfaces and then builds them. Projects, animated experiments and notes along the way.";
+  "Jaspher Tania is a Design Engineer who designs interfaces and then builds them. Projects, animated experiments and notes along the way.";
 
 export const SOCIAL_LINKS = {
   github: "https://github.com/jaspherr",
