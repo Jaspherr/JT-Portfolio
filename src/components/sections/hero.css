@@ -198,7 +198,10 @@
   position: absolute;
   z-index: 3;
   left: .01em;
-  bottom: calc(100% + .02em);
+  /* Stands on the cap-height guide: its baseline (measured into
+     --im-baseline by useHeroBlueprint) sits on the line the letters' tops
+     touch. The fallback is Georgia's baseline at line-height 1. */
+  top: calc(var(--bp-cap) - var(--im-baseline, .85em));
   font-family: Georgia, serif;
   font-size: clamp(24px, 2.4vw, 40px);
   font-style: italic;
@@ -555,6 +558,7 @@
   }
 
   .hero-im {
+    top: auto;
     bottom: calc(100% + 12px);
     font-size: clamp(20px, 5vw, 28px);
   }
