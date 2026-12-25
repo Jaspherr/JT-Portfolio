@@ -29,28 +29,36 @@ export const caseStudies: Record<string, CaseStudy> = {
     ],
 
     challenge: {
-      heading: "Making complex risk information easier to review.",
+      heading: "Making long, complex information easier to take in.",
       description: [
-        "Clarify is a risk-analysis admin platform built around document analysis, information review, and risk assessment.",
-        "The hard part was keeping a lot of analysis information organized and easy to move through across several stages of the workflow.",
+        "Clarify is a risk-analysis platform with three tools: one checks content for bias and credibility, one summarizes it, and one scores business risk.",
       ],
     },
 
+    story: [
+      {
+        label: "The hard part",
+        text: "Five of us brainstormed how people should receive a simplified version of something long and complex.",
+      },
+      {
+        label: "What we tried first",
+        text: "Our first idea took after ChatGPT, but we were worried it would look too much like it.",
+      },
+      {
+        label: "Where it went",
+        text: "A colleague designed another version where people drag and drop their files. It worked better, so we went with it.",
+      },
+      {
+        label: "What I'd change now",
+        text: "I'd redesign and finish the screens I didn't get to, and update the content.",
+      },
+    ],
+
     strategy: {
-      introduction:
-        "The experience is split into four clear stages: entry, dashboard, analysis preview, and results. Users keep their bearings as they move through the platform.",
-
-      designPrinciples: [
-        "Separate major workflow stages into clearly defined views.",
-        "Use progressive disclosure for detailed analysis information.",
-        "Maintain visual consistency across dashboard, modal, and result states.",
-        "Refine the interface iteratively through collaboration and review.",
-      ],
-
       technicalConsiderations: [
         "I handled the admin UI/UX design and contributed to the front-end, working with three backend developers and another front-end developer.",
         "The product used ReactJS, FastAPI, Python, OpenAI, and PostgreSQL across the analysis workflow.",
-        "Reviews with our mentor and QA tester kept decisions focused on what users needed instead of extra complexity.",
+        "Our mentor and QA tester reviewed the work as it progressed.",
       ],
     },
 
@@ -212,6 +220,10 @@ export const caseStudies: Record<string, CaseStudy> = {
       {
         label: "Where it went",
         text: "I improved that for each side, then researched and designed more features that would help them. The screens include a distance reminder for commuters and seat status for drivers.",
+      },
+      {
+        label: "What came up in review",
+        text: "Someone asked for an admin side with analytics, reviews and an SOS feature. I had trouble keeping it compact and consistent on mobile and desktop, so I asked AI for layout ideas, showed the ones that fit to the team, and we worked it out together.",
       },
       {
         label: "What I'd change now",
@@ -425,7 +437,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     projectType: "Herbal Plant Identification Application",
     year: "2025–2026",
     duration: "Several days",
-    context: "Team UI improvement project",
+    context: "Capstone project · UI/UX support",
     team: "5-member team · external design support",
     audience: "General users",
     stack: "Dart",
@@ -434,38 +446,45 @@ export const caseStudies: Record<string, CaseStudy> = {
     tags: ["Mobile", "UI/UX", "Front-End"],
 
     impact:
-      "Redesigned the team's existing interface, refined the front-end, and handed the updated work back to the team to integrate.",
+      "Redesigned a capstone team's mobile app, then built the new interface into its front-end. The team used it in the final app.",
 
     contributions: [
       "UI/UX Redesign",
-      "Interface Refinement",
+      "Wireframes & Layout Specs",
       "Front-End Development",
-      "Team Handoff",
     ],
 
     challenge: {
-      heading: "Improving an existing mobile experience without losing its purpose.",
+      heading: "Giving a working app a cleaner design.",
       description: [
         "HerbaPlant is a mobile app for identifying herbal plants and showing useful information about them.",
-        "I wasn't starting from scratch. The job was to improve the team's existing interface and make its visuals and interactions more consistent.",
       ],
     },
 
+    story: [
+      {
+        label: "Why I joined",
+        text: "HerbaPlant was another team's capstone. They were already handling the documentation, backend and front-end, so I offered to take on the UI/UX.",
+      },
+      {
+        label: "What I kept",
+        text: "I used their old design as a reference and kept every feature working the way they intended.",
+      },
+      {
+        label: "What I changed",
+        text: "Almost every screen got a new look, from logging in and scanning to the plant pages and the chatbot.",
+      },
+      {
+        label: "Where it ended up",
+        text: "The team used the redesign, and I built it into the front-end myself.",
+      },
+    ],
+
     strategy: {
-      introduction:
-        "The redesign was about refinement: improving what was there, keeping the app's purpose intact, and getting the work ready for the team to integrate.",
-
-      designPrinciples: [
-        "Improve rather than redesign without reason.",
-        "Create consistency across authentication, scanning, information, and conversational views.",
-        "Keep primary mobile actions easy to identify.",
-        "Prepare refinements in a form that could be handed back to the team.",
-      ],
-
       technicalConsiderations: [
-        "Led the UI redesign and refined the mobile front-end for an existing five-member team project.",
         "The team was on a tight deadline, so I focused on static wireframes and layout specs instead of a long interactive prototyping cycle.",
-        "I translated the updated interface into Dart and handed it back to the team to integrate.",
+        "I built the updated interface in Dart, inside the team's existing project.",
+        "The team owned the backend and documentation.",
       ],
     },
 
@@ -480,7 +499,7 @@ export const caseStudies: Record<string, CaseStudy> = {
         userValue:
           "Takes users straight to what the app is for.",
         implementation:
-          "Refined as part of the interface and front-end improvements.",
+          "I redesigned this screen and built it into the front-end.",
       },
       {
         number: "02",
@@ -523,14 +542,13 @@ export const caseStudies: Record<string, CaseStudy> = {
     results: {
       outcomes: [
         "Redesigned the team's existing mobile interface.",
-        "Refined the front-end implementation.",
-        "Made the core screens more consistent.",
-        "Handed the updated work back to the team to integrate.",
+        "Built the new interface into the front-end.",
+        "Kept the app's features working as the team intended.",
+        "The team used the redesign in the final app.",
       ],
       takeaways: [
         "Before changing a design, it's worth working out what already works.",
         "Consistency matters even more when one mobile app mixes scanning, reading, and chatting.",
-        "Handing work back to the team cleanly is part of design and development too.",
       ],
     },
   },
@@ -606,7 +624,7 @@ export const caseStudies: Record<string, CaseStudy> = {
         image: "/projects/USE/Home.png",
         imageType: "mobile",
         description:
-          "The main screen for reaching student features.",
+          "The main screen, where students choose their department.",
         userValue:
           "Puts everyday student tasks in one place.",
         implementation:
@@ -618,9 +636,9 @@ export const caseStudies: Record<string, CaseStudy> = {
         image: "/projects/USE/Profile1.png",
         imageType: "mobile",
         description:
-          "A dedicated profile screen.",
+          "A profile with the student's requests and their history.",
         userValue:
-          "Keeps each student's information apart from general app content.",
+          "Students can see what is requested, pending, reserved or ready to claim.",
         implementation:
           "Built as part of the coordinated mobile front-end.",
       },

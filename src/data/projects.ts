@@ -130,7 +130,7 @@ export const projects: Project[] = [
     role: "UI/UX Designer · Front-End Developer",
 
     outcome:
-      "Redesigned the team's existing interface, refined the front-end, and handed the updated work back to the team to integrate.",
+      "Redesigned a capstone team's mobile app and built the new interface into its front-end. The team used it in the final app.",
   },
 
   {
