@@ -13,8 +13,12 @@
   padding-top: clamp(40px, 5.6vh, 60px);
 }
 
+/* Shrink-wraps the name and centres it, so it stays centred when a short
+   viewport (the 44svh cap below) makes it narrower than the shell. */
 .hero-lockup {
   position: relative;
+  display: grid;
+  justify-content: center;
 }
 
 .hero h1 {

@@ -100,6 +100,10 @@
   }
 }
 
+:root[data-theme="dark"] .not-found-number {
+  color: color-mix(in srgb, var(--brown) 30%, transparent);
+}
+
 @media (max-width: 600px) {
   .not-found {
     padding: 17px;

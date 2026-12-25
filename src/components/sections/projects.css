@@ -256,7 +256,7 @@
   display: grid;
   grid-template-columns: 27px 1fr;
   align-items: center;
-  height: 25px;
+  min-height: 25px;
   padding: 4px 0;
   border-bottom: 1px solid var(--line);
 }
@@ -762,6 +762,20 @@
   .project-case-study-link:hover .project-action-arrow,
   .project-github-link:hover .project-action-arrow {
     transform: translate(2px, -2px);
+  }
+}
+
+/* Three columns need more room than the card has here, so "What I did" sits
+   above its list instead of beside it. */
+@media (min-width: 801px) and (max-width: 1179px) {
+  .project-impact {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    row-gap: 6px;
+  }
+
+  .project-result {
+    grid-row: 1 / span 2;
   }
 }
 

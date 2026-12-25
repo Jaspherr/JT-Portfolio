@@ -251,6 +251,12 @@
   pointer-events: auto;
 }
 
+/* On html, not body: html already sets overflow-x, so overflow on body never
+   reaches the viewport. */
+html:has(.mobile-nav.is-open) {
+  overflow: hidden;
+}
+
 .mobile-nav-panel {
   width: min(84vw, 360px);
   height: 100%;

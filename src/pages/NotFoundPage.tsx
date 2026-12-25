@@ -20,7 +20,7 @@ export default function NotFoundPage() {
           </h1>
 
           <p className="not-found-description">
-            The page you&apos;re looking for may have been moved,
+            The page you&apos;re looking for may have been moved,{" "}
             <br />
             renamed, or never existed.
           </p>

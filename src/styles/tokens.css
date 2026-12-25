@@ -2,8 +2,8 @@
   color-scheme: light;
   --ink: #11110f;
   --text: #272724;
-  --muted: #74736d;
-  --subtle: #76756e;
+  --muted: #706f69;
+  --subtle: #71706a;
   --line: #e6e4dd;
   --paper: #fdfdfb;
   --backdrop: #f5f4fb;
@@ -55,7 +55,7 @@
   --backdrop-grid: rgb(255 255 255 / .045);
   --soft: #0c0c0c;
   --green: #17341f;
-  --brown: #a16741;
+  --brown: #a56a43;
   --brown-heading: #80502f;
   --brown-name: #6f4326;
 }

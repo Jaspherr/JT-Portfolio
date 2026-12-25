@@ -142,6 +142,20 @@
   white-space: nowrap;
 }
 
+/* Invisible hit areas: the labels are 11-14px tall, too small to tap. */
+.case-back,
+.case-home a {
+  position: relative;
+}
+
+.case-study-nav-links a::before,
+.case-back::before,
+.case-home a::before {
+  content: "";
+  position: absolute;
+  inset: -12px -4px;
+}
+
 .case-hero {
   padding-top: 28px;
 }
@@ -158,7 +172,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font: 600 8px/1 var(--font-display);
+  font: 600 11px/1 var(--font-display);
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--muted);

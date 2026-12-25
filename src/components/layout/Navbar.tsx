@@ -11,6 +11,9 @@ import { cn } from "@/lib/utils";
 const FOCUSABLE =
   'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+// Matches the navbar.css breakpoint where the inline links replace the menu.
+const DESKTOP_NAV = "(min-width: 851px)";
+
 const RESUME_LABEL = "Open Jaspher Tania résumé in a new tab";
 
 function useActiveSection() {
@@ -23,22 +26,22 @@ function useActiveSection() {
 
     if (!sections.length) return;
 
-    const latestEntries = new Map<Element, IntersectionObserverEntry>();
+    const crossing = new Set<Element>();
 
+    // The active section is the one crossing a line near mid-screen. Sections
+    // can be many screens tall, so a share-of-section threshold never fires.
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => latestEntries.set(entry.target, entry));
+        entries.forEach(({ target, isIntersecting }) => {
+          if (isIntersecting) crossing.add(target);
+          else crossing.delete(target);
+        });
 
-        const visible = Array.from(latestEntries.values())
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        const current = sections.find((section) => crossing.has(section));
 
-        setActiveSection(visible ? `#${visible.target.id}` : "");
+        setActiveSection(current ? `#${current.id}` : "");
       },
-      {
-        threshold: [0.2, 0.45, 0.7],
-        rootMargin: "-10% 0px -45% 0px",
-      },
+      { rootMargin: "-45% 0px -54% 0px" },
     );
 
     sections.forEach((section) => observer.observe(section));
@@ -88,8 +91,13 @@ export default function Navbar() {
       }
     };
 
+    const desktop = window.matchMedia(DESKTOP_NAV);
+    const closeOnDesktop = () => {
+      if (desktop.matches) setIsOpen(false);
+    };
+
     if (isOpen) {
-      document.body.style.overflow = "hidden";
+      desktop.addEventListener("change", closeOnDesktop);
       window.addEventListener("keydown", handleKeyDown);
       wasOpen.current = true;
       closeButtonRef.current?.focus();
@@ -99,7 +107,7 @@ export default function Navbar() {
     }
 
     return () => {
-      document.body.style.overflow = "";
+      desktop.removeEventListener("change", closeOnDesktop);
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen]);
@@ -176,6 +184,7 @@ export default function Navbar() {
         id="mobile-nav"
         className={cn("mobile-nav", isOpen && "is-open")}
         aria-hidden={!isOpen}
+        data-lenis-prevent
         onClick={(event) => {
           if (event.target === event.currentTarget) closeMenu();
         }}
