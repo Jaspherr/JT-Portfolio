@@ -15,9 +15,12 @@ export type LayerComparison = {
   frame: { width: number; height: number };
   drawn: { src: string; alt: string };
   built: { src: string; alt: string };
-  captions: Record<"compare" | "drawn" | "specified" | "built", string>;
-  outlines: [x: number, y: number, width: number, height: number][];
-  measures: { axis: "x" | "y"; x: number; y: number; length: number }[];
+  versions?: [before: string, after: string];
+  captions: Record<"compare" | "drawn" | "built", string> & {
+    specified?: string;
+  };
+  outlines?: [x: number, y: number, width: number, height: number][];
+  measures?: { axis: "x" | "y"; x: number; y: number; length: number }[];
   changes: {
     title: string;
     text: string;
@@ -26,6 +29,8 @@ export type LayerComparison = {
 };
 
 export type CaseStudyLayers = {
+  label: string;
+  heading: [first: string, second: string];
   introduction: string;
   comparisons: LayerComparison[];
 };

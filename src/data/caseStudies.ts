@@ -54,6 +54,53 @@ export const caseStudies: Record<string, CaseStudy> = {
       ],
     },
 
+    layers: {
+      label: "VERSION 1 TO 2",
+      heading: ["A first version,", "then refined."],
+      introduction:
+        "Two versions of the dashboard from my Figma file. Drag across the screen, pick a version, or choose a note to see it marked.",
+      comparisons: [
+        {
+          title: "Admin dashboard",
+          text: "The layout stayed the same. The changes are in the activity list and the menu.",
+          type: "web",
+          frame: { width: 1920, height: 1080 },
+          versions: ["Version 1", "Version 2"],
+          drawn: {
+            src: "/projects/Clarify/DashboardV1.png",
+            alt: "Version 1 of the Clarify dashboard, with a Recent Activity list of generated summaries and analyses, each with a file name and a time.",
+          },
+          built: {
+            src: "/projects/Clarify/DashboardV2.png",
+            alt: "Version 2 of the Clarify dashboard, with a Recent Activity list of people, each with initials, an email address, an action and a time.",
+          },
+          captions: {
+            compare: "Version 1 is on the left and version 2 is on the right.",
+            drawn:
+              "Version 1 in Figma. The bottom of the frame is cropped to match version 2.",
+            built: "Version 2 in Figma. The emails and numbers are placeholders.",
+          },
+          changes: [
+            {
+              title: "Each row starts with a person",
+              text: "Version 1 rows started with an event and a file name. Version 2 shows initials, a name and an email instead.",
+              area: [16.4, 46.7, 15, 53],
+            },
+            {
+              title: "The action moved to the right",
+              text: "What the person did now sits above the time, on the right side of the row.",
+              area: [58.9, 46.7, 10.6, 24.4],
+            },
+            {
+              title: "The menu matches the page",
+              text: "Version 1 highlighted Users while showing the dashboard. Version 2 highlights Dashboard.",
+              area: [1.1, 8.2, 11.8, 4.5],
+            },
+          ],
+        },
+      ],
+    },
+
     features: [
       {
         number: "01",
@@ -182,6 +229,8 @@ export const caseStudies: Record<string, CaseStudy> = {
     },
 
     layers: {
+      label: "DRAWN TO BUILT",
+      heading: ["Drawn, specified,", "then built."],
       introduction:
         "Two profile pages, from my Figma file to the running product. Drag across a screen, pick a layer, or choose a note to see it marked.",
       comparisons: [

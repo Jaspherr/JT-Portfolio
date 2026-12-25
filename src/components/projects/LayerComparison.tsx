@@ -22,8 +22,26 @@ export default function LayerComparison({
 }: {
   comparison: Comparison;
 }) {
-  const { title, text, type, frame, drawn, built, captions, changes } =
-    comparison;
+  const {
+    title,
+    text,
+    type,
+    frame,
+    drawn,
+    built,
+    versions,
+    captions,
+    outlines = [],
+    measures = [],
+    changes,
+  } = comparison;
+  const layers = versions
+    ? [
+        { id: "drawn" as const, label: versions[0] },
+        { id: "built" as const, label: versions[1] },
+      ]
+    : LAYERS;
+  const [before, after] = versions ?? ["the design", "the build"];
   const [drawnShare, setDrawnShare] = useState(50);
   const [measured, setMeasured] = useState(false);
   const [dragging, setDragging] = useState(false);
@@ -99,7 +117,7 @@ export default function LayerComparison({
           role="group"
           aria-label={`Choose a layer for the ${title.toLowerCase()}`}
         >
-          {LAYERS.map(({ id, label }) => (
+          {layers.map(({ id, label }) => (
             <button
               key={id}
               type="button"
@@ -122,7 +140,7 @@ export default function LayerComparison({
               className={cn("layers-spec", measured && "is-visible")}
               aria-hidden="true"
             >
-              {comparison.outlines.map(([x, y, width, height]) => (
+              {outlines.map(([x, y, width, height]) => (
                 <i
                   key={`${x}-${y}`}
                   className="layers-outline"
@@ -134,7 +152,7 @@ export default function LayerComparison({
                   }}
                 />
               ))}
-              {comparison.measures.map(({ axis, x, y, length }) => (
+              {measures.map(({ axis, x, y, length }) => (
                 <span
                   key={`${axis}-${x}-${y}`}
                   className={`layers-measure layers-measure--${axis}`}
@@ -180,8 +198,8 @@ export default function LayerComparison({
               min={0}
               max={100}
               value={drawnShare}
-              aria-label={`Compare the design with the build: ${title}`}
-              aria-valuetext={`${drawnShare}% design, ${100 - drawnShare}% build`}
+              aria-label={`Compare ${before} with ${after}: ${title}`}
+              aria-valuetext={`${drawnShare}% ${before}, ${100 - drawnShare}% ${after}`}
               onChange={(event) => {
                 setDragging(true);
                 setDrawnShare(Number(event.target.value));

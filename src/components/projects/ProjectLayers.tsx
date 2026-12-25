@@ -14,13 +14,13 @@ export default function ProjectLayers({ layers, number }: Props) {
     >
       <div className="case-section-heading">
         <span>{number}</span>
-        <p id="case-layers-label">DRAWN TO BUILT</p>
+        <p id="case-layers-label">{layers.label}</p>
       </div>
       <div className="case-features-header">
         <h2 data-draft="set">
-          Drawn, specified,
+          {layers.heading[0]}
           <br />
-          <em>then built.</em>
+          <em>{layers.heading[1]}</em>
         </h2>
         <p>{layers.introduction}</p>
       </div>
