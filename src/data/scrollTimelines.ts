@@ -1,3 +1,4 @@
+import type { LayerSpec } from "@/lib/horizontal-scroll";
 import type { TimelineSpec } from "@/lib/scroll-timeline";
 
 const headingRise: TimelineSpec = {
@@ -38,6 +39,18 @@ const projectCase: TimelineSpec = {
     { targets: ".project-footer", from: { opacity: 0, y: 10 }, duration: 0.4, ease: "power3.out", at: "-=0.35" },
   ],
 };
+
+export const projectTimelines: TimelineSpec[] = [projectCase];
+
+export const projectLayers: LayerSpec[] = [
+  { targets: ".project-case-number", lag: 0.05, over: 0.6 },
+  { targets: ".project-case-heading h3", lag: 0.12, over: 0.6 },
+  { targets: ".project-visual, .project-footer", rise: 0.16, over: 0.6 },
+  { targets: ".project-case-reverse .project-case-heading", rise: 0.22, over: 0.6 },
+  { targets: ".project-web-carousel, .project-mobile-carousel, .project-sakay-carousel", drift: -0.05 },
+  { targets: ".project-summary", rise: 0.07, over: 0.26 },
+  { targets: ".project-impact", rise: 0.14, over: 0.26 },
+];
 
 const explored: TimelineSpec = {
   scope: ".explored-heading",
@@ -98,7 +111,6 @@ export const homeTimelines: TimelineSpec[] = [
   headingRise,
   services,
   serviceRow,
-  projectCase,
   explored,
   exploredItem,
   about,

@@ -175,6 +175,10 @@
   }
 }
 
+.project-details {
+  display: contents;
+}
+
 .project-summary {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(180px, .55fr);
