@@ -1,3 +1,11 @@
+.services-accent {
+  overflow: hidden;
+}
+
+.services-accent span {
+  transform-origin: left;
+}
+
 .section-heading>p,
 .services-heading>p,
 .projects-heading-description {

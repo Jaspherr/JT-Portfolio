@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowUpRight, Github, Lock } from "lucide-react";
-import { useLayoutEffect, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 
 import CaseStudyNavigation from "@/components/projects/CaseStudyNavigation";
@@ -8,8 +8,9 @@ import { caseStudyTimelines } from "@/data/scrollTimelines";
 import { useDraftOnView } from "@/hooks/useDraftOnView";
 import { useScrollTimelines } from "@/hooks/useScrollTimelines";
 import {
-  finishProjectTransition,
+  HERO_SIZES,
   isProjectTransition,
+  playProjectTransition,
 } from "@/lib/project-transition";
 import { RESUME_URL } from "@/lib/site";
 import { cn, padIndex } from "@/lib/utils";
@@ -37,7 +38,12 @@ export default function CaseStudyPage({ project }: Props) {
 
   const [continued] = useState(isProjectTransition);
 
-  useLayoutEffect(finishProjectTransition, []);
+  const page = useRef<HTMLElement>(null);
+
+  useLayoutEffect(
+    () => (page.current ? playProjectTransition(page.current) : undefined),
+    [],
+  );
 
   const technicalConsiderations =
     project.strategy.technicalConsiderations ?? [];
@@ -77,6 +83,7 @@ export default function CaseStudyPage({ project }: Props) {
 
   return (
     <main
+      ref={page}
       className={cn("case-study", continued && "is-continued")}
       aria-labelledby="case-title"
     >
@@ -141,7 +148,7 @@ export default function CaseStudyPage({ project }: Props) {
                 fill
                 loading="eager"
                 fetchPriority="high"
-                sizes="(max-width: 480px) 88vw, (max-width: 800px) 90vw, 1120px"
+                sizes={HERO_SIZES}
               />
             </div>
           </div>

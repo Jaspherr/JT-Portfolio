@@ -3,8 +3,10 @@ import { Fragment, type CSSProperties, type MouseEvent } from "react";
 import { Link, useNavigate } from "react-router";
 
 import Image from "@/components/ui/Image";
+import { caseStudies } from "@/data/caseStudies";
 import { useDragCarousel } from "@/hooks/useDragCarousel";
-import { startProjectTransition } from "@/lib/project-transition";
+import { getImageRatio, preloadImage } from "@/lib/image-srcset";
+import { HERO_SIZES, startProjectTransition } from "@/lib/project-transition";
 import { cn, padIndex } from "@/lib/utils";
 import type { Project } from "@/types";
 
@@ -35,6 +37,12 @@ export default function ProjectCard({
     useDragCarousel(images.length, startImage);
   const navigate = useNavigate();
   const path = `/projects/${slug}`;
+
+  function preloadHero() {
+    const hero = caseStudies[slug]?.heroImage;
+
+    if (hero) preloadImage(hero, HERO_SIZES);
+  }
 
   function openCaseStudy(event: MouseEvent<HTMLAnchorElement>) {
     const card = event.currentTarget.closest(".project-case");
@@ -142,6 +150,7 @@ export default function ProjectCard({
                     {
                       "--slide-offset": offset,
                       "--slide-distance": distance,
+                      "--ratio": getImageRatio(image.src),
                     } as CSSProperties
                   }
                 >
@@ -198,10 +207,12 @@ export default function ProjectCard({
             <Link
               to={path}
               onClick={openCaseStudy}
+              onPointerEnter={preloadHero}
+              onFocus={preloadHero}
               className="project-case-study-link"
               aria-label={`Read the case study for ${title}`}
             >
-              Read the case study
+              <span>Read the case study</span>
               <ArrowUpRight aria-hidden="true" />
             </Link>
             {githubUrl && (
@@ -212,7 +223,7 @@ export default function ProjectCard({
                 rel="noopener noreferrer"
                 aria-label={`Code on GitHub for ${title}, opens in a new tab`}
               >
-                Code on GitHub
+                <span>Code on GitHub</span>
                 <ArrowUpRight aria-hidden="true" />
               </a>
             )}

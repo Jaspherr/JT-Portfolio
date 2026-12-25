@@ -37,10 +37,11 @@ export type ExploredProject = {
 };
 
 export type Service = {
+  n: string;
+  icon: "design" | "code" | "ai" | "boxes";
   title: string;
   text: string;
-  proof: string;
-  href: string;
+  chips: string[];
 };
 
 export type Video = {

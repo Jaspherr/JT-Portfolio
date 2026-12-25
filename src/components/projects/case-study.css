@@ -1,33 +1,13 @@
-:root[data-project-transition] .case-heading h1 {
-  view-transition-name: project-title;
-}
-
-:root[data-project-transition] .case-hero-showcase {
-  view-transition-name: project-media;
-}
-
 .case-study.is-continued :is(.case-heading h1, .case-hero-showcase, .case-hero-media img) {
   animation: none;
 }
 
-:root[data-project-transition]::view-transition-group(*),
-:root[data-project-transition]::view-transition-old(*),
-:root[data-project-transition]::view-transition-new(*) {
-  animation-duration: .45s;
-  animation-timing-function: var(--ease-ui);
+.case-study.is-continued .case-heading-bottom {
+  animation-delay: .16s;
 }
 
-:root[data-project-transition]::view-transition-old(project-media),
-:root[data-project-transition]::view-transition-new(project-media) {
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-}
-
-:root[data-project-transition]::view-transition-old(project-title),
-:root[data-project-transition]::view-transition-new(project-title) {
-  width: auto;
-  height: 100%;
+.case-study.is-continued :is(.case-meta>div, .case-actions) {
+  animation-delay: .24s;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -648,6 +628,8 @@
   overflow: hidden;
   border-bottom: 1px solid #dfdee8;
   background: #ebeaf2;
+  --frame-time: .7s;
+  --frame-delay: .1s;
 }
 
 .case-feature-image--web {
@@ -659,7 +641,10 @@
   object-position: top center;
 }
 
+/* A phone fills the frame's height, not its width, so draw it downwards. */
 .case-feature-image--mobile {
+  --frame-draw: case-phone-draw;
+  --frame-ease: var(--ease-ui);
   height: 360px;
   display: flex;
   align-items: center;
@@ -670,6 +655,16 @@
 .case-feature-image--mobile img {
   object-fit: contain;
   padding: 24px;
+}
+
+@keyframes case-phone-draw {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }
 
 .case-feature-info {
