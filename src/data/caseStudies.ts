@@ -159,6 +159,64 @@ export const caseStudies: Record<string, CaseStudy> = {
       ],
     },
 
+    layers: {
+      introduction:
+        "The admin profile page, from my Figma file to the running web app. Drag across the screen or pick a layer.",
+      frame: { width: 957, height: 454 },
+      drawn: {
+        src: "/projects/Sakay/Layers/ProfileDrawn.png",
+        alt: "Figma design of the Sakay admin profile page, with a wide sidebar and compact information cards.",
+      },
+      built: {
+        src: "/projects/Sakay/Layers/ProfileBuilt.png",
+        alt: "The same Sakay admin profile page running in the browser, with a slimmer sidebar and wider cards.",
+      },
+      captions: {
+        compare: "The design is on the left and the build is on the right.",
+        drawn: "The page as I drew it in Figma. The empty bottom of the frame is cropped.",
+        specified:
+          "Sizes from the Figma file, in pixels on a 957px-wide frame: sidebar 183, header 89, cards 278 and 127, outer margins 171 and 193.",
+        built: "The page running in the browser. The numbers match the notes below.",
+      },
+      outlines: [
+        [354, 97, 278, 104],
+        [354, 210, 278, 78],
+        [637, 95, 127, 82],
+        [637, 185, 127, 103],
+        [637, 296, 127, 103],
+      ],
+      measures: [
+        { axis: "x", x: 0, y: 432, length: 183 },
+        { axis: "y", x: 930, y: 0, length: 89 },
+        { axis: "x", x: 183, y: 340, length: 171 },
+        { axis: "x", x: 354, y: 306, length: 278 },
+        { axis: "x", x: 637, y: 416, length: 127 },
+        { axis: "x", x: 764, y: 340, length: 193 },
+      ],
+      changes: [
+        {
+          title: "A slimmer sidebar",
+          text: "It went from 19% of the screen to 11%. The group labels are gone, and Announcements joined the list.",
+          marker: [5.6, 40],
+        },
+        {
+          title: "Wider cards, even margins",
+          text: "The cards fill about 66% of the content area, up from 53%. In the design, the right margin was 22px wider than the left. In the build, they're even.",
+          marker: [26.6, 64],
+        },
+        {
+          title: "One field per row",
+          text: "Email, phone number and location each get a full row. First and last name still share one.",
+          marker: [64, 41.6],
+        },
+        {
+          title: "A status, not a checkbox",
+          text: "Two-factor authentication now reads “Enabled”. In the design it was an empty checkbox.",
+          marker: [79, 37],
+        },
+      ],
+    },
+
     features: [
       {
         number: "01",

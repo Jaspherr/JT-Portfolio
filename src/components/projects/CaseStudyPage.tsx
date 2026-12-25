@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowUpRight, Github, Lock } from "lucide-react";
 import { Link } from "react-router";
 
 import CaseStudyNavigation from "@/components/projects/CaseStudyNavigation";
+import ProjectLayers from "@/components/projects/ProjectLayers";
 import Image from "@/components/ui/Image";
 import { caseStudyTimelines } from "@/data/scrollTimelines";
 import { useDraftOnView } from "@/hooks/useDraftOnView";
@@ -38,7 +39,9 @@ export default function CaseStudyPage({ project }: Props) {
   const outcomes = project.results.outcomes ?? [];
   const takeaways = project.results.takeaways ?? [];
   const hasOutcomeDetails = outcomes.length > 0 || takeaways.length > 0;
-  const outcomeSectionNumber = features.length > 0 ? "03" : "02";
+  const featuresSectionNumber = project.layers ? 3 : 2;
+  const outcomeSectionNumber =
+    featuresSectionNumber + (features.length > 0 ? 1 : 0);
 
   const metadata = [
     {
@@ -221,6 +224,7 @@ export default function CaseStudyPage({ project }: Props) {
           </div>
         )}
       </section>
+      {project.layers && <ProjectLayers layers={project.layers} number="02" />}
       {features.length > 0 && (
         <section
           className="case-features"
@@ -228,7 +232,7 @@ export default function CaseStudyPage({ project }: Props) {
         >
           <div className="shell">
             <div className="case-section-heading">
-              <span>02</span>
+              <span>{padIndex(featuresSectionNumber)}</span>
               <p id="case-features-label">KEY FEATURES</p>
             </div>
             <div className="case-features-header">
@@ -312,7 +316,7 @@ export default function CaseStudyPage({ project }: Props) {
         aria-labelledby="case-outcome-label"
       >
         <div className="case-section-heading">
-          <span>{outcomeSectionNumber}</span>
+          <span>{padIndex(outcomeSectionNumber)}</span>
           <p id="case-outcome-label">OUTCOME</p>
         </div>
         <div

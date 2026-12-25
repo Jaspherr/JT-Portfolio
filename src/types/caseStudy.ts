@@ -8,6 +8,21 @@ export type CaseStudyFeature = {
   implementation: string;
 };
 
+export type CaseStudyLayers = {
+  introduction: string;
+  frame: { width: number; height: number };
+  drawn: { src: string; alt: string };
+  built: { src: string; alt: string };
+  captions: Record<"compare" | "drawn" | "specified" | "built", string>;
+  outlines: [x: number, y: number, width: number, height: number][];
+  measures: { axis: "x" | "y"; x: number; y: number; length: number }[];
+  changes: {
+    title: string;
+    text: string;
+    marker: [left: number, top: number];
+  }[];
+};
+
 export type CaseStudy = {
   slug: string;
   projectName: string;
@@ -40,6 +55,8 @@ export type CaseStudy = {
     designPrinciples: string[];
     technicalConsiderations: string[];
   };
+
+  layers?: CaseStudyLayers;
 
   features: CaseStudyFeature[];
 

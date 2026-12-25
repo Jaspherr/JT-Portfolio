@@ -119,6 +119,14 @@ export const caseStudyTimelines: TimelineSpec[] = [
     ],
   },
   {
+    scope: ".case-layers",
+    start: 0.78,
+    tweens: [
+      { targets: ".case-section-heading", from: { opacity: 0, y: 14 }, duration: 0.45, ease: "power3.out", clearTransform: true },
+      { targets: ".case-features-header", from: { opacity: 0, y: 35 }, duration: 0.65, ease: "power4.out", at: "-=0.25", clearTransform: true },
+    ],
+  },
+  {
     scope: ".case-features",
     start: 0.78,
     tweens: [

@@ -19,5 +19,6 @@
 @import "../components/sections/contact.css" layer(components);
 @import "../components/layout/footer.css" layer(components);
 @import "../components/projects/case-study.css" layer(components);
+@import "../components/projects/project-layers.css" layer(components);
 @import "../pages/not-found.css" layer(components);
 @import "../components/layout/theme-toggle.css" layer(components);
