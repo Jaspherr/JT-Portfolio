@@ -273,7 +273,6 @@ export default function CaseStudyPage({ project }: Props) {
                       src={feature.image}
                       alt={`${project.projectName}: ${feature.title}`}
                       fill
-                      loading="eager"
                       sizes={
                         feature.imageType === "mobile"
                           ? "(max-width: 800px) 70vw, 320px"

@@ -1,7 +1,10 @@
 .scroll-progress {
+  /* Space beside .shell. Where it is too narrow for the resting 37px, the bar
+     moves out with it instead of crossing the content. */
+  --shell-gutter: max(36px, (100vw - 1320px) / 2);
   position: fixed;
   z-index: 100;
-  left: 37px;
+  left: clamp(-3px, var(--shell-gutter) - 31px, 37px);
   top: 50%;
   width: 26px;
   height: 150px;
@@ -70,6 +73,12 @@
   height: 11px;
   background: var(--brown);
   box-shadow: 0 0 0 5px rgba(77, 45, 26, .1);
+}
+
+@media (max-width: 1100px) {
+  .scroll-progress {
+    --shell-gutter: max(24px, (100vw - 900px) / 2);
+  }
 }
 
 @media (max-width: 800px) {

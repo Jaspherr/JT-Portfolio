@@ -129,9 +129,14 @@ export function useHeroBlueprint(nameRef: RefObject<HTMLElement | null>) {
       });
     };
 
+    const onResize = () => {
+      measure();
+      if (!reduced) onScroll();
+    };
+
     drawLens();
     document.fonts.ready.then(measure);
-    window.addEventListener("resize", measure);
+    window.addEventListener("resize", onResize);
 
     if (canHover) {
       name.addEventListener("pointermove", onMove);
@@ -146,7 +151,7 @@ export function useHeroBlueprint(nameRef: RefObject<HTMLElement | null>) {
     return () => {
       window.cancelAnimationFrame(lensFrame);
       window.cancelAnimationFrame(drainFrame);
-      window.removeEventListener("resize", measure);
+      window.removeEventListener("resize", onResize);
       window.removeEventListener("scroll", onScroll);
       name.removeEventListener("pointermove", onMove);
       name.removeEventListener("pointerleave", onLeave);

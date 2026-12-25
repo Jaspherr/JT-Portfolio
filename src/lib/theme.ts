@@ -4,7 +4,7 @@ const STORAGE_KEY = "jaspher-theme";
 const THEME_EVENT = "jaspher-theme-change";
 
 const THEME_COLORS: Record<Theme, string> = {
-  light: "#fdfdfb",
+  light: "#f5f4fb",
   dark: "#000000",
 };
 
