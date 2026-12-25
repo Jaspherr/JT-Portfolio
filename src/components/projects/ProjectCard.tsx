@@ -7,6 +7,9 @@ import { useDragCarousel } from "@/hooks/useDragCarousel";
 import { cn, padIndex } from "@/lib/utils";
 import type { Project } from "@/types";
 
+const WEB_SIZES = "(max-width: 800px) 90vw, (min-width: 1500px) 900px, 650px";
+const MOBILE_SIZES = "(min-width: 1500px) 340px, 260px";
+
 type ProjectCardProps = Project & {
   index: string;
   position: number;
@@ -163,8 +166,8 @@ export default function ProjectCard({
                             fill
                             sizes={
                               image.type === "mobile"
-                                ? "260px"
-                                : "(max-width: 800px) 90vw, 650px"
+                                ? MOBILE_SIZES
+                                : WEB_SIZES
                             }
                             draggable={false}
                           />
@@ -207,7 +210,7 @@ export default function ProjectCard({
                             imageIndex + 1
                           }`}
                           fill
-                          sizes="260px"
+                          sizes={MOBILE_SIZES}
                           draggable={false}
                         />
                       )}
@@ -246,7 +249,7 @@ export default function ProjectCard({
                           src={image.src}
                           alt={`${title} web project preview ${imageIndex + 1}`}
                           fill
-                          sizes="(max-width: 800px) 90vw, 650px"
+                          sizes={WEB_SIZES}
                           draggable={false}
                         />
                       )}
@@ -315,82 +318,84 @@ export default function ProjectCard({
           </div>
         </div>
 
-        <div className="project-summary">
-          <div className="project-summary-block project-summary-brief">
-            <span>What it is</span>
+        <div className="project-details">
+          <div className="project-summary">
+            <div className="project-summary-block project-summary-brief">
+              <span>What it is</span>
 
-            <p>{description}</p>
+              <p>{description}</p>
+            </div>
+
+            <div className="project-summary-block project-summary-role">
+              <span>My role</span>
+
+              <strong>{role}</strong>
+            </div>
           </div>
 
-          <div className="project-summary-block project-summary-role">
-            <span>My role</span>
+          <div className="project-impact">
+            <div className="project-result">
+              <span>How it turned out</span>
 
-            <strong>{role}</strong>
-          </div>
-        </div>
+              <p>{outcome}</p>
 
-        <div className="project-impact">
-          <div className="project-result">
-            <span>How it turned out</span>
-
-            <p>{outcome}</p>
-
-            <div className="project-result-actions">
-              <Link
-                to={`/projects/${slug}`}
-                className="project-case-study-link"
-                aria-label={`View full ${title} case study`}
-              >
-                <span className="project-action-label">
-                  Read the case study
-                </span>
-
-                <ArrowUpRight
-                  className="project-action-arrow"
-                  aria-hidden="true"
-                />
-              </Link>
-
-              {githubUrl && (
-                <a
-                  href={githubUrl}
-                  className="project-github-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`View ${title} repository on GitHub, opens in a new tab`}
+              <div className="project-result-actions">
+                <Link
+                  to={`/projects/${slug}`}
+                  className="project-case-study-link"
+                  aria-label={`View full ${title} case study`}
                 >
-                  <span className="project-action-label">Code on GitHub</span>
+                  <span className="project-action-label">
+                    Read the case study
+                  </span>
 
                   <ArrowUpRight
                     className="project-action-arrow"
                     aria-hidden="true"
                   />
-                </a>
-              )}
+                </Link>
 
-              {!githubUrl && repoNote && (
-                <p className="project-repo-note">
-                  <Lock aria-hidden="true" />
-                  <span className="project-action-label">{repoNote}</span>
-                </p>
-              )}
-            </div>
-          </div>
+                {githubUrl && (
+                  <a
+                    href={githubUrl}
+                    className="project-github-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View ${title} repository on GitHub, opens in a new tab`}
+                  >
+                    <span className="project-action-label">Code on GitHub</span>
 
-          <div className="project-impact-heading">
-            <span>What I did</span>
-          </div>
+                    <ArrowUpRight
+                      className="project-action-arrow"
+                      aria-hidden="true"
+                    />
+                  </a>
+                )}
 
-          <div className="project-contribution-list">
-            {contributions.map((contribution, i) => (
-              <div className="project-contribution-item" key={contribution}>
-                <span>{padIndex(i + 1)}</span>
-
-                <strong>{contribution}</strong>
+                {!githubUrl && repoNote && (
+                  <p className="project-repo-note">
+                    <Lock aria-hidden="true" />
+                    <span className="project-action-label">{repoNote}</span>
+                  </p>
+                )}
               </div>
-            ))}
-          </div>
+            </div>
 
+            <div className="project-impact-heading">
+              <span>What I did</span>
+            </div>
+
+            <div className="project-contribution-list">
+              {contributions.map((contribution, i) => (
+                <div className="project-contribution-item" key={contribution}>
+                  <span>{padIndex(i + 1)}</span>
+
+                  <strong>{contribution}</strong>
+                </div>
+              ))}
+            </div>
+
+          </div>
         </div>
 
         <div className="project-footer">
