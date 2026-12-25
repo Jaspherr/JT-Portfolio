@@ -1,33 +1,13 @@
-:root[data-project-transition] .case-heading h1 {
-  view-transition-name: project-title;
-}
-
-:root[data-project-transition] .case-hero-showcase {
-  view-transition-name: project-media;
-}
-
 .case-study.is-continued :is(.case-heading h1, .case-hero-showcase, .case-hero-media img) {
   animation: none;
 }
 
-:root[data-project-transition]::view-transition-group(*),
-:root[data-project-transition]::view-transition-old(*),
-:root[data-project-transition]::view-transition-new(*) {
-  animation-duration: .45s;
-  animation-timing-function: var(--ease-ui);
+.case-study.is-continued .case-heading-bottom {
+  animation-delay: .16s;
 }
 
-:root[data-project-transition]::view-transition-old(project-media),
-:root[data-project-transition]::view-transition-new(project-media) {
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-}
-
-:root[data-project-transition]::view-transition-old(project-title),
-:root[data-project-transition]::view-transition-new(project-title) {
-  width: auto;
-  height: 100%;
+.case-study.is-continued :is(.case-meta>div, .case-actions) {
+  animation-delay: .24s;
 }
 
 @media (prefers-reduced-motion: no-preference) {

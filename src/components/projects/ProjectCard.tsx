@@ -3,8 +3,10 @@ import { Fragment, type CSSProperties, type MouseEvent } from "react";
 import { Link, useNavigate } from "react-router";
 
 import Image from "@/components/ui/Image";
+import { caseStudies } from "@/data/caseStudies";
 import { useDragCarousel } from "@/hooks/useDragCarousel";
-import { startProjectTransition } from "@/lib/project-transition";
+import { preloadImage } from "@/lib/image-srcset";
+import { HERO_SIZES, startProjectTransition } from "@/lib/project-transition";
 import { cn, padIndex } from "@/lib/utils";
 import type { Project } from "@/types";
 
@@ -35,6 +37,12 @@ export default function ProjectCard({
     useDragCarousel(images.length, startImage);
   const navigate = useNavigate();
   const path = `/projects/${slug}`;
+
+  function preloadHero() {
+    const hero = caseStudies[slug]?.heroImage;
+
+    if (hero) preloadImage(hero, HERO_SIZES);
+  }
 
   function openCaseStudy(event: MouseEvent<HTMLAnchorElement>) {
     const card = event.currentTarget.closest(".project-case");
@@ -198,6 +206,8 @@ export default function ProjectCard({
             <Link
               to={path}
               onClick={openCaseStudy}
+              onPointerEnter={preloadHero}
+              onFocus={preloadHero}
               className="project-case-study-link"
               aria-label={`Read the case study for ${title}`}
             >
