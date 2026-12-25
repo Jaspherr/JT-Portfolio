@@ -6,7 +6,8 @@
 
 .hero-lede em,
 .contact h2 em {
-  font-family: Georgia, serif;
+  font-family: var(--font-serif);
+  letter-spacing: -.025em;
   font-weight: 400;
   color: var(--brown);
 }

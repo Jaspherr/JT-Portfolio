@@ -43,7 +43,8 @@
 
 .projects-heading h2 em {
   display: inline-block;
-  font-family: Georgia, serif;
+  font-family: var(--font-serif);
+  letter-spacing: -.025em;
   font-weight: 400;
   font-style: italic;
   color: var(--brown-heading);
@@ -86,6 +87,7 @@
 }
 
 .project-case-number {
+  min-width: 1.4em;
   font: 300 clamp(24px, 2vw, 29px)/1 var(--font-number);
   letter-spacing: -.07em;
   color: var(--brown);

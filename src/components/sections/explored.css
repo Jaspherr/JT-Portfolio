@@ -22,10 +22,10 @@
 }
 
 .explored-heading h2 em {
-  font-family: Georgia, serif;
+  font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
-  letter-spacing: -.06em;
+  letter-spacing: -.025em;
   color: var(--brown-heading);
 }
 
@@ -374,10 +374,16 @@
   .explored-shot { border-radius: 7px 0 0; }
 
   .explored-index { font-size: 46px; }
+  .explored-kind { gap: 8px; letter-spacing: .01em; }
+  .explored-kind::before { width: 12px; }
   .explored-copy h3 { font-size: 30px; }
   .explored-description { margin-top: 12px; font-size: 14px; line-height: 1.7; }
   .explored-stack { margin-top: 14px; }
   .explored-link { margin-top: 20px; }
+}
+
+@media (max-width: 380px) {
+  .explored-kind::before { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

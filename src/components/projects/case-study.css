@@ -667,7 +667,8 @@
 
 .case-features-header h2 em,
 .case-outcome-lead h2 em {
-  font-family: Georgia, serif;
+  font-family: var(--font-serif);
+  letter-spacing: -.025em;
   font-weight: 400;
   font-style: italic;
   color: var(--brown-heading);

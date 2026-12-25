@@ -38,10 +38,10 @@
 }
 
 .about-story h2 em {
-  font-family: Georgia, serif;
+  font-family: var(--font-serif);
   font-weight: 400;
   font-style: italic;
-  letter-spacing: -.055em;
+  letter-spacing: -.025em;
   color: var(--brown-heading);
 }
 
@@ -244,7 +244,8 @@
 }
 
 .about-moment em {
-  font-family: Georgia, serif;
+  font-family: var(--font-serif);
+  letter-spacing: -.025em;
   font-style: italic;
   font-weight: 400;
   color: var(--brown);
