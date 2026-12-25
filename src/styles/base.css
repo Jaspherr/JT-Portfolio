@@ -16,6 +16,7 @@ body {
   background: transparent;
   color: var(--ink);
   font-family: var(--font-body);
+  word-spacing: .06em;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   -ms-overflow-style: none;
@@ -86,7 +87,7 @@ h3 {
   overflow-wrap: break-word;
 }
 
-/* The grain would lift and tint true black. */
+/* The grain would lift and tint the dark ground. */
 :root[data-theme="dark"] body::before {
   display: none;
 }

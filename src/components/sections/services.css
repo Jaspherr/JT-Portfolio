@@ -1,31 +1,16 @@
-.section-heading>p {
-  max-width: 330px;
-  margin-top: 22px;
-  line-height: 1.7;
-  color: var(--muted);
-}
-
 .services {
-  --svc-copy: clamp(270px, 25vw, 350px);
-  --svc-gap: clamp(40px, 5vw, 76px);
-  position: relative;
   padding-block: clamp(84px, 11vh, 130px) clamp(70px, 9vh, 110px);
-  background: transparent;
-  overflow-x: clip;
 }
 
 .services-heading {
-  position: relative;
-  z-index: 2;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
   align-items: end;
-  column-gap: var(--svc-gap);
-  margin-bottom: clamp(44px, 6.5vh, 72px);
+  column-gap: clamp(32px, 3.4vw, 56px);
+  margin-bottom: clamp(36px, 5vh, 56px);
 }
 
 .services-heading h2 {
-  grid-row: 1 / span 2;
   max-width: 900px;
   font: 700 var(--section-title)/.98 var(--font-display);
   letter-spacing: var(--section-title-tracking);
@@ -33,268 +18,108 @@
 }
 
 .services-heading h2 em {
-  font-family: Georgia, serif;
+  font-family: var(--font-serif);
+  letter-spacing: -.025em;
   font-weight: 400;
   font-style: italic;
   color: var(--brown-heading);
 }
 
 .services-heading>p {
-  grid-column: 2;
-  grid-row: 1;
-  max-width: 380px;
   margin: 0;
-  font-size: 15px;
   line-height: 1.8;
   color: var(--muted);
 }
 
-.services-accent {
-  grid-column: 2;
-  grid-row: 2;
-  width: min(210px, 60%);
-  height: 1px;
-  margin-top: 30px;
-  background: var(--line);
-  overflow: hidden;
-}
-
-.services-accent span {
-  display: block;
-  width: 45%;
-  height: 2px;
-  background: var(--brown);
-  transform: translateY(-.5px);
-  transform-origin: left center;
-}
-
-.service-grid {
-  position: relative;
-  z-index: 2;
+.service-list {
+  border-bottom: 1px solid var(--line);
 }
 
 .service-card {
-  position: relative;
   display: grid;
-  grid-template-columns: var(--svc-copy) minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
-  grid-template-areas:
-    "top stage"
-    "content stage";
-  column-gap: var(--svc-gap);
-  padding-block: clamp(30px, 4.6vh, 48px);
-  scroll-margin-top: 24px;
-}
-
-.service-card > .sv-stage {
-  grid-area: stage;
-  align-self: center;
-  margin: 0;
-}
-
-.service-top {
-  grid-area: top;
-  position: relative;
-  z-index: 3;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-}
-
-.service-number {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-}
-
-.service-number>span {
-  font: 400 21px/1 var(--font-number);
-  letter-spacing: -.04em;
-  color: var(--brown);
-}
-
-.service-icon {
-  width: 52px;
-  height: 52px;
-  flex: 0 0 52px;
-  display: grid;
-  place-items: center;
-  border: 1px solid #ddd8d0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, .78);
-  color: var(--ink);
-  transition:
-    transform .5s var(--ease),
-    background .35s var(--ease),
-    border-color .35s var(--ease),
-    color .35s var(--ease);
-}
-
-.service-icon svg {
-  width: 20px;
-  height: 20px;
-}
-
-.service-content {
-  grid-area: content;
-  align-self: end;
-  position: relative;
-  z-index: 3;
-  padding-top: 36px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) 190px;
+  align-items: baseline;
+  column-gap: clamp(32px, 3.4vw, 56px);
+  padding-block: clamp(24px, 3.4vh, 34px);
+  border-top: 1px solid var(--line);
 }
 
 .service-card h3 {
-  max-width: 320px;
-  margin: 0 0 14px;
-  font: 700 clamp(19px, 1.65vw, 24px)/1.15 var(--font-display);
-  letter-spacing: -.045em;
+  margin: 0;
+  font: 650 clamp(28px, 2.6vw, 38px)/1.05 var(--font-display);
+  letter-spacing: -.05em;
 }
 
 .service-card p {
-  max-width: 330px;
+  max-width: 540px;
   margin: 0;
-  font-size: 13.5px;
+  font-size: 15px;
   line-height: 1.75;
   color: var(--muted);
 }
 
-.service-divider {
-  width: 100%;
-  height: 1px;
-  margin-top: 24px;
-  background: #ddd9d2;
-}
-
-.service-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-top: 17px;
-}
-
-.chip {
+.service-proof {
   display: inline-flex;
   align-items: center;
-  padding: 6px 11px;
-  border: 1px solid #ddd8d0;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .65);
-  font: 500 11px var(--font-body);
-  color: #625f59;
-  white-space: nowrap;
-  transition:
-    transform .3s var(--ease),
-    background .3s var(--ease),
-    border-color .3s var(--ease),
-    color .3s var(--ease);
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  font: 600 14.5px/1.3 var(--font-display);
+  letter-spacing: -.02em;
+  color: var(--ink);
+  transition: color .35s var(--ease);
 }
 
-.service-tags .chip {
-  padding: 7px 12px;
-  font-size: 10px;
+.service-proof svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--brown);
+  transition: transform .45s var(--ease);
 }
 
-.service-watermark {
-  display: none;
-}
-
-.service-card .sv-stage {
-  transition:
-    border-color .45s var(--ease),
-    box-shadow .6s var(--ease);
+.service-proof:focus-visible {
+  outline: 2px solid var(--brown);
+  outline-offset: 4px;
 }
 
 @media (hover: hover) {
-  .service-card:hover .sv-stage {
-    border-color: rgba(77, 45, 26, .32);
-    box-shadow:
-      0 30px 70px rgba(42, 31, 24, .07),
-      0 5px 16px rgba(42, 31, 24, .025);
+  .service-proof:hover {
+    color: var(--brown);
   }
 
-  .service-card:hover .service-icon {
-    transform: rotate(-7deg);
-    background: var(--brown);
-    border-color: var(--brown);
-    color: #fff;
-  }
-
-  .chip:hover {
-    transform: translateY(-2px);
-    background: var(--ink);
-    border-color: var(--ink);
-    color: #fff;
-  }
-}
-
-@media (max-width: 1100px) {
-  .services {
-    --svc-copy: clamp(250px, 30vw, 300px);
-    --svc-gap: 40px;
-  }
-
-  .service-card p {
-    font-size: 13px;
+  .service-proof:hover svg {
+    transform: translate(2px, -2px);
   }
 }
 
 @media (max-width: 960px) {
   .services-heading {
-    grid-template-columns: 1fr;
-    margin-bottom: 40px;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 25px;
   }
 
   .services-heading h2 {
-    grid-row: auto;
-    max-width: 600px;
     font-size: var(--section-title-tablet);
-  }
-
-  .services-heading>p,
-  .services-accent {
-    grid-column: 1;
-    grid-row: auto;
   }
 
   .services-heading>p {
     max-width: 440px;
-    margin-top: 25px;
   }
 
   .service-card {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-    grid-template-areas:
-      "top"
-      "stage"
-      "content";
-    row-gap: 24px;
-    padding-block: 32px 38px;
+    row-gap: 12px;
   }
 
-  .service-content {
-    padding-top: 2px;
-  }
-
-  .service-card h3,
-  .service-card p {
-    max-width: 560px;
-  }
-
-  .service-divider {
-    width: min(82%, 560px);
+  .service-proof {
+    justify-self: start;
   }
 }
 
 @media (max-width: 800px) {
   .services {
     padding-block: 80px;
-  }
-
-  .service-icon {
-    width: 46px;
-    height: 46px;
-    flex-basis: 46px;
   }
 }
 
@@ -305,76 +130,5 @@
 
   .services-heading h2 {
     font-size: var(--section-title-mobile);
-  }
-
-  .services-accent {
-    margin-top: 28px;
-  }
-
-  .service-card {
-    row-gap: 20px;
-    padding-block: 26px 30px;
-  }
-
-  .service-card h3 {
-    font-size: 18px;
-  }
-
-  .service-divider {
-    margin-top: 20px;
-  }
-}
-
-:root[data-theme="dark"] .service-icon,
-:root[data-theme="dark"] .chip {
-  border-color: #333;
-  background: rgba(255, 255, 255, .04);
-}
-
-:root[data-theme="dark"] .service-divider {
-  background: var(--line);
-}
-
-:root[data-theme="dark"] .chip {
-  color: var(--muted);
-}
-
-@media (hover: hover) {
-  :root[data-theme="dark"] .service-card:hover .sv-stage {
-    border-color: rgba(161, 103, 65, .38);
-    box-shadow: 0 30px 70px rgba(0, 0, 0, .22), 0 5px 16px rgba(0, 0, 0, .14);
-  }
-}
-
-@media (min-width: 961px) {
-  .services {
-    --svc-copy: clamp(240px, 20vw, 300px);
-    --svc-gap: clamp(32px, 3.4vw, 56px);
-    --svc-pad: clamp(18px, 2.6vh, 32px);
-  }
-
-  .service-grid {
-    container-type: inline-size;
-  }
-
-  .service-card {
-    grid-template-rows: auto auto;
-    align-content: center;
-    padding-block: var(--svc-pad);
-  }
-
-  .service-card > .sv-stage {
-    aspect-ratio: auto;
-    height: min(
-      calc(100svh - 78px - 2 * var(--svc-pad)),
-      calc((100cqw - var(--svc-copy) - var(--svc-gap)) / 1.6)
-    );
-  }
-
-  .service-card:nth-child(even) {
-    grid-template-columns: minmax(0, 1fr) var(--svc-copy);
-    grid-template-areas:
-      "stage top"
-      "stage content";
   }
 }

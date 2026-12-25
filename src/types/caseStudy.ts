@@ -29,15 +29,16 @@ export type CaseStudy = {
 
   tags: string[];
   impact: string;
+  contributions: string[];
 
   challenge: {
     heading: string;
     description: string[];
   };
 
+  story: { label: string; text: string }[];
+
   strategy: {
-    introduction: string;
-    designPrinciples: string[];
     technicalConsiderations: string[];
   };
 

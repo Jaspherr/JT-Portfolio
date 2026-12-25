@@ -1,9 +1,9 @@
 import { useRef } from "react";
-import { ArrowDownRight, FileText, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 
 import { useHeroBlueprint } from "@/hooks/useHeroBlueprint";
 import { useIntroReady } from "@/hooks/useIntroReady";
-import { CONTACT_EMAIL, RESUME_URL, SOCIAL_LINKS } from "@/lib/site";
+import { AVAILABILITY, RESUME_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const NAME = "JASPHER";
@@ -69,7 +69,7 @@ export default function Hero() {
 
       <div className="hero-intro-row">
         <p className="hero-designer">
-          , a Design Engineer who enjoys figuring things out.
+          A Design Engineer who enjoys figuring things out.
         </p>
 
         <p className="hero-lede">
@@ -77,10 +77,8 @@ export default function Hero() {
             I like making things look good,{" "}
             <em>but I also want them to work well.</em>
           </strong>{" "}
-          I like experimenting, trying different approaches, and seeing what I
-          can make with design and code, with some help from AI. This is where
-          I share my projects, experiments, and what I&apos;ve learned along
-          the way.
+          I design interfaces and then build them. Here are the projects, what
+          I did on each, and how they turned out.
         </p>
       </div>
 
@@ -96,43 +94,18 @@ export default function Hero() {
           </span>
         </a>
 
-        <div className="socials" role="group" aria-label="Find me elsewhere">
-          <a
-            href={SOCIAL_LINKS.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn profile, opens in a new tab"
-            title="LinkedIn"
-          >
-            <Linkedin aria-hidden="true" />
-          </a>
+        <div className="hero-now">
+          <p className="hero-status">{AVAILABILITY}</p>
 
           <a
-            href={`mailto:${CONTACT_EMAIL}`}
-            aria-label={`Email ${CONTACT_EMAIL}`}
-            title="Email"
-          >
-            <Mail aria-hidden="true" />
-          </a>
-
-          <a
+            className="hero-resume"
             href={RESUME_URL}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Résumé, opens in a new tab"
-            title="Résumé"
           >
-            <FileText aria-hidden="true" />
-          </a>
-
-          <a
-            href={SOCIAL_LINKS.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub profile, opens in a new tab"
-            title="GitHub"
-          >
-            <Github aria-hidden="true" />
+            Résumé
+            <span className="sr-only">, opens in a new tab</span>
+            <ArrowUpRight aria-hidden="true" />
           </a>
         </div>
       </div>

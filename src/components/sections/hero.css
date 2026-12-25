@@ -204,14 +204,14 @@
   left: .01em;
   /* Stands on the cap-height guide: its baseline (measured into
      --im-baseline by useHeroBlueprint) sits on the line the letters' tops
-     touch. The fallback is Georgia's baseline at line-height 1. */
+     touch. The fallback is the serif's baseline at line-height 1. */
   top: calc(var(--bp-cap) - var(--im-baseline, .85em));
-  font-family: Georgia, serif;
+  font-family: var(--font-serif);
   font-size: clamp(24px, 2.4vw, 40px);
   font-style: italic;
   font-weight: 400;
   line-height: 1;
-  letter-spacing: -.05em;
+  letter-spacing: -.025em;
   color: var(--brown);
 }
 
@@ -226,23 +226,20 @@
 .hero-designer {
   min-width: 0;
   margin: 0;
-  font-family: Georgia, serif;
+  font-family: var(--font-serif);
   font-size: clamp(26px, 2.8vw, 48px);
   font-style: italic;
   font-weight: 400;
   line-height: 1.08;
-  letter-spacing: -.05em;
+  letter-spacing: -.025em;
   color: var(--ink);
   white-space: normal;
   text-wrap: balance;
 }
 
 .hero-lede {
-  justify-self: end;
-  text-align: end;
   min-width: 0;
   width: 100%;
-  max-width: 500px;
   margin: 0;
   padding-left: clamp(24px, 2.6vw, 44px);
   border-left: 1px solid var(--line);
@@ -309,7 +306,7 @@
 }
 
 .collab-label small {
-  font: 500 10px/1 var(--font-body);
+  font: 500 13px/1 var(--font-body);
   letter-spacing: 0;
   color: var(--subtle);
   transition: color .35s var(--ease);
@@ -346,61 +343,48 @@
   pointer-events: none;
 }
 
-.socials {
-  position: relative;
-  z-index: 20;
-  flex: 0 0 auto;
-  width: 270px;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 100px;
-  background: rgba(255, 255, 255, .58);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .8),
-    0 8px 30px rgba(40, 38, 70, .04);
-  isolation: isolate;
+.hero-now {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: max(340px, 38%);
+  padding-left: clamp(24px, 2.6vw, 44px);
 }
 
-.socials>a {
-  position: relative;
-  z-index: 1;
-  min-width: 0;
-  height: 42px;
-  display: grid;
-  place-items: center;
+.hero-status {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0;
+  font: 500 14.5px/1.4 var(--font-body);
   color: var(--ink);
-  background: transparent;
-  text-decoration: none;
-  cursor: pointer;
-  transition: color .35s var(--ease), background-color .4s var(--ease);
 }
 
-.socials>a:not(:last-child)::after {
+.hero-status::before {
   content: "";
-  position: absolute;
-  top: 50%;
-  right: 0;
-  width: 1px;
-  height: 18px;
-  background: var(--line);
-  transform: translateY(-50%);
-  pointer-events: none;
-  transition: opacity .3s var(--ease);
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: #57945b;
 }
 
-.socials svg {
-  width: 18px;
-  height: 18px;
-  stroke-width: 1.7;
-  pointer-events: none;
-  transition: transform .45s var(--ease), color .35s var(--ease);
+.hero-resume {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font: 600 14.5px/1 var(--font-display);
+  letter-spacing: -.02em;
+  color: var(--ink);
+  transition: color .35s var(--ease);
 }
 
-.socials>a:focus-visible {
-  z-index: 3;
-  border-radius: 999px;
+.hero-resume svg {
+  width: 15px;
+  height: 15px;
+  transition: transform .45s var(--ease);
 }
 
 @media (hover: hover) {
@@ -428,19 +412,12 @@
     color: #fff;
   }
 
-  .socials>a:hover {
-    z-index: 2;
-    background-color: var(--brown);
-    color: #fff;
+  .hero-resume:hover {
+    color: var(--brown);
   }
 
-  .socials>a:hover svg {
-    color: #fff;
-    transform: scale(1.12);
-  }
-
-  .socials>a:hover::after {
-    opacity: 0;
+  .hero-resume:hover svg {
+    transform: translate(2px, -2px);
   }
 }
 
@@ -538,6 +515,11 @@
     padding-left: 0;
     border-left: 0;
   }
+
+  .hero-now {
+    width: auto;
+    padding-left: 0;
+  }
 }
 
 @media (max-width: 800px) {
@@ -602,17 +584,9 @@
     width: 100%;
   }
 
-  .socials {
+  .hero-now {
     width: 100%;
-  }
-
-  .socials>a {
-    height: 56px;
-  }
-
-  .socials svg {
-    width: 20px;
-    height: 20px;
+    padding-left: 0;
   }
 
   .hero-lens {
@@ -626,25 +600,17 @@
     align-items: center;
   }
 
-  .collab,
-  .socials {
+  .collab {
     width: 270px;
   }
 
-  .socials>a {
-    height: 48px;
+  .hero-now {
+    width: auto;
   }
 }
 
 :root[data-theme="dark"] .collab-arrow {
   border-color: #333;
-}
-
-:root[data-theme="dark"] .socials {
-  background: rgba(255, 255, 255, .035);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .05),
-    0 8px 30px rgba(0, 0, 0, .2);
 }
 
 @keyframes hero-rise {

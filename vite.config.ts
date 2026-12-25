@@ -31,8 +31,20 @@ function previewCleanUrls(): Plugin {
   };
 }
 
+function devCaseStudyUrls(): Plugin {
+  return {
+    name: "dev-case-study-urls",
+    configureServer(server) {
+      server.middlewares.use((req, _res, next) => {
+        if (/^\/projects\/[^/.?]+\/?(\?|$)/.test(req.url ?? "")) req.url = "/index.html";
+        next();
+      });
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), previewCleanUrls()],
+  plugins: [react(), tailwindcss(), devCaseStudyUrls(), previewCleanUrls()],
 
   resolve: {
     alias: {

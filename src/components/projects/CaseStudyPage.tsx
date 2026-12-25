@@ -1,4 +1,5 @@
 import { ArrowLeft, ArrowUpRight, Github, Lock } from "lucide-react";
+import { useLayoutEffect, useState } from "react";
 import { Link } from "react-router";
 
 import CaseStudyNavigation from "@/components/projects/CaseStudyNavigation";
@@ -6,6 +7,10 @@ import Image from "@/components/ui/Image";
 import { caseStudyTimelines } from "@/data/scrollTimelines";
 import { useDraftOnView } from "@/hooks/useDraftOnView";
 import { useScrollTimelines } from "@/hooks/useScrollTimelines";
+import {
+  finishProjectTransition,
+  isProjectTransition,
+} from "@/lib/project-transition";
 import { RESUME_URL } from "@/lib/site";
 import { cn, padIndex } from "@/lib/utils";
 import type { CaseStudy } from "@/types";
@@ -30,15 +35,18 @@ export default function CaseStudyPage({ project }: Props) {
   useScrollTimelines(caseStudyTimelines);
   useDraftOnView();
 
+  const [continued] = useState(isProjectTransition);
+
+  useLayoutEffect(finishProjectTransition, []);
+
   const technicalConsiderations =
     project.strategy.technicalConsiderations ?? [];
-  const designPrinciples = project.strategy.designPrinciples ?? [];
   const challengeParagraphs = project.challenge.description ?? [];
   const features = project.features ?? [];
   const outcomes = project.results.outcomes ?? [];
   const takeaways = project.results.takeaways ?? [];
   const hasOutcomeDetails = outcomes.length > 0 || takeaways.length > 0;
-  const outcomeSectionNumber = features.length > 0 ? "03" : "02";
+  const outcomeSectionNumber = features.length > 0 ? 3 : 2;
 
   const metadata = [
     {
@@ -68,7 +76,10 @@ export default function CaseStudyPage({ project }: Props) {
   ];
 
   return (
-    <main className="case-study" aria-labelledby="case-title">
+    <main
+      className={cn("case-study", continued && "is-continued")}
+      aria-labelledby="case-title"
+    >
       <a className="skip-link" href="#case-content">
         Skip to case study content
       </a>
@@ -143,6 +154,14 @@ export default function CaseStudyPage({ project }: Props) {
             </div>
           ))}
         </div>
+        <div className="case-contributions">
+          <h2 className="case-small-label">WHAT I DID</h2>
+          <ul>
+            {project.contributions.map((contribution) => (
+              <li key={contribution}>{contribution}</li>
+            ))}
+          </ul>
+        </div>
         {project.githubUrl && (
           <div className="case-actions">
             <a
@@ -177,35 +196,21 @@ export default function CaseStudyPage({ project }: Props) {
           <span>01</span>
           <p id="case-overview-label">OVERVIEW</p>
         </div>
-        <div className="case-overview-grid">
-          <article>
-            <span className="case-small-label">THE CHALLENGE</span>
+        <div className="case-story">
+          <div className="case-story-intro">
             <h2 data-draft="set">{project.challenge.heading}</h2>
-            {challengeParagraphs.length > 0 && (
-              <div className="case-paragraphs">
-                {challengeParagraphs.map((paragraph, index) => (
-                  <p key={`${index}-${paragraph}`}>{paragraph}</p>
-                ))}
-              </div>
-            )}
-          </article>
-          <article>
-            <span className="case-small-label">THE APPROACH</span>
-            <h2 data-draft="set">Designing for clarity and context.</h2>
-            {project.strategy.introduction && (
-              <p className="case-approach">{project.strategy.introduction}</p>
-            )}
-            {designPrinciples.length > 0 && (
-              <ol className="case-principles">
-                {designPrinciples.map((principle, index) => (
-                  <li key={`${index}-${principle}`}>
-                    <span>{padIndex(index + 1)}</span>
-                    <p>{principle}</p>
-                  </li>
-                ))}
-              </ol>
-            )}
-          </article>
+            {challengeParagraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+          <ol>
+            {project.story.map(({ label, text }) => (
+              <li key={label}>
+                <h3>{label}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
         {technicalConsiderations.length > 0 && (
           <div className="case-technical-grid">
@@ -228,7 +233,7 @@ export default function CaseStudyPage({ project }: Props) {
         >
           <div className="shell">
             <div className="case-section-heading">
-              <span>02</span>
+              <span>{padIndex(2)}</span>
               <p id="case-features-label">KEY FEATURES</p>
             </div>
             <div className="case-features-header">
@@ -312,7 +317,7 @@ export default function CaseStudyPage({ project }: Props) {
         aria-labelledby="case-outcome-label"
       >
         <div className="case-section-heading">
-          <span>{outcomeSectionNumber}</span>
+          <span>{padIndex(outcomeSectionNumber)}</span>
           <p id="case-outcome-label">OUTCOME</p>
         </div>
         <div

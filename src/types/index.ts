@@ -15,11 +15,11 @@ export type Project = {
   githubUrl?: string;
   repoNote?: string;
   images: ProjectImage[];
+  startImage?: number;
   description: string;
   role: string;
-  contributions: string[];
   outcome: string;
-  tags: string[];
+  awards?: string[];
 };
 
 export type BlueprintMark = [x: number, y: number, width: number, height: number];
@@ -37,11 +37,10 @@ export type ExploredProject = {
 };
 
 export type Service = {
-  n: string;
-  icon: "design" | "code" | "ai" | "boxes";
   title: string;
   text: string;
-  chips: string[];
+  proof: string;
+  href: string;
 };
 
 export type Video = {

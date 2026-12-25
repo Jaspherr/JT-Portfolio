@@ -117,6 +117,11 @@ export function createHorizontalScroll({
     offset = -section.getBoundingClientRect().top;
 
     const x = snap(-path(offset));
+    document.documentElement.toggleAttribute(
+      "data-panning",
+      offset > 0 && offset < range + height / 2,
+    );
+
     const near = offset > -2 * height && offset < range + height;
 
     if (near) {
@@ -255,6 +260,7 @@ export function createHorizontalScroll({
       window.removeEventListener("scroll", update);
       track.removeEventListener("focusin", handleFocus);
       track.style.removeProperty("transform");
+      document.documentElement.removeAttribute("data-panning");
 
       for (const { layers } of panels) {
         for (const { element } of layers) element.style.removeProperty("translate");

@@ -9,34 +9,14 @@ const headingRise: TimelineSpec = {
   ],
 };
 
-const services: TimelineSpec = {
-  scope: ".services",
-  start: 0.9,
-  tweens: [
-    { targets: ".services-heading > p", from: { autoAlpha: 0, y: 18 }, duration: 0.8, ease: "power4.out", at: 0.35 },
-    { targets: ".services-accent span", from: { scaleX: 0 }, originLeft: true, duration: 0.7, ease: "power3.out", at: 0.12 },
-  ],
-};
-
-const serviceRow: TimelineSpec = {
-  scope: ".service-card",
-  start: 0.88,
-  tweens: [
-    { targets: ".service-top, .service-content", from: { autoAlpha: 0, y: 30 }, duration: 0.85, stagger: 0.08, ease: "power4.out", flat: true, at: 0 },
-  ],
-};
-
 const projectCase: TimelineSpec = {
   scope: ".project-case",
   start: 0.76,
   tweens: [
-    { targets: ".project-overline", from: { opacity: 0, scaleX: 0.92 }, originLeft: true, duration: 0.5, ease: "power3.out" },
-    { targets: ".project-case-number", from: { opacity: 0, y: 12 }, duration: 0.4, ease: "power3.out", at: "-=0.3" },
+    { targets: ".project-case-number", from: { opacity: 0, y: 12 }, duration: 0.4, ease: "power3.out" },
     { targets: ".project-case-heading h3", from: { opacity: 0, y: 38 }, duration: 0.65, ease: "power4.out", at: "-=0.3" },
     { targets: ".project-case-type", from: { opacity: 0, y: 10 }, duration: 0.4, ease: "power3.out", at: "-=0.48" },
-    { targets: ".project-summary", from: { opacity: 0, y: 14 }, duration: 0.5, ease: "power3.out", at: "-=0.3" },
-    { targets: ".project-impact", from: { opacity: 0, y: 14 }, duration: 0.5, ease: "power3.out", at: "-=0.35" },
-    { targets: ".project-footer", from: { opacity: 0, y: 10 }, duration: 0.4, ease: "power3.out", at: "-=0.35" },
+    { targets: ".project-details", from: { opacity: 0, y: 14 }, duration: 0.5, ease: "power3.out", at: "-=0.3" },
   ],
 };
 
@@ -45,11 +25,8 @@ export const projectTimelines: TimelineSpec[] = [projectCase];
 export const projectLayers: LayerSpec[] = [
   { targets: ".project-case-number", lag: 0.05, over: 0.6 },
   { targets: ".project-case-heading h3", lag: 0.12, over: 0.6 },
-  { targets: ".project-visual, .project-footer", rise: 0.16, over: 0.6 },
-  { targets: ".project-case-reverse .project-case-heading", rise: 0.22, over: 0.6 },
-  { targets: ".project-web-carousel, .project-mobile-carousel, .project-sakay-carousel", drift: -0.05 },
-  { targets: ".project-summary", rise: 0.07, over: 0.26 },
-  { targets: ".project-impact", rise: 0.14, over: 0.26 },
+  { targets: ".project-visual-frame, .project-details", rise: 0.16, over: 0.6 },
+  { targets: ".project-carousel", drift: -0.05 },
 ];
 
 const explored: TimelineSpec = {
@@ -109,8 +86,6 @@ const footerWordmark: TimelineSpec = {
 
 export const homeTimelines: TimelineSpec[] = [
   headingRise,
-  services,
-  serviceRow,
   explored,
   exploredItem,
   about,
@@ -121,12 +96,12 @@ export const homeTimelines: TimelineSpec[] = [
 
 export const caseStudyTimelines: TimelineSpec[] = [
   {
-    scope: ".case-section:has(.case-overview-grid)",
-    trigger: ".case-overview-grid",
+    scope: ".case-section:has(.case-story)",
+    trigger: ".case-story",
     start: 0.82,
     tweens: [
       { targets: ".case-section-heading", from: { opacity: 0, y: 14 }, duration: 0.48, ease: "power3.out", clearTransform: true },
-      { targets: ".case-overview-grid article", from: { opacity: 0, y: 36 }, duration: 0.68, stagger: 0.12, ease: "power4.out", at: "-=0.22", clearTransform: true },
+      { targets: ".case-story li", from: { opacity: 0, y: 24 }, duration: 0.6, stagger: 0.08, ease: "power4.out", at: "-=0.22", clearTransform: true },
     ],
   },
   {

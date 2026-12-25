@@ -2,31 +2,21 @@ import type { Service } from "@/types";
 
 export const services: Service[] = [
   {
-    n: "01",
-    icon: "design",
-    title: "Product & UI/UX Design",
-    text: "I work out the flow before the pixels: wireframes first, then prototypes, then polish. I'd rather an interface be clear than decorated.",
-    chips: ["Research", "Wireframes", "Figma", "Prototyping"],
+    title: "Design",
+    text: "Flow before pixels: wireframes first, then prototypes, then polish. I led the UI/UX for Sakay on web and mobile.",
+    proof: "Sakay case study",
+    href: "/projects/sakay",
   },
   {
-    n: "02",
-    icon: "code",
-    title: "Front-End Development",
-    text: "I turn the design into the real thing. I choose the approach, steer the build, then debug and refine until it's responsive, accessible and holds up.",
-    chips: ["React", "TypeScript", "Tailwind", "Flutter"],
+    title: "Build",
+    text: "I choose the approach, then debug and refine until it's responsive and holds up. Fretform is live, so you can try it.",
+    proof: "Open Fretform",
+    href: "https://fretform.vercel.app/",
   },
   {
-    n: "03",
-    icon: "ai",
-    title: "AI-Assisted Design, Prototyping & Coding",
-    text: "AI helps me move faster when I'm exploring, iterating, testing ideas and writing code. Deciding what's actually good is still my job.",
-    chips: ["Cursor", "v0", "Figma Make", "Rapid Prototyping"],
-  },
-  {
-    n: "04",
-    icon: "boxes",
-    title: "Concept-to-Code",
-    text: "I take one idea all the way through UX, visual design and the build, so nothing gets lost in a handoff halfway.",
-    chips: ["Strategy", "Design", "Build", "Handoff"],
+    title: "Both",
+    text: "I designed Clarify's admin platform and worked on its front-end, so I saw how a design changes once real constraints show up.",
+    proof: "Clarify case study",
+    href: "/projects/clarify-risksense",
   },
 ];
