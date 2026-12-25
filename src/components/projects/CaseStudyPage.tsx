@@ -3,7 +3,6 @@ import { useLayoutEffect, useState } from "react";
 import { Link } from "react-router";
 
 import CaseStudyNavigation from "@/components/projects/CaseStudyNavigation";
-import ProjectLayers from "@/components/projects/ProjectLayers";
 import Image from "@/components/ui/Image";
 import { caseStudyTimelines } from "@/data/scrollTimelines";
 import { useDraftOnView } from "@/hooks/useDraftOnView";
@@ -42,15 +41,12 @@ export default function CaseStudyPage({ project }: Props) {
 
   const technicalConsiderations =
     project.strategy.technicalConsiderations ?? [];
-  const designPrinciples = project.strategy.designPrinciples ?? [];
   const challengeParagraphs = project.challenge.description ?? [];
   const features = project.features ?? [];
   const outcomes = project.results.outcomes ?? [];
   const takeaways = project.results.takeaways ?? [];
   const hasOutcomeDetails = outcomes.length > 0 || takeaways.length > 0;
-  const featuresSectionNumber = project.layers ? 3 : 2;
-  const outcomeSectionNumber =
-    featuresSectionNumber + (features.length > 0 ? 1 : 0);
+  const outcomeSectionNumber = features.length > 0 ? 3 : 2;
 
   const metadata = [
     {
@@ -200,55 +196,22 @@ export default function CaseStudyPage({ project }: Props) {
           <span>01</span>
           <p id="case-overview-label">OVERVIEW</p>
         </div>
-        {project.story ? (
-          <div className="case-story">
-            <div className="case-story-intro">
-              <h2 data-draft="set">{project.challenge.heading}</h2>
-              {challengeParagraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-            <ol>
-              {project.story.map(({ label, text }) => (
-                <li key={label}>
-                  <h3>{label}</h3>
-                  <p>{text}</p>
-                </li>
-              ))}
-            </ol>
+        <div className="case-story">
+          <div className="case-story-intro">
+            <h2 data-draft="set">{project.challenge.heading}</h2>
+            {challengeParagraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </div>
-        ) : (
-          <div className="case-overview-grid">
-            <article>
-              <span className="case-small-label">THE CHALLENGE</span>
-              <h2 data-draft="set">{project.challenge.heading}</h2>
-              {challengeParagraphs.length > 0 && (
-                <div className="case-paragraphs">
-                  {challengeParagraphs.map((paragraph, index) => (
-                    <p key={`${index}-${paragraph}`}>{paragraph}</p>
-                  ))}
-                </div>
-              )}
-            </article>
-            <article>
-              <span className="case-small-label">THE APPROACH</span>
-              <h2 data-draft="set">Designing for clarity and context.</h2>
-              {project.strategy.introduction && (
-                <p className="case-approach">{project.strategy.introduction}</p>
-              )}
-              {designPrinciples.length > 0 && (
-                <ol className="case-principles">
-                  {designPrinciples.map((principle, index) => (
-                    <li key={`${index}-${principle}`}>
-                      <span>{padIndex(index + 1)}</span>
-                      <p>{principle}</p>
-                    </li>
-                  ))}
-                </ol>
-              )}
-            </article>
-          </div>
-        )}
+          <ol>
+            {project.story.map(({ label, text }) => (
+              <li key={label}>
+                <h3>{label}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
         {technicalConsiderations.length > 0 && (
           <div className="case-technical-grid">
             <div className="case-technical-intro">
@@ -263,7 +226,6 @@ export default function CaseStudyPage({ project }: Props) {
           </div>
         )}
       </section>
-      {project.layers && <ProjectLayers layers={project.layers} number="02" />}
       {features.length > 0 && (
         <section
           className="case-features"
@@ -271,7 +233,7 @@ export default function CaseStudyPage({ project }: Props) {
         >
           <div className="shell">
             <div className="case-section-heading">
-              <span>{padIndex(featuresSectionNumber)}</span>
+              <span>{padIndex(2)}</span>
               <p id="case-features-label">KEY FEATURES</p>
             </div>
             <div className="case-features-header">

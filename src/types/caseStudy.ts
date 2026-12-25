@@ -8,33 +8,6 @@ export type CaseStudyFeature = {
   implementation: string;
 };
 
-export type LayerComparison = {
-  title: string;
-  text: string;
-  type: "web" | "mobile";
-  frame: { width: number; height: number };
-  drawn: { src: string; alt: string };
-  built: { src: string; alt: string };
-  versions?: [before: string, after: string];
-  captions: Record<"compare" | "drawn" | "built", string> & {
-    specified?: string;
-  };
-  outlines?: [x: number, y: number, width: number, height: number][];
-  measures?: { axis: "x" | "y"; x: number; y: number; length: number }[];
-  changes: {
-    title: string;
-    text: string;
-    area: [left: number, top: number, width: number, height: number];
-  }[];
-};
-
-export type CaseStudyLayers = {
-  label: string;
-  heading: [first: string, second: string];
-  introduction: string;
-  comparisons: LayerComparison[];
-};
-
 export type CaseStudy = {
   slug: string;
   projectName: string;
@@ -63,15 +36,11 @@ export type CaseStudy = {
     description: string[];
   };
 
-  story?: { label: string; text: string }[];
+  story: { label: string; text: string }[];
 
   strategy: {
-    introduction?: string;
-    designPrinciples?: string[];
     technicalConsiderations: string[];
   };
-
-  layers?: CaseStudyLayers;
 
   features: CaseStudyFeature[];
 

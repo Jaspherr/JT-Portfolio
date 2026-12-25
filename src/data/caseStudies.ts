@@ -62,53 +62,6 @@ export const caseStudies: Record<string, CaseStudy> = {
       ],
     },
 
-    layers: {
-      label: "VERSION 1 TO 2",
-      heading: ["A first version,", "then refined."],
-      introduction:
-        "Two versions of the dashboard from my Figma file. Drag across the screen, pick a version, or choose a note to see it marked.",
-      comparisons: [
-        {
-          title: "Admin dashboard",
-          text: "The layout stayed the same. The changes are in the activity list and the menu.",
-          type: "web",
-          frame: { width: 1920, height: 1080 },
-          versions: ["Version 1", "Version 2"],
-          drawn: {
-            src: "/projects/Clarify/DashboardV1.png",
-            alt: "Version 1 of the Clarify dashboard, with a Recent Activity list of generated summaries and analyses, each with a file name and a time.",
-          },
-          built: {
-            src: "/projects/Clarify/DashboardV2.png",
-            alt: "Version 2 of the Clarify dashboard, with a Recent Activity list of people, each with initials, an email address, an action and a time.",
-          },
-          captions: {
-            compare: "Version 1 is on the left and version 2 is on the right.",
-            drawn:
-              "Version 1 in Figma. The bottom of the frame is cropped to match version 2.",
-            built: "Version 2 in Figma. The emails and numbers are placeholders.",
-          },
-          changes: [
-            {
-              title: "Each row starts with a person",
-              text: "Version 1 rows started with an event and a file name. Version 2 shows initials, a name and an email instead.",
-              area: [16.4, 46.7, 15, 53],
-            },
-            {
-              title: "The action moved to the right",
-              text: "What the person did now sits above the time, on the right side of the row.",
-              area: [58.9, 46.7, 10.6, 24.4],
-            },
-            {
-              title: "The menu matches the page",
-              text: "Version 1 highlighted Users while showing the dashboard. Version 2 highlights Dashboard.",
-              area: [1.1, 8.2, 11.8, 4.5],
-            },
-          ],
-        },
-      ],
-    },
-
     features: [
       {
         number: "01",
@@ -237,128 +190,6 @@ export const caseStudies: Record<string, CaseStudy> = {
         "I was late to the web side because mobile had my focus. I designed some of its screens when I had time, and a teammate used them as a reference to build the web app. I checked it, it was good, and we went with it.",
         "We demoed it as a live prototype, with location tracking working during the presentation tests.",
         "Other team members owned the backend.",
-      ],
-    },
-
-    layers: {
-      label: "DRAWN TO BUILT",
-      heading: ["Drawn, specified,", "then built."],
-      introduction:
-        "Two profile pages, from my Figma file to the running product. Drag across a screen, pick a layer, or choose a note to see it marked.",
-      comparisons: [
-        {
-          title: "Commuter profile",
-          text: "The mobile app was my focus, from the Figma file to the front-end.",
-          type: "mobile",
-          frame: { width: 192, height: 384 },
-          drawn: {
-            src: "/projects/Sakay/Layers/PhoneDrawn.png",
-            alt: "Figma design of the Sakay commuter profile, with a General card of four rows and an Information card of three.",
-          },
-          built: {
-            src: "/projects/Sakay/Layers/PhoneBuilt.png",
-            alt: "The Sakay commuter profile running on a phone, with a Settings card of three rows, a separate Logout card and a bottom navigation bar.",
-          },
-          captions: {
-            compare: "The design is on the left and the app is on the right.",
-            drawn: "The page as I drew it in Figma.",
-            specified:
-              "Sizes from the Figma file, in pixels on a 192px-wide frame: header 82, cards 169, rows 30 apart.",
-            built:
-              "The app running on a phone, scrolled down slightly. I hid the account name.",
-          },
-          outlines: [
-            [12, 105, 169, 123],
-            [12, 253, 169, 91],
-          ],
-          measures: [
-            { axis: "y", x: 184, y: 0, length: 82 },
-            { axis: "x", x: 12, y: 360, length: 169 },
-            { axis: "y", x: 146, y: 136, length: 30 },
-          ],
-          changes: [
-            {
-              title: "Four settings became three",
-              text: "Saved Locations was in the design but isn't in this list in the app.",
-              area: [5.6, 28.3, 88.8, 28.8],
-            },
-            {
-              title: "No dark mode switch",
-              text: "The design had a dark mode switch in the list. The app has a Theme Customization row instead.",
-              area: [8.5, 48.6, 83, 7],
-            },
-            {
-              title: "Logout on its own",
-              text: "It moved out of the Information card into a separate card, in red.",
-              area: [5.6, 85.6, 88.8, 6.6],
-            },
-            {
-              title: "Navigation stays in view",
-              text: "The design had a back arrow. The app keeps the bottom navigation bar on this page.",
-              area: [0.6, 92.6, 98.8, 7],
-            },
-          ],
-        },
-        {
-          title: "Admin profile",
-          text: "I designed this page, and a teammate built it using my design as a reference.",
-          type: "web",
-          frame: { width: 957, height: 454 },
-          drawn: {
-            src: "/projects/Sakay/Layers/ProfileDrawn.png",
-            alt: "Figma design of the Sakay admin profile page, with a wide sidebar and compact information cards.",
-          },
-          built: {
-            src: "/projects/Sakay/Layers/ProfileBuilt.png",
-            alt: "The same Sakay admin profile page running in the browser, with a slimmer sidebar and wider cards.",
-          },
-          captions: {
-            compare: "The design is on the left and the build is on the right.",
-            drawn:
-              "The page as I drew it in Figma. The empty bottom of the frame is cropped.",
-            specified:
-              "Sizes from the Figma file, in pixels on a 957px-wide frame: sidebar 183, header 89, cards 278 and 127, outer margins 171 and 193.",
-            built:
-              "The page running in the browser. I corrected a typo and two labels in this screenshot.",
-          },
-          outlines: [
-            [354, 97, 278, 104],
-            [354, 210, 278, 78],
-            [637, 95, 127, 82],
-            [637, 185, 127, 103],
-            [637, 296, 127, 103],
-          ],
-          measures: [
-            { axis: "x", x: 0, y: 432, length: 183 },
-            { axis: "y", x: 920, y: 0, length: 89 },
-            { axis: "x", x: 183, y: 340, length: 171 },
-            { axis: "x", x: 354, y: 306, length: 278 },
-            { axis: "x", x: 637, y: 416, length: 127 },
-            { axis: "x", x: 764, y: 340, length: 193 },
-          ],
-          changes: [
-            {
-              title: "A slimmer sidebar",
-              text: "It went from 19% of the screen to 11%. The group labels are gone, and Announcements joined the list.",
-              area: [0.2, 0.4, 11, 99.2],
-            },
-            {
-              title: "Wider cards, even margins",
-              text: "The cards fill about 66% of the content area, up from 53%. My margins were uneven, 171px and 193px. The build evened them out.",
-              area: [26.4, 18.2, 58.7, 72],
-            },
-            {
-              title: "One field per row",
-              text: "Email, phone number and location each get a full row. First and last name still share one.",
-              area: [27.2, 31, 37.2, 19.6],
-            },
-            {
-              title: "A status, not a checkbox",
-              text: "Two-factor authentication now reads “Enabled”. In the design it was an empty checkbox.",
-              area: [66.9, 35.2, 17.2, 4.2],
-            },
-          ],
-        },
       ],
     },
 
@@ -580,26 +411,34 @@ export const caseStudies: Record<string, CaseStudy> = {
     ],
 
     challenge: {
-      heading: "Bringing everyday student essentials into one mobile experience.",
+      heading: "Bringing everyday student essentials into one app.",
       description: [
         "UPang Student Essentials puts school information and everyday student features in one app.",
-        "Several of us built screens, so the front-end needed coordinating to keep everything feeling like one app.",
       ],
     },
 
+    story: [
+      {
+        label: "The hard part",
+        text: "Several of us built screens, so the front-end needed coordinating to keep everything feeling like one app.",
+      },
+      {
+        label: "What I did",
+        text: "I worked on the mobile front-end, supported the UI/UX decisions and helped coordinate the work between us.",
+      },
+      {
+        label: "Where it went",
+        text: "Each main task got its own place. Students choose a department from Home, and Profile and Announcements each have their own screen.",
+      },
+      {
+        label: "What I'd change now",
+        text: "I'd redesign and finish the screens I didn't get to, and bring the rest up to date.",
+      },
+    ],
+
     strategy: {
-      introduction:
-        "The front-end was organized around a few clear destinations for the app's main student information and features.",
-
-      designPrinciples: [
-        "Provide a clear entry into the application.",
-        "Use the home experience as a central access point.",
-        "Separate profile and announcement information into dedicated views.",
-        "Maintain implementation consistency across team contributions.",
-      ],
-
       technicalConsiderations: [
-        "Contributed to mobile front-end development and supported UI/UX decisions within the four-member team.",
+        "I contributed to the mobile front-end within the four-member team.",
         "The project used Dart, Swift, Laravel, MySQL, and Heroku for the app and its deployment.",
         "With several people working on the mobile app, front-end coordination mattered.",
       ],

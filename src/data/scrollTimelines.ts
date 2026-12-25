@@ -96,15 +96,6 @@ export const homeTimelines: TimelineSpec[] = [
 
 export const caseStudyTimelines: TimelineSpec[] = [
   {
-    scope: ".case-section:has(.case-overview-grid)",
-    trigger: ".case-overview-grid",
-    start: 0.82,
-    tweens: [
-      { targets: ".case-section-heading", from: { opacity: 0, y: 14 }, duration: 0.48, ease: "power3.out", clearTransform: true },
-      { targets: ".case-overview-grid article", from: { opacity: 0, y: 36 }, duration: 0.68, stagger: 0.12, ease: "power4.out", at: "-=0.22", clearTransform: true },
-    ],
-  },
-  {
     scope: ".case-section:has(.case-story)",
     trigger: ".case-story",
     start: 0.82,
@@ -119,14 +110,6 @@ export const caseStudyTimelines: TimelineSpec[] = [
     tweens: [
       { targets: ".case-technical-intro", from: { opacity: 0, y: 30 }, duration: 0.65, ease: "power4.out", clearTransform: true },
       { targets: ".case-technical-list li", from: { opacity: 0, x: 18 }, duration: 0.48, stagger: 0.065, ease: "power3.out", at: "-=0.38", clearTransform: true },
-    ],
-  },
-  {
-    scope: ".case-layers",
-    start: 0.78,
-    tweens: [
-      { targets: ".case-section-heading", from: { opacity: 0, y: 14 }, duration: 0.45, ease: "power3.out", clearTransform: true },
-      { targets: ".case-features-header", from: { opacity: 0, y: 35 }, duration: 0.65, ease: "power4.out", at: "-=0.25", clearTransform: true },
     ],
   },
   {
