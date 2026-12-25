@@ -3,7 +3,10 @@ import type { CSSProperties } from "react";
 
 import Image from "@/components/ui/Image";
 import { exploredProjects } from "@/data/exploredProjects";
+import { cn } from "@/lib/utils";
 import type { BlueprintMark } from "@/types";
+
+const FEATURED = 2;
 
 const KIND_LABEL = {
   independent: "Independent project",
@@ -43,8 +46,8 @@ export default function ExploredProjects() {
             {String(exploredProjects.length).padStart(2, "0")} / Live projects
           </span>
           <p>
-            Independent experiments and software ideas I worked through in design
-            and code. All four are live, so open one and look around.
+            Experiments and software ideas I directed and built with AI to
+            broaden my skills. All four are live, so open one and look around.
           </p>
         </div>
       </div>
@@ -56,7 +59,10 @@ export default function ExploredProjects() {
           return (
             <article
               key={project.name}
-              className="explored-item"
+              className={cn(
+                "explored-item",
+                index >= FEATURED && "explored-item--compact",
+              )}
               aria-labelledby={`${id}-title`}
               style={{ "--tone": project.tone } as CSSProperties}
             >
@@ -85,7 +91,11 @@ export default function ExploredProjects() {
                     alt={project.previewAlt}
                     fill
                     loading="lazy"
-                    sizes="(max-width: 900px) 94vw, (max-width: 1400px) 58vw, 780px"
+                    sizes={
+                      index < FEATURED
+                        ? "(max-width: 900px) 88vw, (max-width: 1400px) 52vw, 730px"
+                        : "(max-width: 900px) 88vw, (max-width: 1400px) 42vw, 580px"
+                    }
                   />
                 </div>
               </div>

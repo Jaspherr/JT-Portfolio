@@ -2,31 +2,10 @@ import type { ExploredProject } from "@/types";
 
 export const exploredProjects: ExploredProject[] = [
   {
-    name: "Abong",
-    kind: "independent",
-    description:
-      "A long-term rental marketplace idea for Pangasinan. Search by town or school, browse sample places on a map and see what moving in would cost before asking for a viewing.",
-    stack: ["React", "TypeScript", "Tailwind CSS", "Leaflet"],
-    preview: "/explored/Abong.png",
-    previewAlt:
-      "Abong's search results for Dagupan City: two listing cards with monthly prices beside a map of the city marked with rent prices.",
-    url: "https://abong-tan.vercel.app/",
-    tone: "#1d5c45",
-    blueprint: [
-      [0, 7, 100, 0],
-      [2.2, 8.5, 38, 4.6],
-      [2.5, 17, 32, 9],
-      [2.5, 28.3, 48.7, 0],
-      [2.5, 40, 23.7, 57],
-      [27.5, 40, 23.7, 57],
-      [53.8, 14.3, 46.2, 85.7],
-    ],
-  },
-  {
     name: "Fretform",
     kind: "independent",
     description:
-      "For guitarists who know the basics but still get lost on the neck. Pick a chord or scale and see where its notes sit, which shapes hold them and where they can go next.",
+      "For guitarists who know the basics but still get lost on the neck. Pick a chord or scale and see where its notes sit, which shapes hold them and where they can go next. I use it for my own practice.",
     stack: ["React", "TypeScript", "Tailwind CSS", "Radix UI"],
     preview: "/explored/Fretform.png",
     previewAlt:
@@ -50,10 +29,31 @@ export const exploredProjects: ExploredProject[] = [
     ],
   },
   {
+    name: "Abong",
+    kind: "independent",
+    description:
+      "A long-term rental marketplace idea for Pangasinan. Search by town or school, browse sample places on a map and see what moving in would cost before asking for a viewing. It's where I started exploring with Claude Code.",
+    stack: ["React", "TypeScript", "Tailwind CSS", "Leaflet"],
+    preview: "/explored/Abong.png",
+    previewAlt:
+      "Abong's search results for Dagupan City: two listing cards with monthly prices beside a map of the city marked with rent prices.",
+    url: "https://abong-tan.vercel.app/",
+    tone: "#1d5c45",
+    blueprint: [
+      [0, 7, 100, 0],
+      [2.2, 8.5, 38, 4.6],
+      [2.5, 17, 32, 9],
+      [2.5, 28.3, 48.7, 0],
+      [2.5, 40, 23.7, 57],
+      [27.5, 40, 23.7, 57],
+      [53.8, 14.3, 46.2, 85.7],
+    ],
+  },
+  {
     name: "Kelmere",
     kind: "demo",
     description:
-      "One record for a made-up furniture workshop, from first quote to pay run. Switch roles, price a job, issue its materials and watch the stock change.",
+      "One record for a made-up furniture workshop, from first quote to pay run. Switch roles, price a job, issue its materials and watch the stock change. It's an early front-end, not a system in use.",
     stack: ["React", "TypeScript", "Tailwind CSS", "Radix UI"],
     preview: "/explored/Kelmere.png",
     previewAlt:
@@ -77,7 +77,7 @@ export const exploredProjects: ExploredProject[] = [
     name: "SI-Portal",
     kind: "demo",
     description:
-      "An operations workspace for planning a team's week: a calendar to plot and drag tasks on, team dashboards and a client directory. The people and numbers are fictional.",
+      "An operations workspace for planning a team's week: a calendar to plot and drag tasks on, team dashboards and a client directory. It's a colleague's project, and I helped with the front-end using Claude Code.",
     stack: ["React", "TypeScript", "React Router", "CSS"],
     preview: "/explored/SI-Portal.png",
     previewAlt:
