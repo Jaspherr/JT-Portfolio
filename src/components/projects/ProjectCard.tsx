@@ -5,7 +5,7 @@ import { Link, useNavigate } from "react-router";
 import Image from "@/components/ui/Image";
 import { caseStudies } from "@/data/caseStudies";
 import { useDragCarousel } from "@/hooks/useDragCarousel";
-import { preloadImage } from "@/lib/image-srcset";
+import { getImageRatio, preloadImage } from "@/lib/image-srcset";
 import { HERO_SIZES, startProjectTransition } from "@/lib/project-transition";
 import { cn, padIndex } from "@/lib/utils";
 import type { Project } from "@/types";
@@ -150,6 +150,7 @@ export default function ProjectCard({
                     {
                       "--slide-offset": offset,
                       "--slide-distance": distance,
+                      "--ratio": getImageRatio(image.src),
                     } as CSSProperties
                   }
                 >
@@ -211,7 +212,7 @@ export default function ProjectCard({
               className="project-case-study-link"
               aria-label={`Read the case study for ${title}`}
             >
-              Read the case study
+              <span>Read the case study</span>
               <ArrowUpRight aria-hidden="true" />
             </Link>
             {githubUrl && (
@@ -222,7 +223,7 @@ export default function ProjectCard({
                 rel="noopener noreferrer"
                 aria-label={`Code on GitHub for ${title}, opens in a new tab`}
               >
-                Code on GitHub
+                <span>Code on GitHub</span>
                 <ArrowUpRight aria-hidden="true" />
               </a>
             )}

@@ -57,6 +57,12 @@ export function getSrcSet(src: string, width?: number, sizes?: string) {
   };
 }
 
+export function getImageRatio(src: string) {
+  const entry = manifest[src];
+
+  return entry ? entry.width / entry.height : undefined;
+}
+
 export function preloadImage(src: string, sizes: string) {
   const image = new Image();
 

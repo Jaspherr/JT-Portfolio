@@ -628,6 +628,8 @@
   overflow: hidden;
   border-bottom: 1px solid #dfdee8;
   background: #ebeaf2;
+  --frame-time: .7s;
+  --frame-delay: .1s;
 }
 
 .case-feature-image--web {
@@ -639,7 +641,10 @@
   object-position: top center;
 }
 
+/* A phone fills the frame's height, not its width, so draw it downwards. */
 .case-feature-image--mobile {
+  --frame-draw: case-phone-draw;
+  --frame-ease: var(--ease-ui);
   height: 360px;
   display: flex;
   align-items: center;
@@ -650,6 +655,16 @@
 .case-feature-image--mobile img {
   object-fit: contain;
   padding: 24px;
+}
+
+@keyframes case-phone-draw {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }
 
 .case-feature-info {

@@ -178,7 +178,9 @@
   height: clamp(300px, 52vw, 560px);
   container-type: size;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 38%, rgba(255, 255, 255, .98), rgba(238, 237, 245, .92) 64%, #e8e7f0);
+  border: 1px solid #dfdee8;
+  border-radius: 20px;
+  background: #efeef6;
   cursor: grab;
   touch-action: pan-y;
   user-select: none;
@@ -220,8 +222,21 @@
   height: calc(100cqh - 32px);
 }
 
+/* Sized to the picture, not the slot, so the rounded corners land on it. */
 .project-slide img {
+  height: auto !important;
+  aspect-ratio: var(--ratio);
+  margin: auto;
+  border-radius: 10px;
   object-fit: contain;
+}
+
+.project-slide.is-web img {
+  width: min(100%, 100% * var(--ratio) * 9 / 16) !important;
+}
+
+.project-slide.is-mobile img {
+  width: min(100%, (100cqh - 32px) * var(--ratio)) !important;
 }
 
 .project-slide.is-active {
@@ -317,6 +332,14 @@
   color: var(--text);
 }
 
+.project-actions > a > * {
+  transition: transform .35s var(--ease);
+}
+
+.project-actions > a:focus-visible > * {
+  transform: translate(2px, -2px);
+}
+
 .project-github-link,
 .project-repo-note {
   color: var(--muted);
@@ -327,7 +350,42 @@
   height: 14px;
   flex: none;
   color: var(--brown);
-  transition: transform .35s var(--ease);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-case-study-link > * {
+    animation: case-link-bounce 2.5s infinite;
+  }
+
+  .project-case-study-link:is(:hover, :focus-visible) > * {
+    animation: none;
+  }
+}
+
+@keyframes case-link-bounce {
+  0%, 74.4% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(.33, 1, .68, 1);
+  }
+
+  80.8% {
+    translate: 0 -4px;
+    animation-timing-function: cubic-bezier(.32, 0, .67, 0);
+  }
+
+  87.2% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(.33, 1, .68, 1);
+  }
+
+  92% {
+    translate: 0 -1.5px;
+    animation-timing-function: cubic-bezier(.32, 0, .67, 0);
+  }
+
+  96.8%, 100% {
+    translate: 0 0;
+  }
 }
 
 @media (hover: hover) {
@@ -336,7 +394,7 @@
     color: var(--brown);
   }
 
-  .project-actions > a:hover svg {
+  .project-actions > a:hover > * {
     transform: translate(2px, -2px);
   }
 
@@ -425,7 +483,7 @@
 
   .project-visual-frame {
     height: 56vw;
-    margin-inline: calc(50% - 50vw);
+    border-radius: 16px;
   }
 
   .project-visual-frame.is-mobile {
@@ -439,5 +497,6 @@
 }
 
 :root[data-theme="dark"] .project-visual-frame {
-  background: radial-gradient(circle at 50% 38%, rgba(255, 255, 255, .055), rgba(16, 16, 16, .94) 64%, #0c0c0c);
+  border-color: var(--line);
+  background: #121212;
 }

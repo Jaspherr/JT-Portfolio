@@ -39,11 +39,11 @@
   }
 
   .motion-draft [data-draft="frame"]:not([data-drafted]) > :not(.draft-spec) {
-    clip-path: inset(0 100% 0 0);
+    opacity: 0;
   }
 
   .motion-draft [data-draft="frame"][data-drafted] > :not(.draft-spec) {
-    animation: draft-ink-in var(--t-ink) var(--ease-draw) .35s both;
+    animation: var(--frame-draw, draft-ink-in) var(--frame-time, var(--t-ink)) var(--frame-ease, var(--ease-draw)) var(--frame-delay, .35s) both;
   }
 
   .motion-draft [data-draft="frame"][data-drafted] > .draft-spec {
