@@ -37,7 +37,7 @@
 .explored-count {
   display: block;
   margin-bottom: 14px;
-  font: 500 11px/1.3 var(--font-number);
+  font: 500 13px/1.3 var(--font-number);
   letter-spacing: .06em;
   text-transform: uppercase;
   color: var(--brown);
@@ -158,7 +158,7 @@
   align-items: center;
   gap: 10px;
   margin: 0;
-  font: 500 11px/1.4 var(--font-number);
+  font: 500 13px/1.4 var(--font-number);
   letter-spacing: .07em;
   text-transform: uppercase;
   color: var(--brown);
@@ -197,7 +197,7 @@
   margin: 18px 0 0;
   padding: 0;
   list-style: none;
-  font: 400 11px/1.5 var(--font-number);
+  font: 400 13px/1.5 var(--font-number);
   color: var(--muted);
 }
 

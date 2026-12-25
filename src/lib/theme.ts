@@ -5,7 +5,7 @@ const THEME_EVENT = "jaspher-theme-change";
 
 const THEME_COLORS: Record<Theme, string> = {
   light: "#f5f4fb",
-  dark: "#000000",
+  dark: "#0e0c0b",
 };
 
 function isTheme(value: string | null | undefined): value is Theme {

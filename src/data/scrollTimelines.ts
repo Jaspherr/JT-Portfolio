@@ -9,23 +9,6 @@ const headingRise: TimelineSpec = {
   ],
 };
 
-const services: TimelineSpec = {
-  scope: ".services",
-  start: 0.9,
-  tweens: [
-    { targets: ".services-heading > p", from: { autoAlpha: 0, y: 18 }, duration: 0.8, ease: "power4.out", at: 0.35 },
-    { targets: ".services-accent span", from: { scaleX: 0 }, originLeft: true, duration: 0.7, ease: "power3.out", at: 0.12 },
-  ],
-};
-
-const serviceRow: TimelineSpec = {
-  scope: ".service-card",
-  start: 0.88,
-  tweens: [
-    { targets: ".service-top, .service-content", from: { autoAlpha: 0, y: 30 }, duration: 0.85, stagger: 0.08, ease: "power4.out", flat: true, at: 0 },
-  ],
-};
-
 const projectCase: TimelineSpec = {
   scope: ".project-case",
   start: 0.76,
@@ -109,8 +92,6 @@ const footerWordmark: TimelineSpec = {
 
 export const homeTimelines: TimelineSpec[] = [
   headingRise,
-  services,
-  serviceRow,
   explored,
   exploredItem,
   about,

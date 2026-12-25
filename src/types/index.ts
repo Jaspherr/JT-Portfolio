@@ -19,6 +19,7 @@ export type Project = {
   role: string;
   contributions: string[];
   outcome: string;
+  awards?: string[];
   tags: string[];
 };
 
@@ -37,11 +38,10 @@ export type ExploredProject = {
 };
 
 export type Service = {
-  n: string;
-  icon: "design" | "code" | "ai" | "boxes";
   title: string;
   text: string;
-  chips: string[];
+  proof: string;
+  href: string;
 };
 
 export type Video = {

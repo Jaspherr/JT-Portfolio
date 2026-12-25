@@ -16,7 +16,7 @@ const QUALITY_OVERRIDES = {
   "/extendedavatar.png": 100,
 };
 
-const SKIP = new Set(["/og-image.png"]);
+const SKIP = new Set(["/og-image.png", "/favicon.png", "/apple-touch-icon.png"]);
 
 function listPngs(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {

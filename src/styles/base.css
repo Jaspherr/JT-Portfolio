@@ -86,7 +86,7 @@ h3 {
   overflow-wrap: break-word;
 }
 
-/* The grain would lift and tint true black. */
+/* The grain would lift and tint the dark ground. */
 :root[data-theme="dark"] body::before {
   display: none;
 }

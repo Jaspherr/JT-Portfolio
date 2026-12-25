@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight, Lock } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Award, Lock } from "lucide-react";
 import { useMemo } from "react";
 import { Link } from "react-router";
 
@@ -27,6 +27,7 @@ export default function ProjectCard({
   role,
   contributions,
   outcome,
+  awards,
   tags,
   index,
   position,
@@ -338,6 +339,17 @@ export default function ProjectCard({
               <span>How it turned out</span>
 
               <p>{outcome}</p>
+
+              {awards && (
+                <ul className="project-awards" aria-label="Awards">
+                  {awards.map((award) => (
+                    <li key={award}>
+                      <Award aria-hidden="true" />
+                      {award}
+                    </li>
+                  ))}
+                </ul>
+              )}
 
               <div className="project-result-actions">
                 <Link

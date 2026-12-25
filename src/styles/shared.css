@@ -1,11 +1,3 @@
-.services-accent {
-  overflow: hidden;
-}
-
-.services-accent span {
-  transform-origin: left;
-}
-
 .section-heading>p,
 .services-heading>p,
 .projects-heading-description {
@@ -53,7 +45,7 @@
   color: #fff;
 }
 
-.socials>a:focus-visible,
+.hero-resume:focus-visible,
 .copy-email-btn:focus-visible,
 .project-case-study-link:focus-visible,
 .project-github-link:focus-visible {

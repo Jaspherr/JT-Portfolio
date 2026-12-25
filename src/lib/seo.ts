@@ -64,9 +64,8 @@ function buildHead(page: PageHead): HeadTag[] {
     named("twitter:title", page.title),
     named("twitter:description", page.description),
     named("twitter:image", page.image),
-    link({ rel: "shortcut icon", href: "/icon.png" }),
-    link({ rel: "icon", href: "/icon.png" }),
-    link({ rel: "apple-touch-icon", href: "/icon.png" }),
+    link({ rel: "icon", href: "/favicon.png" }),
+    link({ rel: "apple-touch-icon", href: "/apple-touch-icon.png" }),
   ];
 }
 

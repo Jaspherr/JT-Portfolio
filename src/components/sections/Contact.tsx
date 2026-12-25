@@ -2,7 +2,7 @@ import { ArrowUpRight, Check, Mail } from "lucide-react";
 
 import { contactLinks } from "@/data/contact";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
-import { CONTACT_EMAIL } from "@/lib/site";
+import { AVAILABILITY, CONTACT_EMAIL } from "@/lib/site";
 
 export default function Contact() {
   const { copied, copy } = useCopyToClipboard();
@@ -22,7 +22,7 @@ export default function Contact() {
         <div className="contact-top">
           <div className="contact-status">
             <span />
-            Open to UI/UX and front-end roles
+            {AVAILABILITY}
           </div>
         </div>
 

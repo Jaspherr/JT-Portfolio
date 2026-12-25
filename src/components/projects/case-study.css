@@ -108,7 +108,7 @@
 
 .case-study-nav-links a,
 .case-study-nav-current {
-  font: 600 11px/1 var(--font-display);
+  font: 600 13px/1 var(--font-display);
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--muted);
@@ -172,7 +172,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font: 600 11px/1 var(--font-display);
+  font: 600 13px/1 var(--font-display);
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--muted);
@@ -187,7 +187,7 @@
 }
 
 .case-label {
-  font: 500 11px/1 var(--font-number);
+  font: 500 13px/1 var(--font-number);
   letter-spacing: .1em;
   color: var(--subtle);
 }
@@ -236,7 +236,7 @@
 }
 
 .case-hero-showcase-top span {
-  font: 600 11px/1 var(--font-display);
+  font: 600 13px/1 var(--font-display);
   letter-spacing: .12em;
   text-transform: uppercase;
   color: var(--subtle);
@@ -318,7 +318,7 @@
 .case-small-label {
   display: block;
   margin-bottom: 8px;
-  font: 600 11px/1 var(--font-display);
+  font: 600 13px/1 var(--font-display);
   letter-spacing: .12em;
   color: var(--subtle);
 }
@@ -326,7 +326,7 @@
 .case-meta strong {
   display: block;
   min-width: 0;
-  font: 600 11px/1.5 var(--font-display);
+  font: 600 13px/1.5 var(--font-display);
   overflow-wrap: anywhere;
 }
 
@@ -421,13 +421,13 @@
 
 .case-section-heading>span {
   flex-shrink: 0;
-  font: 400 11px/1 var(--font-number);
+  font: 400 13px/1 var(--font-number);
   color: var(--brown);
 }
 
 .case-section-heading>p {
   margin: 0;
-  font: 600 11px/1 var(--font-display);
+  font: 600 13px/1 var(--font-display);
   letter-spacing: .12em;
   color: var(--muted);
 }
@@ -482,7 +482,7 @@
 }
 
 .case-principles li>span {
-  font: 500 11px/1.7 var(--font-number);
+  font: 500 13px/1.7 var(--font-number);
   color: var(--brown);
 }
 
@@ -645,7 +645,7 @@
 }
 
 .case-feature-title>span {
-  font: 400 11px/1 var(--font-number);
+  font: 400 13px/1 var(--font-number);
   color: var(--brown);
 }
 
@@ -686,7 +686,7 @@
 .case-feature-meta span {
   display: block;
   margin-bottom: 7px;
-  font: 600 11px/1 var(--font-display);
+  font: 600 13px/1 var(--font-display);
   letter-spacing: .11em;
   color: var(--subtle);
 }
@@ -803,7 +803,7 @@
 .case-navigation-item span {
   display: block;
   margin-bottom: 8px;
-  font: 600 11px/1 var(--font-display);
+  font: 600 13px/1 var(--font-display);
   letter-spacing: .11em;
   color: var(--subtle);
 }
@@ -826,7 +826,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font: 600 11px/1 var(--font-display);
+  font: 600 13px/1 var(--font-display);
   letter-spacing: .11em;
   color: var(--muted);
   transition: color .3s var(--ease);
@@ -1008,7 +1008,7 @@
   }
 
   .case-study-nav-links a {
-    font-size: 11px;
+    font-size: 13px;
     letter-spacing: .08em;
   }
 
@@ -1081,7 +1081,7 @@
   }
 
   .case-hero-showcase-top span {
-    font-size: 11px;
+    font-size: 13px;
   }
 
   .case-hero-canvas {
@@ -1225,7 +1225,7 @@
 
   .case-back,
   .case-label {
-    font-size: 11px;
+    font-size: 13px;
   }
 
   .case-hero-canvas {
@@ -1241,7 +1241,7 @@
   }
 
   .case-home a {
-    font-size: 11px;
+    font-size: 13px;
   }
 }
 

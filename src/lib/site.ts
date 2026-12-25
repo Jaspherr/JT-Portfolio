@@ -28,6 +28,8 @@ export const SOCIAL_LINKS = {
 
 export const RESUME_URL = "/resume/Jaspher%20Tania%20-%20Resume.pdf";
 
+export const AVAILABILITY = "Open to UI/UX and front-end roles";
+
 export const CONTACT_EMAIL = "taniajaspher0@gmail.com";
 
 export function absoluteUrl(path = "/") {

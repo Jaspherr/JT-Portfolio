@@ -14,7 +14,7 @@
     --copy: 15px;
     --copy-leading: 1.75;
     --copy-small: 13.5px;
-    --meta: 11px;
+    --meta: 13px;
 
     --pace: 1.4;
 
@@ -240,7 +240,7 @@
   .projects .project-result > span,
   .projects .project-impact-heading > span {
     margin-bottom: 7px;
-    font-size: 12px;
+    font-size: 13px;
     color: var(--brown);
   }
 

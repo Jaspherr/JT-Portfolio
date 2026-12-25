@@ -108,7 +108,9 @@ export const projects: Project[] = [
     ],
 
     outcome:
-      "Designed the web and mobile experiences in Figma and handled the front-end. The project received Best System Development, and my UI/UX work was recognized as Most Outstanding UI/UX Designer.",
+      "Designed the web and mobile experiences in Figma and handled the front-end.",
+
+    awards: ["Best System Development", "Most Outstanding UI/UX Designer"],
 
     tags: ["Figma", "UI/UX", "Front-End"],
   },

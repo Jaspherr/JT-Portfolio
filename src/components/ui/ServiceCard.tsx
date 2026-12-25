@@ -1,49 +1,37 @@
+import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router";
+
 import type { Service } from "@/types";
-import type { ReactNode } from "react";
 
-type ServiceCardProps = Omit<Service, "icon"> & {
-  icon: ReactNode;
-  scene?: ReactNode;
-};
+export default function ServiceCard({ title, text, proof, href }: Service) {
+  const isExternal = href.startsWith("http");
+  const label = (
+    <>
+      <span>{proof}</span>
+      {isExternal && <span className="sr-only">, opens in a new tab</span>}
+      <ArrowUpRight aria-hidden="true" />
+    </>
+  );
 
-export default function ServiceCard({
-  n,
-  title,
-  text,
-  chips,
-  icon,
-  scene,
-}: ServiceCardProps) {
   return (
-    <article id={`service-${n}`} className={`service-card service-card-${n}`}>
-      <div className="service-top">
-        <div className="service-number">
-          <span>{n}</span>
-        </div>
+    <article className="service-card">
+      <h3>{title}</h3>
+      <p>{text}</p>
 
-        <div className="service-icon">{icon}</div>
-      </div>
-
-      {scene}
-
-      <div className="service-content">
-        <h3>{title}</h3>
-        <p>{text}</p>
-
-        <div className="service-divider" />
-
-        <div className="service-tags">
-          {chips.map((chip) => (
-            <span key={chip} className="chip">
-              {chip}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      <span className="service-watermark" aria-hidden="true">
-        {n}
-      </span>
+      {isExternal ? (
+        <a
+          className="service-proof"
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {label}
+        </a>
+      ) : (
+        <Link className="service-proof" to={href}>
+          {label}
+        </Link>
+      )}
     </article>
   );
 }
