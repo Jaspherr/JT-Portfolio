@@ -140,8 +140,8 @@ export const caseStudies: Record<string, CaseStudy> = {
     team: "5-member team",
     audience: "Students traveling Dagupan–Lingayen",
     stack: "Dart · BLoC · Python",
-    heroImage: "/projects/Sakay/Web/AAA.png",
-    heroImageType: "web",
+    heroImage: "/projects/Sakay/Mobile/CurrentLocation.png",
+    heroImageType: "mobile",
     tags: ["Figma", "UI/UX", "Front-End"],
 
     impact:
@@ -272,7 +272,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     team: "5-member team · external design support",
     audience: "General users",
     stack: "Dart",
-    heroImage: "/projects/HerbaPlant/Scan.png",
+    heroImage: "/projects/HerbaPlant/Authentication.png",
     heroImageType: "mobile",
     tags: ["Mobile", "UI/UX", "Front-End"],
 
