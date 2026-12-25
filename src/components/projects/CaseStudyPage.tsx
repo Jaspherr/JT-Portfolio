@@ -1,4 +1,5 @@
 import { ArrowLeft, ArrowUpRight, Github, Lock } from "lucide-react";
+import { useLayoutEffect, useState } from "react";
 import { Link } from "react-router";
 
 import CaseStudyNavigation from "@/components/projects/CaseStudyNavigation";
@@ -7,6 +8,10 @@ import Image from "@/components/ui/Image";
 import { caseStudyTimelines } from "@/data/scrollTimelines";
 import { useDraftOnView } from "@/hooks/useDraftOnView";
 import { useScrollTimelines } from "@/hooks/useScrollTimelines";
+import {
+  finishProjectTransition,
+  isProjectTransition,
+} from "@/lib/project-transition";
 import { RESUME_URL } from "@/lib/site";
 import { cn, padIndex } from "@/lib/utils";
 import type { CaseStudy } from "@/types";
@@ -30,6 +35,10 @@ function joinMeta(...values: Array<string | null | undefined>) {
 export default function CaseStudyPage({ project }: Props) {
   useScrollTimelines(caseStudyTimelines);
   useDraftOnView();
+
+  const [continued] = useState(isProjectTransition);
+
+  useLayoutEffect(finishProjectTransition, []);
 
   const technicalConsiderations =
     project.strategy.technicalConsiderations ?? [];
@@ -71,7 +80,10 @@ export default function CaseStudyPage({ project }: Props) {
   ];
 
   return (
-    <main className="case-study" aria-labelledby="case-title">
+    <main
+      className={cn("case-study", continued && "is-continued")}
+      aria-labelledby="case-title"
+    >
       <a className="skip-link" href="#case-content">
         Skip to case study content
       </a>
@@ -188,36 +200,55 @@ export default function CaseStudyPage({ project }: Props) {
           <span>01</span>
           <p id="case-overview-label">OVERVIEW</p>
         </div>
-        <div className="case-overview-grid">
-          <article>
-            <span className="case-small-label">THE CHALLENGE</span>
-            <h2 data-draft="set">{project.challenge.heading}</h2>
-            {challengeParagraphs.length > 0 && (
-              <div className="case-paragraphs">
-                {challengeParagraphs.map((paragraph, index) => (
-                  <p key={`${index}-${paragraph}`}>{paragraph}</p>
-                ))}
-              </div>
-            )}
-          </article>
-          <article>
-            <span className="case-small-label">THE APPROACH</span>
-            <h2 data-draft="set">Designing for clarity and context.</h2>
-            {project.strategy.introduction && (
-              <p className="case-approach">{project.strategy.introduction}</p>
-            )}
-            {designPrinciples.length > 0 && (
-              <ol className="case-principles">
-                {designPrinciples.map((principle, index) => (
-                  <li key={`${index}-${principle}`}>
-                    <span>{padIndex(index + 1)}</span>
-                    <p>{principle}</p>
-                  </li>
-                ))}
-              </ol>
-            )}
-          </article>
-        </div>
+        {project.story ? (
+          <div className="case-story">
+            <div className="case-story-intro">
+              <h2 data-draft="set">{project.challenge.heading}</h2>
+              {challengeParagraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+            <ol>
+              {project.story.map(({ label, text }) => (
+                <li key={label}>
+                  <h3>{label}</h3>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ) : (
+          <div className="case-overview-grid">
+            <article>
+              <span className="case-small-label">THE CHALLENGE</span>
+              <h2 data-draft="set">{project.challenge.heading}</h2>
+              {challengeParagraphs.length > 0 && (
+                <div className="case-paragraphs">
+                  {challengeParagraphs.map((paragraph, index) => (
+                    <p key={`${index}-${paragraph}`}>{paragraph}</p>
+                  ))}
+                </div>
+              )}
+            </article>
+            <article>
+              <span className="case-small-label">THE APPROACH</span>
+              <h2 data-draft="set">Designing for clarity and context.</h2>
+              {project.strategy.introduction && (
+                <p className="case-approach">{project.strategy.introduction}</p>
+              )}
+              {designPrinciples.length > 0 && (
+                <ol className="case-principles">
+                  {designPrinciples.map((principle, index) => (
+                    <li key={`${index}-${principle}`}>
+                      <span>{padIndex(index + 1)}</span>
+                      <p>{principle}</p>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </article>
+          </div>
+        )}
         {technicalConsiderations.length > 0 && (
           <div className="case-technical-grid">
             <div className="case-technical-intro">

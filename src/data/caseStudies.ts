@@ -137,37 +137,45 @@ export const caseStudies: Record<string, CaseStudy> = {
     tags: ["Figma", "UI/UX", "Front-End"],
 
     impact:
-      "Designed the web and mobile experiences and handled the UI/UX and front-end. The project received Best System Development, and my UI/UX work was recognized as Most Outstanding UI/UX Designer.",
+      "Designed the web and mobile experiences and built the mobile front-end. The project received Best System Development, and my UI/UX work was recognized as Most Outstanding UI/UX Designer.",
 
     contributions: [
       "Web & Mobile UI/UX",
       "Admin System Design",
       "User Mobile Experience",
-      "Front-End Development",
+      "Mobile Front-End Development",
     ],
 
     challenge: {
-      heading: "Designing one transport system for two very different contexts.",
+      heading: "Working out what Sakay should do for each user.",
       description: [
         "Sakay pairs a mobile app for users with a web admin platform for managing transport operations.",
-        "The challenge was designing two interfaces with different priorities that still felt like one product.",
       ],
     },
 
+    story: [
+      {
+        label: "The hard part",
+        text: "The hardest decision wasn't how a screen should look. It was what the program could offer the people using it.",
+      },
+      {
+        label: "What I tried first",
+        text: "I started with features that already exist elsewhere, such as a location preview for each type of user.",
+      },
+      {
+        label: "Where it went",
+        text: "I improved that for each side, then researched and designed more features that would help them. The screens include a distance reminder for commuters and seat status for drivers.",
+      },
+      {
+        label: "What I'd change now",
+        text: "I'd redesign and finish the screens I didn't get to, and bring the rest up to date.",
+      },
+    ],
+
     strategy: {
-      introduction:
-        "Each side was designed for its context: quick, task-focused screens on mobile, and a more information-heavy web interface for admins.",
-
-      designPrinciples: [
-        "Prioritize immediate actions and status information on mobile.",
-        "Give administrative views enough structure for operational information.",
-        "Maintain a shared visual language across web and mobile.",
-        "Design around the responsibilities of each user type rather than forcing identical interfaces across platforms.",
-      ],
-
       technicalConsiderations: [
-        "Designed the whole mobile interface in Figma, then built it on the front-end.",
-        "Designed the web experience as a base reference, and owned the front-end implementation for both mobile and web.",
+        "I designed the whole mobile interface in Figma, then built it on the front-end.",
+        "I was late to the web side because mobile had my focus. I designed some of its screens when I had time, and a teammate used them as a reference to build the web app. I checked it, it was good, and we went with it.",
         "We demoed it as a live prototype, with location tracking working during the presentation tests.",
         "Other team members owned the backend.",
       ],
@@ -175,58 +183,120 @@ export const caseStudies: Record<string, CaseStudy> = {
 
     layers: {
       introduction:
-        "The admin profile page, from my Figma file to the running web app. Drag across the screen or pick a layer.",
-      frame: { width: 957, height: 454 },
-      drawn: {
-        src: "/projects/Sakay/Layers/ProfileDrawn.png",
-        alt: "Figma design of the Sakay admin profile page, with a wide sidebar and compact information cards.",
-      },
-      built: {
-        src: "/projects/Sakay/Layers/ProfileBuilt.png",
-        alt: "The same Sakay admin profile page running in the browser, with a slimmer sidebar and wider cards.",
-      },
-      captions: {
-        compare: "The design is on the left and the build is on the right.",
-        drawn: "The page as I drew it in Figma. The empty bottom of the frame is cropped.",
-        specified:
-          "Sizes from the Figma file, in pixels on a 957px-wide frame: sidebar 183, header 89, cards 278 and 127, outer margins 171 and 193.",
-        built: "The page running in the browser. The numbers match the notes below.",
-      },
-      outlines: [
-        [354, 97, 278, 104],
-        [354, 210, 278, 78],
-        [637, 95, 127, 82],
-        [637, 185, 127, 103],
-        [637, 296, 127, 103],
-      ],
-      measures: [
-        { axis: "x", x: 0, y: 432, length: 183 },
-        { axis: "y", x: 930, y: 0, length: 89 },
-        { axis: "x", x: 183, y: 340, length: 171 },
-        { axis: "x", x: 354, y: 306, length: 278 },
-        { axis: "x", x: 637, y: 416, length: 127 },
-        { axis: "x", x: 764, y: 340, length: 193 },
-      ],
-      changes: [
+        "Two profile pages, from my Figma file to the running product. Drag across a screen, pick a layer, or choose a note to see it marked.",
+      comparisons: [
         {
-          title: "A slimmer sidebar",
-          text: "It went from 19% of the screen to 11%. The group labels are gone, and Announcements joined the list.",
-          marker: [5.6, 40],
+          title: "Commuter profile",
+          text: "The mobile app was my focus, from the Figma file to the front-end.",
+          type: "mobile",
+          frame: { width: 192, height: 384 },
+          drawn: {
+            src: "/projects/Sakay/Layers/PhoneDrawn.png",
+            alt: "Figma design of the Sakay commuter profile, with a General card of four rows and an Information card of three.",
+          },
+          built: {
+            src: "/projects/Sakay/Layers/PhoneBuilt.png",
+            alt: "The Sakay commuter profile running on a phone, with a Settings card of three rows, a separate Logout card and a bottom navigation bar.",
+          },
+          captions: {
+            compare: "The design is on the left and the app is on the right.",
+            drawn: "The page as I drew it in Figma.",
+            specified:
+              "Sizes from the Figma file, in pixels on a 192px-wide frame: header 82, cards 169, rows 30 apart.",
+            built:
+              "The app running on a phone, scrolled down slightly. I hid the account name.",
+          },
+          outlines: [
+            [12, 105, 169, 123],
+            [12, 253, 169, 91],
+          ],
+          measures: [
+            { axis: "y", x: 184, y: 0, length: 82 },
+            { axis: "x", x: 12, y: 360, length: 169 },
+            { axis: "y", x: 146, y: 136, length: 30 },
+          ],
+          changes: [
+            {
+              title: "Four settings became three",
+              text: "Saved Locations was in the design but isn't in this list in the app.",
+              area: [5.6, 28.3, 88.8, 28.8],
+            },
+            {
+              title: "No dark mode switch",
+              text: "The design had a dark mode switch in the list. The app has a Theme Customization row instead.",
+              area: [8.5, 48.6, 83, 7],
+            },
+            {
+              title: "Logout on its own",
+              text: "It moved out of the Information card into a separate card, in red.",
+              area: [5.6, 85.6, 88.8, 6.6],
+            },
+            {
+              title: "Navigation stays in view",
+              text: "The design had a back arrow. The app keeps the bottom navigation bar on this page.",
+              area: [0.6, 92.6, 98.8, 7],
+            },
+          ],
         },
         {
-          title: "Wider cards, even margins",
-          text: "The cards fill about 66% of the content area, up from 53%. In the design, the right margin was 22px wider than the left. In the build, they're even.",
-          marker: [26.6, 64],
-        },
-        {
-          title: "One field per row",
-          text: "Email, phone number and location each get a full row. First and last name still share one.",
-          marker: [64, 41.6],
-        },
-        {
-          title: "A status, not a checkbox",
-          text: "Two-factor authentication now reads “Enabled”. In the design it was an empty checkbox.",
-          marker: [79, 37],
+          title: "Admin profile",
+          text: "I designed this page, and a teammate built it using my design as a reference.",
+          type: "web",
+          frame: { width: 957, height: 454 },
+          drawn: {
+            src: "/projects/Sakay/Layers/ProfileDrawn.png",
+            alt: "Figma design of the Sakay admin profile page, with a wide sidebar and compact information cards.",
+          },
+          built: {
+            src: "/projects/Sakay/Layers/ProfileBuilt.png",
+            alt: "The same Sakay admin profile page running in the browser, with a slimmer sidebar and wider cards.",
+          },
+          captions: {
+            compare: "The design is on the left and the build is on the right.",
+            drawn:
+              "The page as I drew it in Figma. The empty bottom of the frame is cropped.",
+            specified:
+              "Sizes from the Figma file, in pixels on a 957px-wide frame: sidebar 183, header 89, cards 278 and 127, outer margins 171 and 193.",
+            built:
+              "The page running in the browser. I corrected a typo and two labels in this screenshot.",
+          },
+          outlines: [
+            [354, 97, 278, 104],
+            [354, 210, 278, 78],
+            [637, 95, 127, 82],
+            [637, 185, 127, 103],
+            [637, 296, 127, 103],
+          ],
+          measures: [
+            { axis: "x", x: 0, y: 432, length: 183 },
+            { axis: "y", x: 920, y: 0, length: 89 },
+            { axis: "x", x: 183, y: 340, length: 171 },
+            { axis: "x", x: 354, y: 306, length: 278 },
+            { axis: "x", x: 637, y: 416, length: 127 },
+            { axis: "x", x: 764, y: 340, length: 193 },
+          ],
+          changes: [
+            {
+              title: "A slimmer sidebar",
+              text: "It went from 19% of the screen to 11%. The group labels are gone, and Announcements joined the list.",
+              area: [0.2, 0.4, 11, 99.2],
+            },
+            {
+              title: "Wider cards, even margins",
+              text: "The cards fill about 66% of the content area, up from 53%. My margins were uneven, 171px and 193px. The build evened them out.",
+              area: [26.4, 18.2, 58.7, 72],
+            },
+            {
+              title: "One field per row",
+              text: "Email, phone number and location each get a full row. First and last name still share one.",
+              area: [27.2, 31, 37.2, 19.6],
+            },
+            {
+              title: "A status, not a checkbox",
+              text: "Two-factor authentication now reads “Enabled”. In the design it was an empty checkbox.",
+              area: [66.9, 35.2, 17.2, 4.2],
+            },
+          ],
         },
       ],
     },
@@ -285,7 +355,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     results: {
       outcomes: [
         "Designed both web and mobile experiences.",
-        "Handled the front-end implementation.",
+        "Built the mobile front-end.",
         "Delivered interfaces for users, drivers, and administrators.",
         "The project received the Best System Development award.",
         "My UI/UX work was recognized as Most Outstanding UI/UX Designer.",
@@ -293,7 +363,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       takeaways: [
         "When a product spans web and mobile, each side should fit its own context instead of copying the other.",
         "User roles make a good starting point for information architecture.",
-        "Designing and building the same screens kept them consistent from concept to final interface.",
+        "Designing and building the same mobile screens kept them consistent from concept to final interface.",
       ],
     },
   },

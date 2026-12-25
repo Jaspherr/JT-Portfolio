@@ -1,9 +1,10 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, Award, Lock } from "lucide-react";
-import { Fragment, type CSSProperties } from "react";
-import { Link } from "react-router";
+import { Fragment, type CSSProperties, type MouseEvent } from "react";
+import { Link, useNavigate } from "react-router";
 
 import Image from "@/components/ui/Image";
 import { useDragCarousel } from "@/hooks/useDragCarousel";
+import { startProjectTransition } from "@/lib/project-transition";
 import { cn, padIndex } from "@/lib/utils";
 import type { Project } from "@/types";
 
@@ -32,6 +33,26 @@ export default function ProjectCard({
 }: ProjectCardProps) {
   const { active, isDragging, frameRef, previous, next, handlers } =
     useDragCarousel(images.length, startImage);
+  const navigate = useNavigate();
+  const path = `/projects/${slug}`;
+
+  function openCaseStudy(event: MouseEvent<HTMLAnchorElement>) {
+    const card = event.currentTarget.closest(".project-case");
+
+    if (
+      !card ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+
+    event.preventDefault();
+    startProjectTransition(card, () => navigate(path));
+  }
 
   return (
     <article className="project-case">
@@ -175,7 +196,8 @@ export default function ProjectCard({
           </dl>
           <div className="project-actions">
             <Link
-              to={`/projects/${slug}`}
+              to={path}
+              onClick={openCaseStudy}
               className="project-case-study-link"
               aria-label={`Read the case study for ${title}`}
             >

@@ -105,6 +105,15 @@ export const caseStudyTimelines: TimelineSpec[] = [
     ],
   },
   {
+    scope: ".case-section:has(.case-story)",
+    trigger: ".case-story",
+    start: 0.82,
+    tweens: [
+      { targets: ".case-section-heading", from: { opacity: 0, y: 14 }, duration: 0.48, ease: "power3.out", clearTransform: true },
+      { targets: ".case-story li", from: { opacity: 0, y: 24 }, duration: 0.6, stagger: 0.08, ease: "power4.out", at: "-=0.22", clearTransform: true },
+    ],
+  },
+  {
     scope: ".case-technical-grid",
     start: 0.82,
     tweens: [

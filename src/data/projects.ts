@@ -57,7 +57,7 @@ export const projects: Project[] = [
     role: "Lead UI/UX Designer · Front-End Developer",
 
     outcome:
-      "Designed the web and mobile experiences in Figma and handled the front-end.",
+      "Designed the web and mobile experiences in Figma and built the mobile front-end.",
 
     awards: ["Best System Development", "Most Outstanding UI/UX Designer"],
   },
