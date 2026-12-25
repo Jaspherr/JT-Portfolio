@@ -2,8 +2,8 @@ import { useEffect, useRef, useState, type PointerEvent } from "react";
 
 const DRAG_THRESHOLD = 55;
 
-export function useDragCarousel(count: number, slideSelector?: string) {
-  const [active, setActive] = useState(0);
+export function useDragCarousel(count: number, initial = 0) {
+  const [active, setActive] = useState(initial);
   const [isDragging, setIsDragging] = useState(false);
 
   const frameRef = useRef<HTMLDivElement>(null);
@@ -37,19 +37,7 @@ export function useDragCarousel(count: number, slideSelector?: string) {
   };
 
   const paint = (distance: number) => {
-    const frame = frameRef.current;
-
-    if (!frame) return;
-
-    const value = `${distance}px`;
-
-    frame.style.setProperty("--drag-x", value);
-
-    if (slideSelector) {
-      frame.querySelectorAll<HTMLElement>(slideSelector).forEach((slide) => {
-        slide.style.setProperty("--drag-x", value);
-      });
-    }
+    frameRef.current?.style.setProperty("--drag-x", `${distance}px`);
   };
 
   const schedulePaint = (distance: number) => {

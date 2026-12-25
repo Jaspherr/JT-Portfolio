@@ -314,6 +314,30 @@
   border-top: 1px solid var(--line);
 }
 
+.case-contributions {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.case-contributions .case-small-label {
+  margin: 0 0 12px;
+}
+
+.case-contributions ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-contributions li {
+  font: 600 15px/1.5 var(--font-display);
+  letter-spacing: -.01em;
+  color: var(--text);
+}
+
 .case-meta span,
 .case-small-label {
   display: block;

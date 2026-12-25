@@ -2,6 +2,67 @@ import type { Project } from "@/types";
 
 export const projects: Project[] = [
   {
+    slug: "sakay",
+    title: "Sakay",
+    type: "Web & Mobile · UI/UX",
+    githubUrl: "https://github.com/Swa-ne/Sakay",
+
+    images: [
+      {
+        src: "/projects/Sakay/Mobile/CurrentLocation.png",
+        type: "mobile",
+      },
+      {
+        src: "/projects/Sakay/Mobile/DriverManageVehicle.png",
+        type: "mobile",
+      },
+      {
+        src: "/projects/Sakay/Mobile/OnRide.png",
+        type: "mobile",
+      },
+      {
+        src: "/projects/Sakay/Mobile/Profile.png",
+        type: "mobile",
+      },
+      {
+        src: "/projects/Sakay/Mobile/Map.png",
+        type: "mobile",
+      },
+      {
+        src: "/projects/Sakay/Mobile/Idle.png",
+        type: "mobile",
+      },
+      {
+        src: "/projects/Sakay/Web/AAA.png",
+        type: "web",
+      },
+      {
+        src: "/projects/Sakay/Web/Reports.png",
+        type: "web",
+      },
+      {
+        src: "/projects/Sakay/Web/Sidepanel-1.png",
+        type: "web",
+      },
+      {
+        src: "/projects/Sakay/Web/Sidepanel.png",
+        type: "web",
+      },
+    ],
+    startImage: 2,
+
+    description:
+      "A transport management system with a mobile experience for users and a web-based administration platform for managing operations.",
+
+    role: "Lead UI/UX Designer · Front-End Developer",
+
+    outcome:
+      "Designed the web and mobile experiences in Figma and handled the front-end.",
+
+    awards: ["Best System Development", "Most Outstanding UI/UX Designer"],
+  },
+
+  {
     slug: "clarify-risksense",
     title: "Clarify",
     type: "Admin Platform · UI/UX",
@@ -30,89 +91,8 @@ export const projects: Project[] = [
 
     role: "UI/UX Designer · Front-End Developer",
 
-    contributions: [
-      "Admin Interface Design",
-      "Feature Design",
-      "Design Refinement",
-      "Front-End Development",
-    ],
-
     outcome:
       "Built during my internship at Boom Technologies. Our mentor and QA tester kept the finished project.",
-
-    tags: ["Figma", "UI/UX", "Admin Platform"],
-  },
-
-  {
-    slug: "sakay",
-    title: "Sakay",
-    type: "Web & Mobile · UI/UX",
-    githubUrl: "https://github.com/Swa-ne/Sakay",
-
-    images: [
-      {
-        src: "/projects/Sakay/Web/AAA.png",
-        type: "web",
-      },
-      {
-        src: "/projects/Sakay/Web/Reports.png",
-        type: "web",
-      },
-      {
-        src: "/projects/Sakay/Web/Sidepanel-1.png",
-        type: "web",
-      },
-      {
-        src: "/projects/Sakay/Web/Sidepanel.png",
-        type: "web",
-      },
-
-      {
-        src: "/projects/Sakay/Mobile/CurrentLocation.png",
-        type: "mobile",
-      },
-      {
-        src: "/projects/Sakay/Mobile/DriverManageVehicle.png",
-        type: "mobile",
-      },
-      {
-        src: "/projects/Sakay/Mobile/OnRide.png",
-        type: "mobile",
-      },
-      {
-        src: "/projects/Sakay/Mobile/Profile.png",
-        type: "mobile",
-      },
-
-      {
-        src: "/projects/Sakay/Mobile/Map.png",
-        type: "mobile",
-      },
-
-      {
-        src: "/projects/Sakay/Mobile/Idle.png",
-        type: "mobile",
-      },
-    ],
-
-    description:
-      "A transport management system with a mobile experience for users and a web-based administration platform for managing operations.",
-
-    role: "Lead UI/UX Designer · Front-End Developer",
-
-    contributions: [
-      "Web & Mobile UI/UX",
-      "Admin System Design",
-      "User Mobile Experience",
-      "Front-End Development",
-    ],
-
-    outcome:
-      "Designed the web and mobile experiences in Figma and handled the front-end.",
-
-    awards: ["Best System Development", "Most Outstanding UI/UX Designer"],
-
-    tags: ["Figma", "UI/UX", "Front-End"],
   },
 
   {
@@ -142,23 +122,15 @@ export const projects: Project[] = [
         type: "mobile",
       },
     ],
+    startImage: 2,
 
     description:
       "A mobile app for identifying herbal plants and showing useful information about them.",
 
     role: "UI/UX Designer · Front-End Developer",
 
-    contributions: [
-      "UI/UX Redesign",
-      "Interface Refinement",
-      "Front-End Development",
-      "Team Handoff",
-    ],
-
     outcome:
       "Redesigned the team's existing interface, refined the front-end, and handed the updated work back to the team to integrate.",
-
-    tags: ["Mobile", "UI/UX", "Front-End"],
   },
 
   {
@@ -184,22 +156,14 @@ export const projects: Project[] = [
         type: "mobile",
       },
     ],
+    startImage: 1,
 
     description:
       "A mobile app that puts school information and everyday student features in one place for UPang students.",
 
     role: "Front-End Developer",
 
-    contributions: [
-      "Front-End Development",
-      "Implementation Support",
-      "Development Coordination",
-      "Team Collaboration",
-    ],
-
     outcome:
       "Contributed to the app's front-end and helped coordinate it, so the team's core student screens stayed consistent.",
-
-    tags: ["Mobile", "Front-End", "Team Project"],
   },
 ];

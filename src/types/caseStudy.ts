@@ -44,6 +44,7 @@ export type CaseStudy = {
 
   tags: string[];
   impact: string;
+  contributions: string[];
 
   challenge: {
     heading: string;

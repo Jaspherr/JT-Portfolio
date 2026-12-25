@@ -21,6 +21,13 @@ export const caseStudies: Record<string, CaseStudy> = {
     impact:
       "Built during my internship at Boom Technologies. Our mentor and QA tester kept the finished project.",
 
+    contributions: [
+      "Admin Interface Design",
+      "Feature Design",
+      "Design Refinement",
+      "Front-End Development",
+    ],
+
     challenge: {
       heading: "Making complex risk information easier to review.",
       description: [
@@ -131,6 +138,13 @@ export const caseStudies: Record<string, CaseStudy> = {
 
     impact:
       "Designed the web and mobile experiences and handled the UI/UX and front-end. The project received Best System Development, and my UI/UX work was recognized as Most Outstanding UI/UX Designer.",
+
+    contributions: [
+      "Web & Mobile UI/UX",
+      "Admin System Design",
+      "User Mobile Experience",
+      "Front-End Development",
+    ],
 
     challenge: {
       heading: "Designing one transport system for two very different contexts.",
@@ -303,6 +317,13 @@ export const caseStudies: Record<string, CaseStudy> = {
     impact:
       "Redesigned the team's existing interface, refined the front-end, and handed the updated work back to the team to integrate.",
 
+    contributions: [
+      "UI/UX Redesign",
+      "Interface Refinement",
+      "Front-End Development",
+      "Team Handoff",
+    ],
+
     challenge: {
       heading: "Improving an existing mobile experience without losing its purpose.",
       description: [
@@ -414,6 +435,13 @@ export const caseStudies: Record<string, CaseStudy> = {
     impact:
       "Contributed to the app's front-end and helped coordinate it, so the team's core student screens stayed consistent.",
 
+    contributions: [
+      "Front-End Development",
+      "Implementation Support",
+      "Development Coordination",
+      "Team Collaboration",
+    ],
+
     challenge: {
       heading: "Bringing everyday student essentials into one mobile experience.",
       description: [
@@ -508,8 +536,8 @@ export const caseStudies: Record<string, CaseStudy> = {
 };
 
 export const caseStudyOrder = [
-  "clarify-risksense",
   "sakay",
+  "clarify-risksense",
   "herbaplant",
   "use",
 ];

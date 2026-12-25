@@ -146,6 +146,14 @@ export default function CaseStudyPage({ project }: Props) {
             </div>
           ))}
         </div>
+        <div className="case-contributions">
+          <h2 className="case-small-label">WHAT I DID</h2>
+          <ul>
+            {project.contributions.map((contribution) => (
+              <li key={contribution}>{contribution}</li>
+            ))}
+          </ul>
+        </div>
         {project.githubUrl && (
           <div className="case-actions">
             <a

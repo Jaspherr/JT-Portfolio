@@ -37,8 +37,6 @@ export default function Projects() {
                 key={project.title}
                 {...project}
                 index={padIndex(i + 1)}
-                position={i}
-                total={total}
               />
             ))}
           </div>
