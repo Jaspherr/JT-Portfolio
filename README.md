@@ -27,10 +27,8 @@ adjust the result until it feels right.
   Fretform, Kelmere and SI-Portal. Each preview is drawn as a blueprint of its
   layout first, then the real screenshot inks in over it. Kelmere and
   SI-Portal are demos that run on fictional data.
-- **Capabilities:** four animated scenes that act out how I work: designing a
-  layout, writing the component, exploring and coding with AI, and handing a
-  design off to a live site. Each scene loops, pauses when it's off screen and
-  can be paused by hand.
+- **Capabilities:** design, build and both, each linked to a project that
+  shows it.
 - **About:** experience, the tools I reach for, and video edits from my
   freelance work, which play in a dialog.
 - **Small details:** light and dark themes, smooth scrolling, a scroll
@@ -75,11 +73,10 @@ src/
   components/
     layout/      navigation, footer, theme toggle, smooth scroll
     sections/    homepage sections: hero, work, capabilities, about, contact
-    services/    the animated capability scenes
     projects/    case study pages and project cards
   data/          site content: projects, case studies, experience, skills
   hooks/         entrance animations, hero effects, scroll timelines
-  lib/           scene runtime, SEO tags, theme, site settings
+  lib/           scroll engine, SEO tags, theme, site settings
   pages/         route components
   styles/        tokens, base styles, the motion system
 public/          images, fonts and the résumé
