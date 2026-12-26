@@ -4,7 +4,7 @@ A personal space for design, front-end work and the experiments in between.
 
 **Live site:** [jtfolio.vercel.app](https://jtfolio.vercel.app)
 
-![The portfolio's hero: the name "JASPHER" set large across the screen, with "a Design Engineer who enjoys figuring things out" beneath it and a short introduction on the right.](.github/assets/portfolio-preview.webp)
+![The portfolio's hero: the name "JASPHER" in tall black letters across a folded paper strip, with "Jaspher Tania, Design Engineer", a short introduction and two links beneath it.](.github/assets/portfolio-preview.webp)
 
 ## About
 
@@ -24,12 +24,14 @@ adjust the result until it feels right.
   scroll.
 - **Selected work:** case studies for Clarify, Sakay, HerbaPlant and USE, each
   on its own page covering the problem, the approach, my role and the outcome.
-- **Explored projects:** four live apps I designed and built on my own: Abong,
-  Fretform, Kelmere and SI-Portal. Each preview is drawn as a blueprint of its
-  layout first, then the real screenshot inks in over it. Kelmere and
-  SI-Portal are demos that run on fictional data.
-- **Capabilities:** design, build and both, each linked to a project that
-  shows it.
+- **Explored projects:** four live apps made with AI. I directed and built
+  Fretform, Abong and Kelmere, and helped with the front-end of SI-Portal, a
+  colleague's project. Kelmere and SI-Portal are demos that run on fictional
+  data. Each preview is drawn as a blueprint of its layout first, then the
+  real screenshot is uncovered panel by panel as the page scrolls.
+- **Capabilities:** product and UI/UX design, front-end development,
+  AI-assisted work and concept-to-code, each with a small animated sketch you
+  can pause.
 - **About:** experience, the tools I reach for, and video edits from my
   freelance work, which play in a dialog.
 - **Small details:** light and dark themes, smooth scrolling, a scroll
@@ -42,7 +44,7 @@ adjust the result until it feels right.
 | Framework | React 19, TypeScript, React Router 7 |
 | Build | Vite 8, with a prerender step that writes static HTML for every route |
 | Styling | Tailwind CSS 4 and hand-written CSS per component |
-| Motion | Web Animations API and CSS. Smooth scrolling by Lenis |
+| Motion | CSS animations and scroll timelines, the Web Animations API, and a 2D canvas for the hero. Smooth scrolling by Lenis |
 | Icons | Lucide |
 | Images | WebP variants generated at build time with sharp |
 | Hosting | Vercel, with Vercel Web Analytics |
@@ -77,7 +79,7 @@ src/
     projects/    case study pages and project cards
   data/          site content: projects, case studies, experience, skills
   hooks/         entrance animations, hero effects, scroll timelines
-  lib/           scroll engine, SEO tags, theme, site settings
+  lib/           hero strip, scroll engine, SEO tags, theme, site settings
   pages/         route components
   styles/        tokens, base styles, the motion system
 public/          images, fonts and the résumé
