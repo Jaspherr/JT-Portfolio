@@ -32,7 +32,6 @@ export default function VideoReel({ label, videos }: VideoReelProps) {
       setEdges({ start: list.scrollLeft <= 1, end: list.scrollLeft >= max - 1 });
     };
 
-    measure();
     list.addEventListener("scroll", measure, { passive: true });
 
     const observer = new ResizeObserver(measure);

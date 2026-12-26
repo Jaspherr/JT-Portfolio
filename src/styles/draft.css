@@ -54,11 +54,13 @@
     animation: draft-word 1.1s var(--ease-set) calc(.1s + .07s * var(--i)) backwards;
   }
 
-  .motion-draft [data-draft="frame"]:not([data-drafted]) > :not(.draft-spec) {
+  /* Frames carry a mark of their own. Under the one on the root, a rule for any
+     child would restyle the whole page. */
+  [data-draft="frame"][data-drafting]:not([data-drafted]) > :not(.draft-spec) {
     opacity: 0;
   }
 
-  .motion-draft [data-draft="frame"][data-drafted] > :not(.draft-spec) {
+  [data-draft="frame"][data-drafting][data-drafted] > :not(.draft-spec) {
     animation: var(--frame-draw, draft-ink-in) var(--frame-time, var(--t-ink)) var(--frame-ease, var(--ease-draw)) var(--frame-delay, .35s) both;
   }
 

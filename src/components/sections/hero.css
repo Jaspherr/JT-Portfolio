@@ -322,7 +322,7 @@
     --links: .84s;
   }
 
-  :root[data-opening] .hero-title > * {
+  :root[data-opening] .hero-title :is(h1, p) {
     animation:
       hero-set var(--t-set) var(--ease-set) var(--name) backwards,
       hero-rise var(--t-set) var(--ease-set) var(--name) backwards;
@@ -371,11 +371,16 @@
     }
   }
 
-  /* A page opened in a background tab waits until it is looked at. */
-  :root[data-opening="held"] :is(.nav, .hero) *,
+  /* A page opened in a background tab waits until it is looked at. Every part is
+     named: with a *, removing the mark would restyle the whole page. */
+  :root[data-opening="held"] .nav :is(.monogram, .nav-link, .nav-cta, .nav-resume, .theme-toggle, .nav-toggle),
   :root[data-opening="held"] .nav::after,
   :root[data-opening="held"] .hero-strip::before,
   :root[data-opening="held"] .hero-strip::after,
+  :root[data-opening="held"] .hero-print,
+  :root[data-opening="held"] .hero-title :is(h1, p),
+  :root[data-opening="held"] .hero-lede,
+  :root[data-opening="held"] .hero-links :is(a, path),
   :root[data-opening="held"] .scroll-progress {
     animation-play-state: paused !important;
   }
