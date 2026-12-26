@@ -19,6 +19,13 @@ function holdBrowserJump() {
   );
 }
 
+/* index.html marks the page as opening before its first paint. The mark goes
+   once every part has played, or when leaving the page, so that coming back
+   finds everything in place. */
+function endOpening() {
+  delete document.documentElement.dataset.opening;
+}
+
 export default function RouteEffects() {
   const location = useLocation();
   const navigationType = useNavigationType();
@@ -38,6 +45,14 @@ export default function RouteEffects() {
     return () => window.removeEventListener("scroll", record);
   }, []);
 
+  useEffect(() => {
+    const parts = Array.from(document.querySelectorAll(".nav, .hero")).flatMap(
+      (part) => part.getAnimations({ subtree: true }),
+    );
+
+    void Promise.allSettled(parts.map(({ finished }) => finished)).then(endOpening);
+  }, []);
+
   useLayoutEffect(() => {
     const from = previous.current;
 
@@ -54,6 +69,7 @@ export default function RouteEffects() {
 
     if (from.pathname === location.pathname) return;
 
+    endOpening();
     applyHead(getRouteHead(location.pathname).tags);
     setAnnouncement(document.title);
 

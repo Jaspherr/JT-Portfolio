@@ -18,9 +18,10 @@ adjust the result until it feels right.
 
 ## What's in it
 
-- **Hero:** the name is drafted as an outlined blueprint, then inked in. A
-  loupe follows the pointer to reveal the drawing underneath, and the ink
-  drains back as you scroll away.
+- **Hero:** three words printed on one folded strip. From the front it reads
+  Jaspher, from the left Designer and from the right Engineer. It opens out
+  of a single line on load, then turns with the pointer, a finger or the
+  scroll.
 - **Selected work:** case studies for Clarify, Sakay, HerbaPlant and USE, each
   on its own page covering the problem, the approach, my role and the outcome.
 - **Explored projects:** four live apps I designed and built on my own: Abong,

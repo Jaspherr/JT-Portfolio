@@ -24,6 +24,13 @@ Conventions:
   `useDraftOnView` + `src/styles/draft.css` handle it (frames also need a
   `.draft-spec` child, words one span per word with `--i`). Easing and
   duration tokens live in `src/styles/tokens.css`.
+- The home page plays its opening once per load. An inline script in
+  `index.html` marks `<html data-opening>` before the first paint,
+  `:root[data-opening]` rules in `hero.css`, `navbar.css` and
+  `scroll-progress.css` hold all the timing, the strip's canvas follows the
+  `strip-open` animation, and `RouteEffects` removes the mark once every part
+  has played. Without the mark everything is at rest, so nothing may need a
+  script to become visible.
 - From Explored Projects to the footer, motion follows the scroll through CSS
   scroll timelines: lines are drawn and dry (`pen-rule`), text is inked
   (`.ink-run`), screens open and step back. Shared pieces live in
