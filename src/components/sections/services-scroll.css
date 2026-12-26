@@ -1,5 +1,17 @@
 /* The sheets slide in from the side they sit on and step back as they leave.
    Only the frames move; the sketches inside keep their own time. */
+@property --enter {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --leave {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
 @supports (animation-timeline: view()) {
   @media screen and (forced-colors: none) and (prefers-reduced-motion: no-preference) {
     .services {
@@ -29,6 +41,17 @@
       animation: stage-enter 1ms var(--ease-land) both, stage-leave 1ms linear both;
       animation-timeline: --service, --service;
       animation-range: entry 0% entry 80%, exit 20% exit 100%;
+    }
+
+    /* Without a graphics card, Chrome redraws a whole sheet for every part of
+       a pixel it moves or shrinks. Computers can be set up that way, so there
+       the sheets move in whole pixels and only sink as they leave. */
+    @media (hover: hover) {
+      .service-card > .sv-stage {
+        will-change: translate;
+        translate: round(calc(var(--side) * var(--enter) * 9%), 1px) round(calc(var(--leave) * 4%), 1px);
+        animation-name: stage-enter-px, stage-leave-px;
+      }
     }
 
     .service-content {
@@ -80,6 +103,18 @@
 @keyframes stage-leave {
   to {
     transform: translateY(4%) scale(.95);
+  }
+}
+
+@keyframes stage-enter-px {
+  from {
+    --enter: 1;
+  }
+}
+
+@keyframes stage-leave-px {
+  to {
+    --leave: 1;
   }
 }
 
