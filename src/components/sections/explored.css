@@ -132,6 +132,7 @@
 }
 
 .explored-shot,
+.explored-panels,
 .explored-blueprint {
   position: absolute;
   inset: 0;
@@ -150,6 +151,10 @@
 
 .explored-shot img {
   object-fit: cover;
+}
+
+.explored-panels {
+  display: none;
 }
 
 .explored-blueprint {
@@ -318,25 +323,27 @@
   background: #121212;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .motion-draft .explored-media[data-draft="frame"]:not([data-drafted]) > .explored-blueprint {
-    clip-path: none;
-  }
+@supports not (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .motion-draft .explored-media[data-draft="frame"]:not([data-drafted]) > .explored-blueprint {
+      clip-path: none;
+    }
 
-  .motion-draft .explored-media[data-draft="frame"]:not([data-drafted]) .explored-blueprint i {
-    clip-path: inset(0 100% 100% 0);
-  }
+    .motion-draft .explored-media[data-draft="frame"]:not([data-drafted]) .explored-blueprint i {
+      clip-path: inset(0 100% 100% 0);
+    }
 
-  .motion-draft .explored-media[data-draft="frame"][data-drafted] > .explored-blueprint {
-    animation: explored-blueprint-out .3s linear .75s both;
-  }
+    .motion-draft .explored-media[data-draft="frame"][data-drafted] > .explored-blueprint {
+      animation: explored-blueprint-out .3s linear .75s both;
+    }
 
-  .motion-draft .explored-media[data-draft="frame"][data-drafted] .explored-blueprint i {
-    animation: explored-rule .35s var(--ease-draw) calc(var(--i) * 18ms) both;
-  }
+    .motion-draft .explored-media[data-draft="frame"][data-drafted] .explored-blueprint i {
+      animation: explored-rule .35s var(--ease-draw) calc(var(--i) * 18ms) both;
+    }
 
-  .motion-draft .explored-media[data-draft="frame"][data-drafted] > .explored-shot {
-    animation: draft-ink-in .55s var(--ease-draw) .25s both;
+    .motion-draft .explored-media[data-draft="frame"][data-drafted] > .explored-shot {
+      animation: draft-ink-in .55s var(--ease-draw) .25s both;
+    }
   }
 }
 

@@ -1,0 +1,230 @@
+/* The closing sequence. Over the last stretch of the page Contact glides to a
+   stop, moving with the scroll at first and then ever slower, and uncovers the
+   wordmark standing under it. Everything here runs on the section's own
+   timeline, because view timelines stretch inside a sticky element. --at is
+   where an element sits in the section, from 0 to 1. */
+@supports (animation-timeline: view()) and (width: round(1px, 1px)) {
+  @media screen and (forced-colors: none) and (prefers-reduced-motion: no-preference) {
+    .contact {
+      display: block;
+      min-height: 0;
+      padding-block: 0;
+      overflow: clip;
+      view-timeline: --closing block;
+    }
+
+    .contact::before {
+      content: "";
+      display: block;
+      height: var(--closing-run);
+    }
+
+    .contact-inner {
+      position: sticky;
+      bottom: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: center;
+      min-height: calc(100svh - var(--wordmark-visible));
+      padding-block: clamp(70px, 8vh, 110px) var(--contact-end, clamp(70px, 8vh, 110px));
+      animation: contact-lift 1ms linear both;
+      animation-timing-function: var(--ease-land);
+      animation-timeline: --closing;
+      animation-range: entry-crossing calc(100% - var(--closing-run)) entry-crossing calc(100% - 1px);
+    }
+
+    .motion-draft .contact-main em[data-draft="ink"] {
+      --at: .35;
+      animation: say-hello 1ms linear both;
+      animation-timeline: --closing;
+      animation-range:
+        entry-crossing calc(var(--at) * (100% - var(--closing-run)) + 17svh)
+        entry-crossing calc(var(--at) * (100% - var(--closing-run)) + 46svh);
+    }
+
+    .contact-description .ink-run {
+      --at: .49;
+      animation-timeline: --closing;
+      animation-range:
+        entry-crossing calc(var(--at) * (100% - var(--closing-run)) + 14svh)
+        entry-crossing calc(var(--at) * (100% - var(--closing-run)) + 40svh);
+    }
+
+    .contact-email-label::before,
+    .contact-email-label::after,
+    .contact-links::before,
+    .contact-link-number::before,
+    .contact-link::after {
+      content: "";
+      position: absolute;
+      inset: -1px 0 auto;
+      height: 1px;
+      padding-right: calc((1 - var(--drawn)) * 100%);
+      background: var(--pen) content-box;
+      animation: pen-rule 1ms linear both;
+      animation-timeline: --closing;
+      animation-range:
+        entry-crossing calc(var(--at) * (100% - var(--closing-run)) + var(--begin, 4svh))
+        entry-crossing calc(var(--at) * (100% - var(--closing-run)) + var(--end, 25svh));
+    }
+
+    :root .contact .contact-email {
+      --at: .61;
+      --dry: #d7d4cc;
+      min-width: 0;
+      overflow: visible;
+      border-color: transparent;
+    }
+
+    :root[data-theme="dark"] .contact .contact-email {
+      --dry: var(--line);
+    }
+
+    .contact-email-label::after {
+      inset: auto 0 -1px;
+      padding: 0 0 0 calc((1 - var(--drawn)) * 100%);
+    }
+
+    .contact .contact-links {
+      --at: .75;
+      position: relative;
+      border-color: transparent;
+    }
+
+    .contact .contact-link {
+      --at: .78;
+      --end: 19svh;
+      overflow: visible;
+      border-color: transparent;
+    }
+
+    .contact-link::after {
+      --begin: 9svh;
+      inset: auto -1px -1px 0;
+      padding-right: calc((1 - var(--drawn)) * (100% + 1px));
+    }
+
+    .contact-link:last-child::after {
+      right: 0;
+    }
+
+    .contact-link-number::before {
+      inset: 0 -1px calc((1 - var(--drawn)) * 100%) auto;
+      width: 1px;
+      height: auto;
+      padding: 0;
+    }
+
+    .contact-link:last-child .contact-link-number::before {
+      content: none;
+    }
+
+    .contact-link:nth-child(2) [data-drafted] {
+      animation-delay: .22s;
+    }
+
+    .contact-link:nth-child(3) [data-drafted] {
+      animation-delay: .29s;
+    }
+  }
+
+  @media screen and (forced-colors: none) and (prefers-reduced-motion: no-preference) and (min-width: 801px) and (orientation: portrait) {
+    .contact-inner {
+      min-height: 0;
+    }
+  }
+
+  @media screen and (forced-colors: none) and (prefers-reduced-motion: no-preference) and (min-width: 801px) and (max-width: 1100px) {
+    .motion-draft .contact-main em[data-draft="ink"] {
+      --at: .31;
+    }
+
+    .contact-description .ink-run {
+      --at: .41;
+    }
+
+    :root .contact .contact-email {
+      --at: .54;
+    }
+
+    .contact .contact-links {
+      --at: .73;
+    }
+
+    .contact .contact-link {
+      --at: .75;
+    }
+  }
+
+  @media screen and (forced-colors: none) and (prefers-reduced-motion: no-preference) and (max-width: 800px) {
+    .contact-inner {
+      min-height: 0;
+      padding-block: 100px;
+    }
+
+    .motion-draft .contact-main em[data-draft="ink"] {
+      --at: .25;
+    }
+
+    .contact-description .ink-run {
+      --at: .33;
+    }
+
+    :root .contact .contact-email {
+      --at: .47;
+    }
+
+    .contact .contact-links {
+      --at: .68;
+    }
+
+    .contact .contact-link {
+      --at: .76;
+    }
+
+    .contact-link::after {
+      right: 0;
+    }
+
+    .contact .contact-link-number::before {
+      content: none;
+    }
+
+    .contact .contact-link:nth-child(2) {
+      --at: .83;
+    }
+
+    .contact .contact-link:nth-child(3) {
+      --at: .9;
+    }
+  }
+
+  @media screen and (forced-colors: none) and (prefers-reduced-motion: no-preference) and (max-width: 480px) {
+    .contact-inner {
+      padding-block: clamp(70px, 20vw, 85px);
+    }
+  }
+}
+
+@keyframes say-hello {
+  0% {
+    background-position: 100% 0;
+    -webkit-text-stroke-color: currentColor;
+  }
+
+  90% {
+    background-position: 0 0;
+    -webkit-text-stroke-color: currentColor;
+  }
+
+  100% {
+    background-position: 0 0;
+    -webkit-text-stroke-color: transparent;
+  }
+}
+
+@keyframes contact-lift {
+  to {
+    transform: translateY(calc(-1 * round(down, var(--wordmark-visible), 1px)));
+  }
+}

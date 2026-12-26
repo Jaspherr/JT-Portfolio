@@ -58,7 +58,7 @@ const exploredItem: TimelineSpec = {
   scope: ".explored-copy",
   start: 0.94,
   tweens: [
-    { targets: ".explored-index, .explored-kind, .explored-copy h3, .explored-description, .explored-stack, .explored-link", from: { opacity: 0, y: 18 }, duration: 0.7, stagger: 0.06, ease: "power4.out", flat: true, at: 0.45, clearTransform: true },
+    { targets: ".explored-index, .explored-kind, .explored-description, .explored-stack, .explored-link", from: { opacity: 0, y: 18 }, duration: 0.7, stagger: 0.06, ease: "power4.out", flat: true, at: 0.45, clearTransform: true },
   ],
 };
 
@@ -101,8 +101,11 @@ const footerWordmark: TimelineSpec = {
   ],
 };
 
-export const homeTimelines: TimelineSpec[] = [
-  headingRise,
+export const homeTimelines: TimelineSpec[] = [headingRise];
+
+// Timed entrances for browsers without scroll timelines. Everywhere else the
+// *-scroll.css files choreograph these sections.
+export const homeFallbackTimelines: TimelineSpec[] = [
   services,
   serviceRow,
   explored,

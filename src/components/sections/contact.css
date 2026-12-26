@@ -313,6 +313,61 @@
   color: var(--subtle);
 }
 
+/* The page ends on Contact and the wordmark, whatever the window's height.
+   --slack is what is left of that height once the type and the tightest
+   spacing are in, and each gap takes a share until it is back to its normal
+   size. A line that can't be shown whole stays just out of view instead: the
+   status first, then the line above the heading. After that the heading gets
+   smaller to make room. */
+@media (min-width: 801px) and (min-height: 440px) {
+  .contact {
+    --view: calc(100svh - var(--wordmark-visible));
+    --below-heading: 296px;
+    --heading-full: clamp(54px, 6.3vw, 96px);
+    --heading: clamp(54px, .35 * var(--heading-full) + .31 * (var(--view) - var(--below-heading) - 74px), var(--heading-full));
+    --from-heading: calc(var(--below-heading) + 2.1 * var(--heading) + 14px);
+    --from-pretitle: calc(var(--from-heading) + clamp(18px, 1.6vw, 25px) + 32px);
+    --from-status: calc(var(--from-pretitle) + clamp(60px, 8vh, 100px) + 18px);
+    --slack: min(
+      max(0px, var(--view) - var(--below-heading)),
+      max(var(--view) - var(--from-heading), (var(--from-heading) - var(--view)) * 9999),
+      max(var(--view) - var(--from-pretitle), (var(--from-pretitle) + 40px - var(--view)) * 9999),
+      max(var(--view) - var(--from-status), (var(--from-status) + 160px - var(--view)) * 9999)
+    );
+    --contact-end: min(clamp(70px, 8vh, 110px), 16px + .26 * var(--slack));
+    padding-bottom: var(--contact-end);
+  }
+
+  .contact-main h2 {
+    font-size: var(--heading);
+  }
+
+  .contact-description {
+    margin-top: min(28px, 14px + .06 * var(--slack));
+  }
+
+  .contact-email-wrap {
+    margin-top: min(clamp(55px, 7vh, 85px), 20px + .2 * var(--slack));
+  }
+
+  .contact-email {
+    padding-block: min(24px, 12px + .05 * var(--slack)) min(28px, 14px + .06 * var(--slack));
+  }
+
+  .contact-bottom {
+    margin-top: min(38px, 14px + .11 * var(--slack));
+  }
+
+  .contact-links {
+    padding-block: min(20px, 8px + .05 * var(--slack));
+  }
+
+  .contact-link {
+    min-height: min(125px, 88px + .16 * var(--slack));
+    padding-block: min(20px, 14px + .026 * var(--slack));
+  }
+}
+
 @media (hover: hover) {
   .contact-email:hover::before {
     transform: scaleY(1);
@@ -369,6 +424,14 @@
 }
 
 @media (min-width: 801px) and (max-width: 1100px) {
+  .contact {
+    --below-heading: 332px;
+  }
+
+  .contact-email {
+    grid-template-columns: 150px minmax(0, 1fr) 60px;
+  }
+
   .contact-bottom {
     grid-template-columns: 1fr;
     gap: 22px;

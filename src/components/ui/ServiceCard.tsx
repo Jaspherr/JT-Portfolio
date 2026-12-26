@@ -1,3 +1,4 @@
+import RollingIndex from "@/components/ui/RollingIndex";
 import type { Service } from "@/types";
 import type { ReactNode } from "react";
 
@@ -18,7 +19,7 @@ export default function ServiceCard({
     <article id={`service-${n}`} className={`service-card service-card-${n}`}>
       <div className="service-top">
         <div className="service-number">
-          <span>{n}</span>
+          <RollingIndex value={Number(n)} />
         </div>
 
         <div className="service-icon">{icon}</div>
@@ -27,7 +28,7 @@ export default function ServiceCard({
       {scene}
 
       <div className="service-content">
-        <h3>{title}</h3>
+        <h3 data-draft="set">{title}</h3>
         <p>{text}</p>
 
         <div className="service-divider" />

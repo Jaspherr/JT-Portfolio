@@ -1,0 +1,145 @@
+/* Shared scroll-linked motion. Each section's own choreography sits next to its
+   component in a *-scroll.css file. Browsers without scroll timelines get the
+   timed entrances in data/scrollTimelines.ts instead.
+
+   Lines are solid boxes that keep their size while the painted part grows with
+   --drawn. Gradients and masks stall a graphics card on first use, scaling
+   gives every line a layer of its own, and with a clip or a fully opaque
+   colour Chrome rebuilds all of its layers on every frame. */
+@property --drawn {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+/* A refresh lines the page up with something on screen, which must not be a
+   box that scrolling or an entrance moves. */
+.nav-intro,
+.hero-intro,
+[data-draft],
+.projects-heading-description,
+.project-case-heading,
+.project-details,
+.explored-media,
+.sv-stage,
+.rolling-digit,
+.case-study > * > *,
+.case-home {
+  overflow-anchor: none;
+}
+
+@supports (animation-timeline: view()) {
+  @media screen and (forced-colors: none) and (prefers-reduced-motion: no-preference) {
+    :root {
+      --pen: color-mix(in srgb, currentColor 99.9%, transparent);
+    }
+
+    :is(.explored, .about)::before {
+      content: "";
+      position: absolute;
+      inset: -1px 0 auto;
+      height: 1px;
+      padding-right: calc((1 - var(--drawn)) * 100%);
+      background: var(--pen) content-box;
+      animation: pen-rule 1ms linear both;
+      animation-timeline: view();
+      animation-range: cover 2% cover 46%;
+    }
+
+    .about::before {
+      padding: 0 0 0 calc((1 - var(--drawn)) * 100%);
+    }
+
+    .ink-run {
+      background: linear-gradient(90deg in srgb, currentColor 45%, color-mix(in srgb, currentColor var(--ink-faint), transparent) 55%) 100% 0 / 220% 100% no-repeat;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: ink-run 1ms linear both;
+      animation-timeline: --ink;
+      animation-range: cover 8% cover 38%;
+    }
+
+    :has(> .ink-run) {
+      view-timeline: --ink block;
+    }
+
+    .rolling-digit {
+      position: relative;
+      display: inline-block;
+      margin: -.06em -.3em;
+      padding: .06em .3em;
+      overflow: clip;
+      view-timeline: --roll block;
+    }
+
+    .rolling-digit::before {
+      content: attr(data-before);
+      position: absolute;
+      top: .06em;
+      left: .3em;
+    }
+
+    .rolling-digit > span {
+      display: block;
+    }
+
+    .rolling-digit::before,
+    .rolling-digit > span {
+      animation: roll-out 1ms var(--ease-draw) both;
+      animation-timeline: --roll;
+      animation-range: cover 6% cover 32%;
+    }
+
+    .rolling-digit > span {
+      animation-name: roll-in;
+    }
+  }
+}
+
+@keyframes pen-rule {
+  0% {
+    --drawn: 0;
+    color: var(--brown);
+  }
+
+  72% {
+    --drawn: 1;
+    color: var(--brown);
+  }
+
+  100% {
+    --drawn: 1;
+    color: var(--dry, var(--line));
+  }
+}
+
+@keyframes ink-run {
+  0% {
+    background-position: 100% 0;
+    -webkit-text-fill-color: transparent;
+  }
+
+  99.9% {
+    background-position: 0 0;
+    background-size: 220% 100%;
+    -webkit-text-fill-color: transparent;
+  }
+
+  100% {
+    background-position: 0 0;
+    background-size: 0 0;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+@keyframes roll-in {
+  from {
+    transform: translateY(125%);
+  }
+}
+
+@keyframes roll-out {
+  to {
+    transform: translateY(-125%);
+  }
+}

@@ -24,6 +24,11 @@ export type Project = {
 
 export type BlueprintMark = [x: number, y: number, width: number, height: number];
 
+export type ScreenPanel = [
+  ...mark: BlueprintMark,
+  from: "left" | "right" | "top" | "bottom",
+];
+
 export type ExploredProject = {
   name: string;
   kind: "independent" | "demo";
@@ -34,6 +39,7 @@ export type ExploredProject = {
   url: string;
   tone: string;
   blueprint: BlueprintMark[];
+  panels: ScreenPanel[];
 };
 
 export type Service = {

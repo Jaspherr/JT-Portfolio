@@ -258,31 +258,39 @@ export default function About() {
               A bit about the <em>person behind it.</em>
             </h2>
             <p className="about-lead">
-              I&apos;m Jaspher, a Design Engineer who enjoys figuring things
-              out, trying different approaches, and seeing where an idea can go.
-              I&apos;m currently exploring how design, code, and prompt
-              engineering fit together.
+              <span className="ink-run">
+                I&apos;m Jaspher, a Design Engineer who enjoys figuring things
+                out, trying different approaches, and seeing where an idea can
+                go. I&apos;m currently exploring how design, code, and prompt
+                engineering fit together.
+              </span>
             </p>
 
             <p>
-              So far, that&apos;s meant school projects that grew into full
-              systems, an internship designing and building an admin platform,
-              and some freelance video editing that taught me a thing or two
-              about pacing, visuals, and motion.
+              <span className="ink-run">
+                So far, that&apos;s meant school projects that grew into full
+                systems, an internship designing and building an admin platform,
+                and some freelance video editing that taught me a thing or two
+                about pacing, visuals, and motion.
+              </span>
             </p>
 
             <p>
-              Lately, I&apos;ve been exploring prompt engineering and how it
-              fits into my creative process. I start with an idea, use AI to
-              think through the details and help build it, then review the
-              results, refine what needs work, and keep experimenting until
-              everything feels right.
+              <span className="ink-run">
+                Lately, I&apos;ve been exploring prompt engineering and how it
+                fits into my creative process. I start with an idea, use AI to
+                think through the details and help build it, then review the
+                results, refine what needs work, and keep experimenting until
+                everything feels right.
+              </span>
             </p>
 
             <p>
-              I&apos;d rather make something useful and thoughtful than
-              complicated for the sake of it. I&apos;m still learning as I go,
-              and this portfolio is part of that.
+              <span className="ink-run">
+                I&apos;d rather make something useful and thoughtful than
+                complicated for the sake of it. I&apos;m still learning as I go,
+                and this portfolio is part of that.
+              </span>
             </p>
           </div>
 
@@ -290,11 +298,14 @@ export default function About() {
             <h3 id="about-moment">Along the way</h3>
 
             <p className="about-moment">
-              <Link to="/projects/sakay">Sakay</Link>, our capstone, received{" "}
+              <Link to="/projects/sakay">Sakay</Link>
+              <span className="ink-run">, our capstone, received </span>
               <CertificateLink certificate="bsdp" {...certificateHandlers}>
                 <em>Best System Dev. Project</em>
               </CertificateLink>
-              , and my UI/UX work on it was recognised as{" "}
+              <span className="ink-run">
+                , and my UI/UX work on it was recognised as{" "}
+              </span>
               <CertificateLink certificate="moud" {...certificateHandlers}>
                 <em>Most Outstanding UI/UX Designer.</em>
               </CertificateLink>
@@ -309,12 +320,20 @@ export default function About() {
             <ol className="about-roles">
               {experience.map(({ index, company, role, date, text, reel }) => (
                 <li key={index} className="about-role">
-                  <span className="about-role-date">{date}</span>
+                  <span className="about-role-date">
+                    <span className="ink-run">{date}</span>
+                  </span>
 
                   <div>
-                    <strong>{role}</strong>
-                    <span className="about-role-company">{company}</span>
-                    <p>{text}</p>
+                    <strong>
+                      <span className="ink-run">{role}</span>
+                    </strong>
+                    <span className="about-role-company">
+                      <span className="ink-run">{company}</span>
+                    </span>
+                    <p>
+                      <span className="ink-run">{text}</span>
+                    </p>
 
                     {reel && (
                       <VideoReel label={reel.label} videos={reel.videos} />
@@ -335,7 +354,9 @@ export default function About() {
                     {title}
                     <span>{desc}</span>
                   </dt>
-                  <dd>{chips.join(" · ")}</dd>
+                  <dd>
+                    <span className="ink-run">{chips.join(" · ")}</span>
+                  </dd>
                 </div>
               ))}
             </dl>
