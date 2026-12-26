@@ -7,7 +7,7 @@ import {
   type ReactNode,
 } from "react";
 
-import { prefersReducedMotion } from "@/lib/motion";
+import { prefersReducedMotion, whenQuiet } from "@/lib/motion";
 import { createPlayer, type Director } from "@/lib/scene";
 
 const DESIGN_WIDTH = 320;
@@ -57,8 +57,6 @@ export default function ServiceStage({
       );
     };
 
-    fit();
-
     const observer = new ResizeObserver(fit);
 
     observer.observe(stage);
@@ -72,7 +70,7 @@ export default function ServiceStage({
 
     if (!stage || !canvas || prefersReducedMotion()) return;
 
-    const player = createPlayer(canvas, direct());
+    let player: ReturnType<typeof createPlayer> | undefined;
     let started = false;
     let inView = false;
     let timer = 0;
@@ -84,8 +82,8 @@ export default function ServiceStage({
         !heldRef.current &&
         document.visibilityState === "visible";
 
-      if (live) player.play();
-      else player.pause();
+      if (live) player?.play();
+      else player?.pause();
 
       stage.dataset.scene = !started
         ? "ready"
@@ -96,11 +94,24 @@ export default function ServiceStage({
             : "paused";
     };
 
+    const prepare = () => {
+      player ??= createPlayer(canvas, direct());
+    };
+
     syncRef.current = sync;
     sync();
 
+    // The styles leave the sketch out until it is near. Bringing it in during a
+    // quiet moment keeps that from interrupting a scroll.
+    const stopWaiting = whenQuiet(() => {
+      stage.style.setProperty("content-visibility", "visible");
+      prepare();
+    });
+
     const observer = new IntersectionObserver(
       ([entry]) => {
+        if (entry.isIntersecting) prepare();
+
         inView = entry.intersectionRatio >= 0.35;
 
         if (!started && entry.intersectionRatio >= 0.5) {
@@ -119,10 +130,11 @@ export default function ServiceStage({
     document.addEventListener("visibilitychange", sync);
 
     return () => {
+      stopWaiting();
       observer.disconnect();
       document.removeEventListener("visibilitychange", sync);
       window.clearTimeout(timer);
-      player.destroy();
+      player?.destroy();
       syncRef.current = () => {};
       delete stage.dataset.scene;
     };

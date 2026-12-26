@@ -13,11 +13,16 @@
         root.dataset.opening = document.hidden ? "held" : "";
 
         if (document.hidden) {
+          // The clock of a page loaded ahead can jump as it is shown. Two frames
+          // later it is right again.
           document.addEventListener(
             "visibilitychange",
-            () => {
-              root.dataset.opening = "";
-            },
+            () =>
+              requestAnimationFrame(() =>
+                requestAnimationFrame(() => {
+                  root.dataset.opening = "";
+                }),
+              ),
             { once: true },
           );
         }

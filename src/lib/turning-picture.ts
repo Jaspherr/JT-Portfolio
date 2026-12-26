@@ -412,8 +412,21 @@ export function createTurningPicture({ hero, strip, canvas }: Elements) {
 
   const show = () => strip.classList.add("is-drawn");
 
-  measure();
-  draw();
+  const refresh = () => {
+    measure();
+    draw();
+  };
+
+  // A restart of the browser's graphics empties every canvas. The print stands
+  // in until they can be drawn again.
+  const handleLost = () => strip.classList.remove("is-drawn");
+
+  const handleRestored = () => {
+    refresh();
+    show();
+  };
+
+  refresh();
 
   // The print opens by itself if the canvas is late, and is left to finish.
   if (clock && played() > 0 && played() < 1) void clock.finished.then(show, show);
@@ -428,8 +441,7 @@ export function createTurningPicture({ hero, strip, canvas }: Elements) {
   const resizing = new ResizeObserver(() => {
     if (strip.clientWidth === width && strip.clientHeight === height) return;
 
-    measure();
-    draw();
+    refresh();
   });
 
   const watching = new IntersectionObserver(([entry]) => {
@@ -438,12 +450,11 @@ export function createTurningPicture({ hero, strip, canvas }: Elements) {
     if (visible) wake();
   });
 
-  const stopTheme = subscribeToTheme(() => {
-    measure();
-    draw();
-  });
+  const stopTheme = subscribeToTheme(refresh);
 
   resizing.observe(strip);
+  canvas.addEventListener("contextlost", handleLost);
+  canvas.addEventListener("contextrestored", handleRestored);
 
   if (!still) {
     watching.observe(strip);
@@ -465,6 +476,8 @@ export function createTurningPicture({ hero, strip, canvas }: Elements) {
     resizing.disconnect();
     watching.disconnect();
     stopTheme();
+    canvas.removeEventListener("contextlost", handleLost);
+    canvas.removeEventListener("contextrestored", handleRestored);
     window.removeEventListener("scroll", wake);
     hero.removeEventListener("pointermove", handleMove);
     hero.removeEventListener("pointerleave", handleLeave);

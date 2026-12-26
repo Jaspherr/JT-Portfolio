@@ -26,7 +26,10 @@ export function useDraftOnView() {
     }
 
     const root = document.documentElement;
+    const frames = elements.filter(({ dataset }) => dataset.draft === "frame");
+
     root.classList.add("motion-draft");
+    frames.forEach(({ dataset }) => (dataset.drafting = ""));
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -44,6 +47,7 @@ export function useDraftOnView() {
     return () => {
       observer.disconnect();
       root.classList.remove("motion-draft");
+      frames.forEach(({ dataset }) => delete dataset.drafting);
     };
   }, []);
 }

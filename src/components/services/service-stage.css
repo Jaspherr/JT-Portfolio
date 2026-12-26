@@ -20,6 +20,7 @@
   border-radius: clamp(14px, 1.4vw, 20px);
   background: rgb(255 255 255 / .62);
   contain: layout paint;
+  content-visibility: auto;
 }
 
 .sv-canvas {

@@ -41,6 +41,12 @@ Conventions:
   list is in `scroll.css`), or a refresh lands in the wrong place. Browsers
   without scroll timelines run `homeFallbackTimelines` from
   `src/data/scrollTimelines.ts` instead.
+- Keep frames cheap for browsers that draw without a graphics card. The page
+  colour sits on `html` and fixed full-screen layers stay see-through, because
+  a solid one slows every frame. Rules under a mark on `<html>` name the
+  elements they style: a `*` or a bare `:not()` restyles the whole page when
+  the mark changes. The Services sketches skip the first layout through
+  `content-visibility` and are set up by `whenQuiet` in `src/lib/motion.ts`.
 - Commit messages use Conventional Commits: `feat:`, `fix:`, `refactor:`,
   `style:`, `docs:`, `chore:` plus a short imperative summary.
 

@@ -97,7 +97,7 @@
     overflow: visible;
   }
 
-  .motion-draft .projects .project-visual-frame[data-drafted] > :not(.draft-spec) {
+  .projects .project-visual-frame[data-drafting][data-drafted] > :not(.draft-spec) {
     animation-name: draft-ink-in-wide;
   }
 
