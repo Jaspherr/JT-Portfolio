@@ -251,7 +251,6 @@
   color: var(--brown);
 }
 
-.about-story > p a,
 .about-moment a {
   color: var(--ink);
   text-decoration: underline;
@@ -261,7 +260,6 @@
   transition: color .2s var(--ease);
 }
 
-.about-story > p a:focus-visible,
 .about-moment a:focus-visible {
   outline: 2px solid var(--brown);
   outline-offset: 3px;
@@ -548,7 +546,6 @@ html:has(.video-dialog[open]) {
 }
 
 @media (hover: hover) {
-  .about-story > p a:hover,
   .about-moment a:hover {
     color: var(--brown);
   }
@@ -696,7 +693,6 @@ html:has(.video-dialog[open]) {
 
 @media (prefers-reduced-motion: reduce) {
 
-  .about-story > p a,
   .about-moment a,
   .video-tile img,
   .video-tile,

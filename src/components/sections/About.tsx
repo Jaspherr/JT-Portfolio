@@ -258,36 +258,31 @@ export default function About() {
               A bit about the <em>person behind it.</em>
             </h2>
             <p className="about-lead">
-              I&apos;m Jaspher, a Design Engineer. I&apos;ve always been the
-              computer guy: a gamer first, then a video editor, then someone
-              who designs things and builds them.
+              I&apos;m Jaspher, a Design Engineer who enjoys figuring things
+              out, trying different approaches, and seeing where an idea can go.
+              I&apos;m currently exploring how design, code, and prompt
+              engineering fit together.
             </p>
 
             <p>
-              College started with small terminal programs, all variables and
-              loops. Then we moved on to mobile and web apps, always in groups
-              where everyone had a role. I kept getting drawn to the front-end,
-              then to UI/UX, until I realised I could take my own designs all
-              the way to working screens. That&apos;s what I&apos;ve been doing
-              since.
+              So far, that&apos;s meant school projects that grew into full
+              systems, an internship designing and building an admin platform,
+              and some freelance video editing that taught me a thing or two
+              about pacing, visuals, and motion.
             </p>
 
             <p>
-              Away from work, I play guitar in a band. That&apos;s where{" "}
-              <a
-                href="https://fretform.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Fretform
-              </a>{" "}
-              came from: I made it as my own guide for learning guitar.
+              Lately, I&apos;ve been exploring prompt engineering and how it
+              fits into my creative process. I start with an idea, use AI to
+              think through the details and help build it, then review the
+              results, refine what needs work, and keep experimenting until
+              everything feels right.
             </p>
 
             <p>
-              I use AI along the way to think through details and help me
-              build. I still review the results, refine what needs work, and
-              decide when it feels right.
+              I&apos;d rather make something useful and thoughtful than
+              complicated for the sake of it. I&apos;m still learning as I go,
+              and this portfolio is part of that.
             </p>
           </div>
 
