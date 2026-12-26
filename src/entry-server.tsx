@@ -40,19 +40,10 @@ export function render(url: string) {
 
   const { tags, status } = getRouteHead(url);
 
-  const fontPreloads =
-    url === "/"
-      ? [
-          `<link rel="preload" href="/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin />`,
-        ]
-      : [];
-
   return {
     html,
     status,
-    head: [...fontPreloads, ...preloadLinks(preloads), headToString(tags)].join(
-      "\n    ",
-    ),
+    head: [...preloadLinks(preloads), headToString(tags)].join("\n    "),
   };
 }
 

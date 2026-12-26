@@ -1,9 +1,6 @@
-import { prefersReducedMotion } from "@/lib/motion";
+import { prefersReducedMotion, whenSteady } from "@/lib/motion";
 
 const MAX_AGE = 1500;
-const MAX_HOLD = 160;
-const STEADY_GAP = 25;
-const STEADY_FRAMES = 2;
 const TRAVEL = { duration: 520, easing: "cubic-bezier(.22, 1, .36, 1)" };
 
 export const HERO_SIZES =
@@ -47,23 +44,6 @@ export function startProjectTransition(card: Element, navigate: () => void) {
   }
 
   navigate();
-}
-
-function whenSteady(play: () => void) {
-  const start = performance.now();
-  let last = start;
-  let steady = 0;
-  let frame = requestAnimationFrame(function check() {
-    const now = performance.now();
-
-    steady = now - last < STEADY_GAP ? steady + 1 : 0;
-    last = now;
-
-    if (steady >= STEADY_FRAMES || now - start > MAX_HOLD) play();
-    else frame = requestAnimationFrame(check);
-  });
-
-  return () => cancelAnimationFrame(frame);
 }
 
 /* Moves the case study's title and preview from where they sat on the card.

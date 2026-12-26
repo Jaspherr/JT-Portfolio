@@ -12,20 +12,14 @@
   font-size: 15px;
 }
 
-.hero-lede em,
 .contact h2 em {
   font-family: var(--font-serif);
   letter-spacing: -.025em;
   font-weight: 400;
-  color: var(--brown);
-}
-
-.contact h2 em {
   color: var(--brown-heading);
 }
 
 .nav a:focus-visible,
-.collab:focus-visible,
 .project-media-controls button:focus-visible,
 .contact-email:focus-visible,
 .contact-link:focus-visible {
@@ -54,7 +48,6 @@
   color: #fff;
 }
 
-.hero-resume:focus-visible,
 .copy-email-btn:focus-visible,
 .project-case-study-link:focus-visible,
 .project-github-link:focus-visible {

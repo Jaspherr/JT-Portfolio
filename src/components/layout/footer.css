@@ -42,8 +42,7 @@
   user-select: none;
 }
 
-/* Same split as the hero name: the first three letters in ink, the rest in
-   the name's brown. */
+/* The first three letters in ink, the rest in the name's brown. */
 .footer-wordmark-solid {
   color: var(--ink);
 }

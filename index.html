@@ -6,6 +6,23 @@
     <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/newsreader-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
     <!--app-head-->
+    <script id="opening-init">
+      if (location.pathname === "/") {
+        const root = document.documentElement;
+
+        root.dataset.opening = document.hidden ? "held" : "";
+
+        if (document.hidden) {
+          document.addEventListener(
+            "visibilitychange",
+            () => {
+              root.dataset.opening = "";
+            },
+            { once: true },
+          );
+        }
+      }
+    </script>
     <script id="theme-init">
       (() => {
         try {

@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import ThemeToggle from "@/components/layout/ThemeToggle";
 import Image from "@/components/ui/Image";
 import { navLinks } from "@/data/navigation";
-import { useIntroReady } from "@/hooks/useIntroReady";
 import { RESUME_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -56,13 +55,10 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const activeSection = useActiveSection();
 
-  const navRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const wasOpen = useRef(false);
-
-  useIntroReady(navRef, "nav-ready");
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -119,11 +115,7 @@ export default function Navbar() {
 
   return (
     <>
-      <nav
-        ref={navRef}
-        className="nav shell nav-intro"
-        aria-label="Primary navigation"
-      >
+      <nav className="nav shell nav-intro" aria-label="Primary navigation">
         <a className="monogram" href="#top" aria-label="Back to top">
           <Image src="/icon.png" alt="" width={36} height={36} preload />
         </a>
