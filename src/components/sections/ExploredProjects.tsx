@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import type { CSSProperties } from "react";
 
 import Image from "@/components/ui/Image";
+import RollingIndex from "@/components/ui/RollingIndex";
 import { exploredProjects } from "@/data/exploredProjects";
 import { cn } from "@/lib/utils";
 import type { BlueprintMark } from "@/types";
@@ -46,8 +47,10 @@ export default function ExploredProjects() {
             {String(exploredProjects.length).padStart(2, "0")} / Live projects
           </span>
           <p>
-            Experiments and software ideas I directed and built with AI to
-            broaden my skills. All four are live, so open one and look around.
+            <span className="ink-run">
+              Experiments and software ideas I directed and built with AI to
+              broaden my skills. All four are live, so open one and look around.
+            </span>
           </p>
         </div>
       </div>
@@ -98,18 +101,32 @@ export default function ExploredProjects() {
                     }
                   />
                 </div>
+
+                <span
+                  className="explored-panels"
+                  aria-hidden="true"
+                  style={{ "--count": project.panels.length } as CSSProperties}
+                >
+                  {project.panels.map(([x, y, width, height, from], panelIndex) => (
+                    <i
+                      key={panelIndex}
+                      data-from={from}
+                      style={markStyle([x, y, width, height], panelIndex)}
+                    />
+                  ))}
+                </span>
               </div>
 
               <div className="explored-copy">
-                <span className="explored-index" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
+                <RollingIndex className="explored-index" value={index + 1} />
 
                 <p className="explored-kind" data-kind={project.kind}>
                   {KIND_LABEL[project.kind]}
                 </p>
 
-                <h3 id={`${id}-title`}>{project.name}</h3>
+                <h3 id={`${id}-title`} data-draft="set">
+                  {project.name}
+                </h3>
 
                 <p id={`${id}-description`} className="explored-description">
                   {project.description}

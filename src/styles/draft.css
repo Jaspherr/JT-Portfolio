@@ -38,6 +38,22 @@
     animation: draft-set var(--t-set) var(--ease-set) .15s both;
   }
 
+  .motion-draft :not(h2)[data-draft="set"][data-drafted] {
+    animation-fill-mode: backwards;
+  }
+
+  .motion-draft [data-draft="words"] > span {
+    display: inline-block;
+  }
+
+  .motion-draft [data-draft="words"]:not([data-drafted]) > span {
+    clip-path: inset(100% -.12em -20%);
+  }
+
+  .motion-draft [data-draft="words"][data-drafted] > span {
+    animation: draft-word 1.1s var(--ease-set) calc(.1s + .07s * var(--i)) backwards;
+  }
+
   .motion-draft [data-draft="frame"]:not([data-drafted]) > :not(.draft-spec) {
     opacity: 0;
   }
@@ -73,6 +89,18 @@
 
   to {
     clip-path: inset(-20% -6% -20% -6%);
+    translate: 0 0;
+  }
+}
+
+@keyframes draft-word {
+  from {
+    clip-path: inset(-20% -.12em 100%);
+    translate: 0 120%;
+  }
+
+  to {
+    clip-path: inset(-20% -.12em);
     translate: 0 0;
   }
 }

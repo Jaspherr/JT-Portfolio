@@ -1,0 +1,94 @@
+/* The sheets slide in from the side they sit on and step back as they leave.
+   Only the frames move; the sketches inside keep their own time. */
+@supports (animation-timeline: view()) {
+  @media screen and (forced-colors: none) and (prefers-reduced-motion: no-preference) {
+    .services {
+      overflow-x: visible;
+    }
+
+    .services-heading {
+      view-timeline: --services-heading block;
+    }
+
+    .services-accent span {
+      animation: accent-draw 1ms linear both;
+      animation-timeline: --services-heading;
+      animation-range: cover 14% cover 40%;
+    }
+
+    .service-card {
+      --side: 1;
+      view-timeline: --service block;
+    }
+
+    .service-card:nth-child(even) {
+      --side: -1;
+    }
+
+    .service-card > .sv-stage {
+      animation: stage-enter 1ms var(--ease-land) both, stage-leave 1ms linear both;
+      animation-timeline: --service, --service;
+      animation-range: entry 0% entry 80%, exit 20% exit 100%;
+    }
+
+    .service-content {
+      view-timeline: --service-copy block;
+    }
+
+    .service-divider {
+      --dry: #ddd9d2;
+      position: relative;
+      background: none;
+    }
+
+    .service-divider::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding-right: calc((1 - var(--drawn)) * 100%);
+      background: var(--pen) content-box;
+      animation: pen-rule 1ms linear both;
+      animation-timeline: --service-copy;
+      animation-range: cover 14% cover 36%;
+    }
+
+    :root[data-theme="dark"] .service-divider {
+      --dry: var(--line);
+      background: none;
+    }
+
+    .service-tags {
+      animation: tags-deal 1ms linear both;
+      animation-timeline: --service-copy;
+      animation-range: cover 14% cover 30%;
+    }
+  }
+}
+
+@keyframes accent-draw {
+  from {
+    transform: translateY(-.5px) scaleX(0);
+  }
+}
+
+@keyframes stage-enter {
+  from {
+    translate: calc(var(--side) * 9%) 0;
+  }
+}
+
+@keyframes stage-leave {
+  to {
+    transform: translateY(4%) scale(.95);
+  }
+}
+
+@keyframes tags-deal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(-6px);
+  }
+}

@@ -7,8 +7,10 @@
 @import "./layout.css" layer(components);
 @import "./shared.css" layer(components);
 @import "./draft.css" layer(components);
+@import "./scroll.css" layer(components);
 
 @import "../components/sections/services.css" layer(components);
+@import "../components/sections/services-scroll.css" layer(components);
 @import "../components/services/service-stage.css" layer(components);
 @import "../components/services/design-scene.css" layer(components);
 @import "../components/services/code-scene.css" layer(components);
@@ -20,9 +22,13 @@
 @import "../components/sections/projects.css" layer(components);
 @import "../components/sections/projects-horizontal.css" layer(components);
 @import "../components/sections/explored.css" layer(components);
+@import "../components/sections/explored-scroll.css" layer(components);
 @import "../components/sections/about.css" layer(components);
+@import "../components/sections/about-scroll.css" layer(components);
 @import "../components/sections/contact.css" layer(components);
+@import "../components/sections/contact-scroll.css" layer(components);
 @import "../components/layout/footer.css" layer(components);
+@import "../components/layout/footer-scroll.css" layer(components);
 @import "../components/projects/case-study.css" layer(components);
 @import "../pages/not-found.css" layer(components);
 @import "../components/layout/theme-toggle.css" layer(components);

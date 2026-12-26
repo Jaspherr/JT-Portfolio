@@ -1,7 +1,23 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { useLocation, useNavigationType } from "react-router";
+import { useLocation, useNavigationType, type Location } from "react-router";
 
 import { applyHead, getRouteHead } from "@/lib/seo";
+
+// Navbar links add history entries that all share the first visit's key.
+const scrollKey = ({ key, hash }: Location) => key + hash;
+
+// Coming back to an address with a #section, the browser jumps to that section
+// on the next frame. Refreshing still relies on its restoring, so it is only
+// held off for the moment.
+function holdBrowserJump() {
+  window.history.scrollRestoration = "manual";
+
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
+      window.history.scrollRestoration = "auto";
+    }),
+  );
+}
 
 export default function RouteEffects() {
   const location = useLocation();
@@ -10,7 +26,7 @@ export default function RouteEffects() {
 
   const scrollPositions = useRef(new Map<string, number>());
   const previous = useRef(location);
-  const currentKey = useRef(location.key);
+  const currentKey = useRef(scrollKey(location));
 
   useEffect(() => {
     const record = () => {
@@ -26,7 +42,7 @@ export default function RouteEffects() {
     const from = previous.current;
 
     previous.current = location;
-    currentKey.current = location.key;
+    currentKey.current = scrollKey(location);
 
     if (from === location) {
       if (!document.head.querySelector("[data-route-head]")) {
@@ -43,10 +59,12 @@ export default function RouteEffects() {
 
     const saved =
       navigationType === "POP"
-        ? scrollPositions.current.get(location.key)
+        ? scrollPositions.current.get(scrollKey(location))
         : undefined;
 
     if (saved !== undefined) {
+      if (location.hash) holdBrowserJump();
+
       window.scrollTo({ top: saved, behavior: "instant" });
       return;
     }

@@ -1,0 +1,157 @@
+/* Each screen opens along its own interface: scrolling draws the blueprint,
+   then slides the panels off region by region. */
+@supports (animation-timeline: view()) {
+  @media screen and (forced-colors: none) and (prefers-reduced-motion: no-preference) {
+    .explored {
+      border-top-color: transparent;
+    }
+
+    .explored-media {
+      --sheet: color-mix(in srgb, var(--tone) 13%, #fff);
+      view-timeline: --shot block;
+      animation: explored-recede 1ms linear both;
+      animation-timeline: --shot;
+      animation-range: exit 0% exit 100%;
+    }
+
+    :root[data-theme="dark"] .explored-media {
+      --sheet: color-mix(in srgb, var(--tone) 18%, #161413);
+    }
+
+    .motion-draft .explored-media[data-draft="frame"] > :is(.explored-shot, .explored-panels, .explored-blueprint) {
+      opacity: 1;
+      animation: explored-settle 1ms var(--ease-reveal) both;
+      animation-timeline: --shot;
+      animation-range: cover 4% cover 42%;
+    }
+
+    .motion-draft .explored-media[data-draft="frame"] > .draft-spec {
+      animation: explored-spec 1ms linear both;
+      animation-timeline: --shot;
+      animation-range: cover 1% cover 40%;
+    }
+
+    .explored-panels {
+      z-index: 2;
+      display: block;
+      overflow: clip;
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
+    .explored-panels i {
+      --start: calc(12% + 18% * var(--i) / (var(--count) - 1));
+      position: absolute;
+      top: var(--y);
+      left: var(--x);
+      width: calc(var(--w) + 1px);
+      height: calc(var(--h) + 1px);
+      background: var(--sheet);
+      transform-origin: 100% 50%;
+      animation: explored-open-x 1ms var(--ease-draw) both;
+      animation-timeline: --shot;
+      animation-range: cover var(--start) cover calc(var(--start) + 10%);
+    }
+
+    .explored-panels i[data-from="right"] {
+      transform-origin: 0 50%;
+    }
+
+    .explored-panels i[data-from="top"] {
+      transform-origin: 50% 100%;
+      animation-name: explored-open-y;
+    }
+
+    .explored-panels i[data-from="bottom"] {
+      transform-origin: 50% 0;
+      animation-name: explored-open-y;
+    }
+
+    .motion-draft .explored-media[data-draft="frame"] > .explored-blueprint {
+      z-index: 3;
+      animation-name: explored-settle, explored-blueprint-out;
+      animation-range: cover 4% cover 42%, cover 34% cover 42%;
+    }
+
+    .motion-draft .explored-media[data-draft="frame"] .explored-blueprint i {
+      animation: explored-rule 1ms linear both;
+      animation-timeline: --shot;
+      animation-range: cover calc(1% + .7% * var(--i)) cover calc(9% + .7% * var(--i));
+    }
+
+    .explored-kind::before {
+      transform-origin: 0 50%;
+      animation: explored-dash 1ms linear both;
+      animation-timeline: view();
+      animation-range: cover 6% cover 24%;
+    }
+
+    .explored-link {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      border-color: transparent;
+    }
+
+    .explored-link > span:first-child {
+      grid-area: 1 / 1;
+    }
+
+    .explored-link > svg {
+      grid-area: 1 / 2;
+    }
+
+    .explored-link::before {
+      content: "";
+      grid-area: 1 / 1 / 2 / 3;
+      align-self: stretch;
+      margin-block: -1px;
+      margin-right: calc((1 - var(--drawn)) * 100%);
+      border-block: 1px solid var(--pen);
+      animation: pen-rule 1ms linear both;
+      animation-timeline: view();
+      animation-range: cover 2% cover 15%;
+    }
+  }
+}
+
+@keyframes explored-recede {
+  to {
+    transform: translateY(5%) scale(.94);
+  }
+}
+
+@keyframes explored-open-x {
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes explored-open-y {
+  to {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes explored-settle {
+  from {
+    transform: scale(.955);
+  }
+}
+
+@keyframes explored-spec {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  12%,
+  78% {
+    opacity: 1;
+  }
+}
+
+@keyframes explored-dash {
+  from {
+    transform: scaleX(0);
+  }
+}

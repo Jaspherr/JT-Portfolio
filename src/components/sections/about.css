@@ -38,6 +38,7 @@
 }
 
 .about-story h2 em {
+  white-space: nowrap;
   font-family: var(--font-serif);
   font-weight: 400;
   font-style: italic;

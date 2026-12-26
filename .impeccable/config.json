@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-11-18T16:17:23.485Z",
         "reason": "Claude: hard-stop 50% gradient used only as an animated ink-fill mask for the closing 'say hello.'; text rests as one solid colour, never a visible gradient"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/styles/scroll.css"
+        ],
+        "createdAt": "2026-12-26T04:40:47.390Z",
+        "reason": "Claude: ink edge that sweeps through the words while scrolling; both stops are the text's own colour, and finished text rests as one solid colour"
       }
     ]
   }

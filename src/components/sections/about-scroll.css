@@ -1,0 +1,317 @@
+/* One line of ink runs through the story, the timeline follows the scroll and
+   the reel is scrubbed by its own playhead. */
+@supports (animation-timeline: view()) {
+  @media screen and (forced-colors: none) and (prefers-reduced-motion: no-preference) {
+    .about {
+      border-top-color: transparent;
+    }
+
+    .about-story {
+      view-timeline: --ink block;
+    }
+
+    .about-story > p {
+      view-timeline: none;
+    }
+
+    .about-story > p > .ink-run {
+      animation-range: cover var(--from) cover var(--to);
+    }
+
+    .about-story > .about-lead {
+      --from: 20%;
+      --to: 32%;
+    }
+
+    .about-story > .about-lead + p {
+      --from: 32%;
+      --to: 41%;
+    }
+
+    .about-story > .about-lead + p + p {
+      --from: 41%;
+      --to: 50%;
+    }
+
+    .about-story > .about-lead + p + p + p {
+      --from: 50%;
+      --to: 56%;
+    }
+
+    .about-block h3 {
+      view-timeline: --label block;
+    }
+
+    .about-block h3::after {
+      --dry: var(--about-border);
+      flex-grow: var(--drawn);
+      background: var(--pen);
+      animation: pen-rule 1ms linear both;
+      animation-timeline: --label;
+      animation-range: cover 4% cover 26%;
+    }
+
+    .about-block[aria-labelledby="about-moment"] {
+      position: relative;
+      border-color: transparent;
+      view-timeline: --moment block;
+    }
+
+    .about-block[aria-labelledby="about-moment"]::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border: 1px solid;
+      border-radius: inherit;
+      pointer-events: none;
+      mask-image: linear-gradient(to bottom right, #000 calc(var(--drawn) * 100%), transparent 0);
+      animation: pen-rule 1ms linear both;
+      animation-timeline: --moment;
+      animation-range: cover 3% cover 26%;
+    }
+
+    .about-moment {
+      --written: 21%;
+      view-timeline: none;
+    }
+
+    .about-moment > :is(a:first-child, .ink-run),
+    .about-moment em {
+      animation-timeline: --moment;
+      animation-range:
+        cover calc(6% + var(--at) * var(--written))
+        cover calc(6% + var(--until) * var(--written));
+    }
+
+    .about-moment > a:first-child,
+    .about-moment em {
+      background: linear-gradient(90deg in srgb, currentColor 45%, color-mix(in srgb, currentColor var(--ink-faint), transparent) 55%) 100% 0 / 220% 100% no-repeat;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation-name: ink-underlined;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+    }
+
+    .about-moment > :nth-child(1) { --at: 0; --until: .14; }
+    .about-moment > :nth-child(2) { --at: .08; --until: .32; }
+    .about-moment > :nth-child(3) { --at: .28; --until: .52; }
+    .about-moment > :nth-child(4) { --at: .46; --until: .76; }
+    .about-moment > :nth-child(5) { --at: .72; --until: 1; }
+
+    .about-role {
+      position: relative;
+      border-bottom-color: transparent;
+      view-timeline: --role block;
+      view-timeline-inset: 0% 28%;
+    }
+
+    .about-role::after,
+    .about-tools::before,
+    .about-tool::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 1px;
+      padding-right: calc((1 - var(--drawn)) * 100%);
+      background: var(--pen) content-box;
+      animation: pen-rule 1ms linear both;
+      animation-timeline: view();
+      animation-range: cover 2% cover 15%;
+    }
+
+    .about-role::after {
+      animation-timeline: --role;
+      animation-range: entry-crossing calc(100% - 70px) entry-crossing calc(100% + 130px);
+    }
+
+    .about-role > div {
+      border-left-color: transparent;
+    }
+
+    .about-role .ink-run {
+      animation-timeline: --role;
+      animation-range: entry-crossing var(--from) entry-crossing var(--to);
+    }
+
+    .about-role-date {
+      --from: -70px;
+      --to: 20px;
+    }
+
+    .about-role strong {
+      --from: -40px;
+      --to: 50px;
+    }
+
+    .about-role-company {
+      --from: 10px;
+      --to: 80px;
+    }
+
+    .about-role p {
+      --from: 40px;
+      --to: 150px;
+    }
+
+    .about-role > div::before {
+      z-index: 1;
+      animation: marker-open 1ms var(--ease-set) both;
+      animation-timeline: --role;
+      animation-range: entry-crossing -90px entry-crossing 60px;
+    }
+
+    .about-role > div::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -1px;
+      width: 1px;
+      background-color: var(--about-border);
+      transform-origin: 50% 0;
+      animation: role-line 1ms linear both, pen-dry 1ms linear both;
+      animation-timeline: --role, --role;
+      animation-range: entry-crossing 0% entry-crossing 100%, entry-crossing 100% entry-crossing calc(100% + 140px);
+    }
+
+    .video-reel {
+      position: relative;
+      container-type: inline-size;
+      view-timeline: --reel block;
+    }
+
+    .video-reel::before,
+    .video-reel-head::before,
+    .video-reel-head::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      pointer-events: none;
+      animation: reel-playhead 1ms linear both;
+      animation-timeline: --reel;
+      animation-range: cover 16% cover 46%;
+    }
+
+    .video-reel::before {
+      inset: auto 0 0;
+      height: calc(var(--reel-h) + 4px);
+      background: color-mix(in srgb, var(--backdrop) 86%, transparent);
+      transform-origin: 100% 50%;
+      animation-name: reel-veil;
+    }
+
+    .video-reel-head::before {
+      bottom: 0;
+      left: 0;
+      width: 1px;
+      height: calc(var(--reel-h) + 5px);
+      background: var(--brown);
+    }
+
+    .video-reel-head::after {
+      bottom: calc(var(--reel-h) + 5px);
+      left: -3px;
+      width: 7px;
+      height: 7px;
+      border: 1px solid var(--brown);
+      border-radius: 50%;
+      background: var(--paper);
+    }
+
+    .about-tools,
+    .about-tool {
+      position: relative;
+      border-color: transparent;
+    }
+
+    .about-tools::before {
+      inset: -1px 0 auto;
+    }
+
+    .about-tool .ink-run {
+      animation-range: cover 3% cover 15%;
+    }
+  }
+
+  @media screen and (forced-colors: none) and (prefers-reduced-motion: no-preference) and (max-width: 980px) {
+    .about-block[aria-labelledby="about-moment"]::before {
+      animation-range: cover 6% cover 38%;
+    }
+
+    .about-moment {
+      --written: 36%;
+    }
+
+    .about-tool .ink-run {
+      animation-range: cover 6% cover 30%;
+    }
+  }
+}
+
+@keyframes role-line {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes pen-dry {
+  from {
+    background-color: var(--brown);
+  }
+}
+
+@keyframes marker-open {
+  0% {
+    transform: scale(0);
+    background-color: var(--brown);
+  }
+
+  50% {
+    transform: scale(1);
+    background-color: var(--brown);
+  }
+}
+
+@keyframes ink-underlined {
+  0% {
+    background-position: 100% 0;
+    text-decoration-color: transparent;
+  }
+
+  99.9% {
+    background-position: 0 0;
+    background-size: 220% 100%;
+    text-decoration-color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  100% {
+    background-position: 0 0;
+    background-size: 0 0;
+    text-decoration-color: var(--brown);
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+@keyframes reel-veil {
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes reel-playhead {
+  0% {
+    opacity: 0;
+  }
+
+  8%,
+  92% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(100cqi);
+  }
+}

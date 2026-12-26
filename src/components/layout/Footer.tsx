@@ -1,6 +1,6 @@
-import type { PointerEvent } from "react";
+import type { CSSProperties, PointerEvent } from "react";
 
-const LETTERS = [..."JASPHER"];
+const WORD = "JASPHER";
 
 function measure(event: PointerEvent<HTMLSpanElement>) {
   const letter = event.currentTarget;
@@ -13,11 +13,12 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer-wordmark">
         <span className="sr-only">Jaspher</span>
-        <span className="footer-wordmark-text" aria-hidden="true">
-          {LETTERS.map((letter, index) => (
+        <span className="footer-wordmark-text" data-word={WORD} aria-hidden="true">
+          {[...WORD].map((letter, index) => (
             <span
               key={letter}
               className={index < 3 ? "footer-wordmark-solid" : "footer-wordmark-line"}
+              style={{ "--i": index } as CSSProperties}
               onPointerEnter={measure}
             >
               {letter}
